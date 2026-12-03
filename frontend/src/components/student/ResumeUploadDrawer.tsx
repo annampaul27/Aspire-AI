@@ -190,26 +190,26 @@ export default function ResumeUploadDrawer({ onClose }: ResumeUploadDrawerProps)
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/75">
-      <div className="w-full max-w-xl h-full bg-gray-900 border-l border-gray-800 p-6 flex flex-col shadow-2xl overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex justify-end bg-[#1D1D1F]/35">
+      <div className="w-full max-w-xl h-full bg-white border-l border-[#E5E5EA] p-6 flex flex-col shadow-sm overflow-y-auto">
         {/* Header */}
-        <div className="flex items-start justify-between pb-4 border-b border-gray-800">
+        <div className="flex items-start justify-between pb-4 border-b border-[#E5E5EA]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-blue-950 border border-blue-800 flex items-center justify-center text-blue-400">
+            <div className="w-10 h-10 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-[#0071E3]">
               <UploadCloud className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-semibold text-white">
+              <h3 className="text-base font-semibold text-[#1D1D1F]">
                 Resume &amp; Candidate Profile
               </h3>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-[#6E6E73]">
                 Upload your resume to extract skills and populate your profile details.
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-gray-800 transition-colors"
+            className="text-[#6E6E73] hover:text-[#1D1D1F] p-1 rounded-lg hover:bg-[#F5F5F7] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -230,21 +230,21 @@ export default function ResumeUploadDrawer({ onClose }: ResumeUploadDrawerProps)
           />
           <div
             onClick={() => document.getElementById("resume-file-input")?.click()}
-            className="p-6 rounded-xl border-2 border-dashed border-gray-700 hover:border-blue-500 bg-gray-950/60 hover:bg-gray-950 cursor-pointer transition-colors text-center space-y-2 group"
+            className="p-6 rounded-xl border-2 border-dashed border-[#E5E5EA] hover:border-blue-200 bg-[#F5F5F7] hover:bg-[#F5F5F7] cursor-pointer transition-colors text-center space-y-2 group"
           >
-            <div className="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center mx-auto text-gray-400 group-hover:text-blue-400 transition-colors">
+            <div className="w-10 h-10 rounded-lg bg-[#F5F5F7] flex items-center justify-center mx-auto text-[#6E6E73] group-hover:text-[#0071E3] transition-colors">
               <FileText className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs font-medium text-gray-200">
+              <p className="text-xs font-medium text-[#1D1D1F]">
                 {isParsing ? "Parsing Resume..." : "Drop PDF or DOCX Resume here, or Click to Browse"}
               </p>
-              <p className="text-xs text-gray-500 mt-0.5">
+              <p className="text-xs text-[#6E6E73] mt-0.5">
                 Automatically populates your profile fields and skills
               </p>
             </div>
             {isParsing && (
-              <div className="w-32 h-1 bg-gray-800 rounded-full mx-auto overflow-hidden">
+              <div className="w-32 h-1 bg-[#F5F5F7] rounded-full mx-auto overflow-hidden">
                 <div className="w-full h-full bg-blue-500" />
               </div>
             )}
@@ -253,7 +253,7 @@ export default function ResumeUploadDrawer({ onClose }: ResumeUploadDrawerProps)
             <button
               type="button"
               onClick={handleSimulateResumeDrop}
-              className="text-xs text-blue-400 hover:text-blue-300 transition-colors"
+              className="text-xs text-[#0071E3] hover:text-[#0071E3] transition-colors"
             >
               Load sample resume data
             </button>
@@ -263,86 +263,86 @@ export default function ResumeUploadDrawer({ onClose }: ResumeUploadDrawerProps)
         {/* Form */}
         <form onSubmit={handleSaveProfile} className="mt-6 space-y-4 flex-1">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs uppercase font-medium tracking-wider text-gray-400">
+            <h4 className="text-xs uppercase font-medium tracking-wider text-[#6E6E73]">
               Profile Details
             </h4>
-            <span className="text-xs text-gray-500">Editable</span>
+            <span className="text-xs text-[#6E6E73]">Editable</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-gray-400 block mb-1">Full Legal Name</label>
+              <label className="text-xs text-[#6E6E73] block mb-1">Full Legal Name</label>
               <input
                 type="text"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 required
-                className="w-full p-2.5 rounded-lg bg-gray-950 border border-gray-800 text-xs text-gray-200 focus:outline-none focus:border-blue-500"
+                className="w-full p-2.5 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
               />
             </div>
             <div>
-              <label className="text-xs text-gray-400 block mb-1">Email Address</label>
+              <label className="text-xs text-[#6E6E73] block mb-1">Email Address</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full p-2.5 rounded-lg bg-gray-950 border border-gray-800 text-xs text-gray-200 focus:outline-none focus:border-blue-500"
+                className="w-full p-2.5 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-gray-400 block mb-1">University / Institute</label>
+              <label className="text-xs text-[#6E6E73] block mb-1">University / Institute</label>
               <input
                 type="text"
                 value={college}
                 onChange={(e) => setCollege(e.target.value)}
                 required
-                className="w-full p-2.5 rounded-lg bg-gray-950 border border-gray-800 text-xs text-gray-200 focus:outline-none focus:border-blue-500"
+                className="w-full p-2.5 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
               />
             </div>
             <div>
-              <label className="text-xs text-gray-400 block mb-1">Years of Experience</label>
+              <label className="text-xs text-[#6E6E73] block mb-1">Years of Experience</label>
               <input
                 type="number"
                 step="0.5"
                 value={experienceYears}
                 onChange={(e) => setExperienceYears(parseFloat(e.target.value) || 0)}
                 required
-                className="w-full p-2.5 rounded-lg bg-gray-950 border border-gray-800 text-xs text-gray-200 focus:outline-none focus:border-blue-500"
+                className="w-full p-2.5 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-gray-400 block mb-1">GitHub Profile URL</label>
+              <label className="text-xs text-[#6E6E73] block mb-1">GitHub Profile URL</label>
               <input
                 type="url"
                 value={githubUrl}
                 onChange={(e) => setGithubUrl(e.target.value)}
-                className="w-full p-2.5 rounded-lg bg-gray-950 border border-gray-800 text-xs text-gray-200 focus:outline-none focus:border-blue-500"
+                className="w-full p-2.5 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
               />
             </div>
             <div>
-              <label className="text-xs text-gray-400 block mb-1">LinkedIn Profile URL</label>
+              <label className="text-xs text-[#6E6E73] block mb-1">LinkedIn Profile URL</label>
               <input
                 type="url"
                 value={linkedinUrl}
                 onChange={(e) => setLinkedinUrl(e.target.value)}
-                className="w-full p-2.5 rounded-lg bg-gray-950 border border-gray-800 text-xs text-gray-200 focus:outline-none focus:border-blue-500"
+                className="w-full p-2.5 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
               />
             </div>
           </div>
 
           {/* Privacy Controls */}
-          <div className="p-4 rounded-lg bg-gray-950 border border-gray-800 space-y-2">
+          <div className="p-4 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Lock className="w-4 h-4 text-blue-400" />
-                <h5 className="text-xs font-medium text-gray-200">
+                <Lock className="w-4 h-4 text-[#0071E3]" />
+                <h5 className="text-xs font-medium text-[#1D1D1F]">
                   Candidate Privacy Settings
                 </h5>
               </div>
@@ -351,8 +351,8 @@ export default function ResumeUploadDrawer({ onClose }: ResumeUploadDrawerProps)
                 onClick={() => setStudentPrivacyHideAttempts(!studentPrivacyHideAttempts)}
                 className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs transition-colors ${
                   studentPrivacyHideAttempts
-                    ? "bg-emerald-950 text-emerald-400 border border-emerald-800"
-                    : "bg-gray-800 text-gray-400 border border-gray-700"
+                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                    : "bg-[#F5F5F7] text-[#6E6E73] border border-[#E5E5EA]"
                 }`}
               >
                 {studentPrivacyHideAttempts ? (
@@ -366,17 +366,17 @@ export default function ResumeUploadDrawer({ onClose }: ResumeUploadDrawerProps)
                 )}
               </button>
             </div>
-            <p className="text-xs text-gray-400 leading-relaxed">
+            <p className="text-xs text-[#6E6E73] leading-relaxed">
               Employers only see your verified credentials. In-progress or failed attempts remain private.
             </p>
           </div>
 
           {/* Action buttons */}
-          <div className="pt-4 border-t border-gray-800 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-[#E5E5EA] flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-2 rounded-lg text-xs text-gray-400 hover:text-white transition-colors"
+              className="px-3.5 py-2 rounded-lg text-xs text-[#6E6E73] hover:text-[#1D1D1F] transition-colors"
             >
               Cancel
             </button>

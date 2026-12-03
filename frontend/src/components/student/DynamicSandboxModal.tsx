@@ -239,49 +239,49 @@ export default function DynamicSandboxModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75">
-      <div className="relative w-full max-w-4xl my-auto bg-gray-900 border border-gray-700 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#1D1D1F]/35">
+      <div className="relative w-full max-w-4xl my-auto bg-white border border-[#E5E5EA] rounded-xl shadow-sm overflow-hidden flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-gray-800 bg-gray-950/60 shrink-0">
+        <div className="flex items-center justify-between p-5 border-b border-[#E5E5EA] bg-[#F5F5F7] shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-blue-950 border border-blue-800 flex items-center justify-center text-blue-400">
+            <div className="w-10 h-10 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-[#0071E3]">
               <Zap className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-semibold text-white">
+                <h3 className="text-base font-semibold text-[#1D1D1F]">
                   Interactive Code Assessment Sandbox
                 </h3>
-                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 font-medium">
+                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">
                   Live Engine
                 </span>
               </div>
-              <p className="text-xs text-gray-400 mt-0.5">
+              <p className="text-xs text-[#6E6E73] mt-0.5">
                 Dynamic challenge generation, live code execution, and verified skill proof.
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1 text-gray-400 hover:text-white rounded-lg hover:bg-gray-800 transition-colors"
+            className="p-1 text-[#6E6E73] hover:text-[#1D1D1F] rounded-lg hover:bg-[#F5F5F7] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content Scrollable Body */}
-        <div className="p-5 overflow-y-auto space-y-4 text-xs text-gray-300">
+        <div className="p-5 overflow-y-auto space-y-4 text-xs text-[#333336]">
           {/* Card 1: Challenge Setup */}
-          <div className="p-4 rounded-lg bg-gray-950 border border-gray-800 space-y-3">
+          <div className="p-4 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] space-y-3">
             <div className="flex items-center justify-between">
-              <span className="font-semibold text-white flex items-center gap-1.5 text-xs">
+              <span className="font-semibold text-[#1D1D1F] flex items-center gap-1.5 text-xs">
                 Target Challenge Setup
               </span>
             </div>
 
             {/* Quick Pill Presets */}
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs text-gray-400">Quick Scenarios:</span>
+              <span className="text-xs text-[#6E6E73]">Quick Scenarios:</span>
               {presets.map((p) => (
                 <button
                   key={p.label}
@@ -291,7 +291,7 @@ export default function DynamicSandboxModal({
                     setTargetRole(p.role);
                     handleGenerateChallenge(p.gap, p.role);
                   }}
-                  className="px-2.5 py-1 rounded bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-300 text-xs transition-colors"
+                  className="px-2.5 py-1 rounded bg-white hover:bg-[#F5F5F7] border border-[#E5E5EA] text-[#333336] text-xs transition-colors"
                 >
                   {p.label}
                 </button>
@@ -300,7 +300,7 @@ export default function DynamicSandboxModal({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-xs text-gray-400 block mb-1">
+                <label className="text-xs text-[#6E6E73] block mb-1">
                   Target Skill Gap
                 </label>
                 <input
@@ -308,11 +308,11 @@ export default function DynamicSandboxModal({
                   value={skillGap}
                   onChange={(e) => setSkillGap(e.target.value)}
                   placeholder="e.g. PostgreSQL indexing & query latency"
-                  className="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-blue-500"
+                  className="w-full bg-white border border-[#E5E5EA] rounded-lg px-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                 />
               </div>
               <div>
-                <label className="text-xs text-gray-400 block mb-1">
+                <label className="text-xs text-[#6E6E73] block mb-1">
                   Target Job Role
                 </label>
                 <input
@@ -320,7 +320,7 @@ export default function DynamicSandboxModal({
                   value={targetRole}
                   onChange={(e) => setTargetRole(e.target.value)}
                   placeholder="e.g. Backend Engineer"
-                  className="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-blue-500"
+                  className="w-full bg-white border border-[#E5E5EA] rounded-lg px-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                 />
               </div>
             </div>
@@ -328,9 +328,9 @@ export default function DynamicSandboxModal({
             <button
               onClick={() => handleGenerateChallenge()}
               disabled={isGenerating}
-              className="w-full py-2 rounded-lg font-medium text-xs bg-gray-800 hover:bg-gray-750 text-white border border-gray-700 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full py-2 rounded-lg font-medium text-xs bg-[#F5F5F7] hover:bg-gray-750 text-[#1D1D1F] border border-[#E5E5EA] transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
             >
-              <Zap className="w-3.5 h-3.5 text-blue-400" />
+              <Zap className="w-3.5 h-3.5 text-[#0071E3]" />
               <span>
                 {isGenerating
                   ? "Generating Tailored Challenge..."
@@ -340,16 +340,16 @@ export default function DynamicSandboxModal({
           </div>
 
           {/* Card 2: Active Challenge Brief */}
-          <div className="p-4 rounded-lg bg-gray-950 border border-gray-800 space-y-2">
+          <div className="p-4 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] space-y-2">
             <div className="flex items-center justify-between">
-              <h4 className="font-semibold text-white text-sm">
+              <h4 className="font-semibold text-[#1D1D1F] text-sm">
                 {challengeTitle}
               </h4>
-              <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-gray-900 text-gray-400 border border-gray-800">
+              <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-white text-[#6E6E73] border border-[#E5E5EA]">
                 id: {challengeId}
               </span>
             </div>
-            <p className="text-gray-300 leading-relaxed whitespace-pre-line text-xs">
+            <p className="text-[#333336] leading-relaxed whitespace-pre-line text-xs">
               {challengeDesc}
             </p>
           </div>
@@ -357,14 +357,14 @@ export default function DynamicSandboxModal({
           {/* Card 3: Code Editor Sandbox */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="font-medium text-gray-200 flex items-center gap-1.5 text-xs">
-                <Terminal className="w-4 h-4 text-gray-400" />
+              <label className="font-medium text-[#1D1D1F] flex items-center gap-1.5 text-xs">
+                <Terminal className="w-4 h-4 text-[#6E6E73]" />
                 Solution Code:
               </label>
               <button
                 type="button"
                 onClick={() => setCode(starterCode)}
-                className="text-xs text-gray-400 hover:text-white flex items-center gap-1 transition-colors"
+                className="text-xs text-[#6E6E73] hover:text-[#1D1D1F] flex items-center gap-1 transition-colors"
               >
                 <RotateCcw className="w-3 h-3" />
                 Reset Code
@@ -375,7 +375,7 @@ export default function DynamicSandboxModal({
               rows={6}
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              className="w-full bg-gray-950 border border-gray-800 rounded-lg p-3 font-mono text-xs text-gray-200 focus:outline-none focus:border-blue-500"
+              className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-lg p-3 font-mono text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
               placeholder="// Enter your solution code here..."
             />
 
@@ -395,16 +395,16 @@ export default function DynamicSandboxModal({
 
           {/* Card 4: Test Runner Output */}
           {testResults && (
-            <div className="p-4 rounded-lg bg-gray-950 border border-gray-800 space-y-3">
-              <div className="flex items-center justify-between border-b border-gray-800 pb-2">
-                <span className="font-semibold text-gray-400 uppercase tracking-wider text-[11px]">
+            <div className="p-4 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] space-y-3">
+              <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-2">
+                <span className="font-semibold text-[#6E6E73] uppercase tracking-wider text-[11px]">
                   Automated Test Runner
                 </span>
                 <span
                   className={`px-2 py-0.5 rounded font-mono text-[10px] font-semibold ${
                     isSolved
-                      ? "bg-emerald-950 text-emerald-400 border border-emerald-800"
-                      : "bg-rose-950 text-rose-400 border border-rose-800"
+                      ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                      : "bg-red-50 text-red-700 border border-red-200"
                   }`}
                 >
                   {isSolved ? "PASSED (ALL TESTS)" : "TESTS FAILED"}
@@ -415,27 +415,27 @@ export default function DynamicSandboxModal({
                 {testResults.map((tc, idx) => (
                   <div
                     key={idx}
-                    className="p-2.5 rounded-lg bg-gray-900 border border-gray-800 flex items-start justify-between gap-3"
+                    className="p-2.5 rounded-lg bg-white border border-[#E5E5EA] flex items-start justify-between gap-3"
                   >
                     <div>
                       <div className="flex items-center gap-2">
                         {tc.status === "PASS" ? (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                         ) : (
-                          <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                          <AlertTriangle className="w-3.5 h-3.5 text-red-700 shrink-0" />
                         )}
-                        <span className="font-medium text-gray-200 text-xs">
+                        <span className="font-medium text-[#1D1D1F] text-xs">
                           {tc.name}
                         </span>
                       </div>
                       {tc.details && (
-                        <p className="text-xs text-gray-400 mt-1 pl-5">
+                        <p className="text-xs text-[#6E6E73] mt-1 pl-5">
                           {tc.details}
                         </p>
                       )}
                     </div>
                     {tc.latency_metric && (
-                      <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-gray-950 text-gray-300 border border-gray-800 shrink-0">
+                      <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#F5F5F7] text-[#333336] border border-[#E5E5EA] shrink-0">
                         {tc.latency_metric}
                       </span>
                     )}
@@ -445,12 +445,12 @@ export default function DynamicSandboxModal({
 
               {/* Real Database Execution Plan Telemetry */}
               {queryPlan && (
-                <div className="p-2.5 rounded-lg bg-gray-900 border border-blue-900/40 space-y-1.5">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-blue-400">
+                <div className="p-2.5 rounded-lg bg-white border border-blue-900/40 space-y-1.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#0071E3]">
                     <Terminal className="w-3.5 h-3.5" />
                     <span>Query Planner Telemetry (EXPLAIN QUERY PLAN)</span>
                   </div>
-                  <div className="font-mono text-[11px] text-gray-300 bg-gray-950 p-2 rounded border border-gray-800 break-all select-all">
+                  <div className="font-mono text-[11px] text-[#333336] bg-[#F5F5F7] p-2 rounded border border-[#E5E5EA] break-all select-all">
                     {queryPlan}
                   </div>
                 </div>
@@ -458,8 +458,8 @@ export default function DynamicSandboxModal({
 
               {/* Execution Diagnostic or Security Warning */}
               {errorMessage && (
-                <div className="p-2.5 rounded-lg bg-rose-950/60 border border-rose-800 text-rose-300 text-xs flex items-start gap-2">
-                  <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                <div className="p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2">
+                  <AlertTriangle className="w-4 h-4 text-red-700 shrink-0 mt-0.5" />
                   <div>
                     <span className="font-semibold block">Execution Diagnostic:</span>
                     <span>{errorMessage}</span>
@@ -469,18 +469,18 @@ export default function DynamicSandboxModal({
 
               {/* Card 5: Cryptographic Audit Seal */}
               {cryptoHash && (
-                <div className="mt-4 pt-3 border-t border-gray-800 space-y-3">
+                <div className="mt-4 pt-3 border-t border-[#E5E5EA] space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-emerald-400 flex items-center gap-1.5 uppercase tracking-wide">
-                      <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                    <span className="text-xs font-semibold text-emerald-700 flex items-center gap-1.5 uppercase tracking-wide">
+                      <ShieldCheck className="w-4 h-4 text-emerald-700" />
                       Verified Skill Credential
                     </span>
-                    <span className="font-mono text-[10px] text-gray-500">
+                    <span className="font-mono text-[10px] text-[#6E6E73]">
                       SHA-256 Validated
                     </span>
                   </div>
 
-                  <div className="p-2.5 rounded-lg bg-gray-900 border border-gray-800 text-emerald-400 font-mono text-xs break-all select-all">
+                  <div className="p-2.5 rounded-lg bg-white border border-[#E5E5EA] text-emerald-700 font-mono text-xs break-all select-all">
                     {cryptoHash}
                   </div>
 
@@ -498,8 +498,8 @@ export default function DynamicSandboxModal({
                       </span>
                     </button>
                   ) : (
-                    <div className="p-2.5 rounded-lg bg-emerald-950 border border-emerald-800 text-emerald-300 text-center font-medium text-xs flex items-center justify-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                    <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-center font-medium text-xs flex items-center justify-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-700" />
                       <span>Credential added to profile. Readiness score updated.</span>
                     </div>
                   )}
@@ -510,13 +510,13 @@ export default function DynamicSandboxModal({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-gray-800 bg-gray-950/60 flex items-center justify-between shrink-0">
-          <span className="text-xs text-gray-500">
+        <div className="p-4 border-t border-[#E5E5EA] bg-[#F5F5F7] flex items-center justify-between shrink-0">
+          <span className="text-xs text-[#6E6E73]">
             Aspire AI Verification Engine
           </span>
           <button
             onClick={onClose}
-            className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-gray-800 hover:bg-gray-700 text-gray-200 transition-colors"
+            className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[#F5F5F7] hover:bg-[#F5F5F7] text-[#1D1D1F] transition-colors"
           >
             Close Sandbox
           </button>

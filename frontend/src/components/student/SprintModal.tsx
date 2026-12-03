@@ -182,31 +182,31 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 animate-in fade-in">
-      <div className="relative w-full max-w-3xl rounded-2xl glass-panel-elevated border-cyan-500/50 p-6 shadow-2xl flex flex-col max-h-[92vh]">
+      <div className="relative w-full max-w-3xl rounded-2xl glass-panel-elevated border-sky-200 p-6 shadow-sm flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="flex items-start justify-between pb-4 border-b border-slate-800">
+        <div className="flex items-start justify-between pb-4 border-b border-[#E5E5EA]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-sky-200 flex items-center justify-center text-sky-700">
               </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-semibold text-white">
+                <h3 className="text-base font-semibold text-[#1D1D1F]">
                   10-Minute Micro-Learning Sprint (S5, S6)
                 </h3>
                 {sprint.sponsorOrgName && (
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-950 text-indigo-300 border border-indigo-800 font-semibold">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#F5F5F7] text-[#0071E3] border border-[#D2D2D7] font-semibold">
                     Sponsored by {sprint.sponsorOrgName} (S23)
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-400 mt-0.5 font-medium">
-                Node: <span className="text-cyan-300 font-semibold">{sprint.skillName}</span>
+              <p className="text-xs text-[#6E6E73] mt-0.5 font-medium">
+                Node: <span className="text-sky-700 font-semibold">{sprint.skillName}</span>
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition-colors"
+            className="text-[#6E6E73] hover:text-[#1D1D1F] p-1 rounded-lg hover:bg-[#F5F5F7] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -214,19 +214,19 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
 
         {/* 3-Part Step Navigation Bar (S6) */}
         {!quizFinished && (
-          <div className="grid grid-cols-3 gap-2 mt-4 border-b border-slate-800 pb-3">
+          <div className="grid grid-cols-3 gap-2 mt-4 border-b border-[#E5E5EA] pb-3">
             <button
               onClick={() => setPart(1)}
               className={`p-2.5 rounded-xl border text-left text-xs transition-all flex items-center gap-2 ${
                 part === 1
-                  ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/40 shadow-sm"
-                  : "bg-slate-900/60 text-slate-400 border-slate-800 hover:text-slate-200"
+                  ? "bg-cyan-500/20 text-sky-700 border-sky-200 shadow-sm"
+                  : "bg-white text-[#6E6E73] border-[#E5E5EA] hover:text-[#1D1D1F]"
               }`}
             >
-              <BookOpen className="w-4 h-4 shrink-0 text-cyan-400" />
+              <BookOpen className="w-4 h-4 shrink-0 text-sky-700" />
               <div>
                 <p className="font-semibold leading-tight">Part 1: Concept</p>
-                <p className="text-[10px] text-slate-500">2-Min Mental Model</p>
+                <p className="text-[10px] text-[#6E6E73]">2-Min Mental Model</p>
               </div>
             </button>
 
@@ -234,14 +234,14 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
               onClick={() => setPart(2)}
               className={`p-2.5 rounded-xl border text-left text-xs transition-all flex items-center gap-2 ${
                 part === 2
-                  ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/40 shadow-sm"
-                  : "bg-slate-900/60 text-slate-400 border-slate-800 hover:text-slate-200"
+                  ? "bg-cyan-500/20 text-sky-700 border-sky-200 shadow-sm"
+                  : "bg-white text-[#6E6E73] border-[#E5E5EA] hover:text-[#1D1D1F]"
               }`}
             >
-              <Bug className="w-4 h-4 shrink-0 text-amber-400" />
+              <Bug className="w-4 h-4 shrink-0 text-amber-700" />
               <div>
                 <p className="font-semibold leading-tight">Part 2: Scenario</p>
-                <p className="text-[10px] text-slate-500">Prod Incident & Diff</p>
+                <p className="text-[10px] text-[#6E6E73]">Prod Incident & Diff</p>
               </div>
             </button>
 
@@ -249,14 +249,14 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
               onClick={() => setPart(3)}
               className={`p-2.5 rounded-xl border text-left text-xs transition-all flex items-center gap-2 ${
                 part === 3
-                  ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/40 shadow-sm"
-                  : "bg-slate-900/60 text-slate-400 border-slate-800 hover:text-slate-200"
+                  ? "bg-cyan-500/20 text-sky-700 border-sky-200 shadow-sm"
+                  : "bg-white text-[#6E6E73] border-[#E5E5EA] hover:text-[#1D1D1F]"
               }`}
             >
-              <HelpCircle className="w-4 h-4 shrink-0 text-emerald-400" />
+              <HelpCircle className="w-4 h-4 shrink-0 text-emerald-700" />
               <div>
                 <p className="font-semibold leading-tight">Part 3: Assessment</p>
-                <p className="text-[10px] text-slate-500">90s Timed & Verified</p>
+                <p className="text-[10px] text-[#6E6E73]">90s Timed & Verified</p>
               </div>
             </button>
           </div>
@@ -264,14 +264,14 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
 
         {/* Tab-blur anti-cheat alert banner (S8) */}
         {tabBlurWarning && !quizFinished && (
-          <div className="mt-3 p-3 rounded-xl bg-amber-950/40 border border-amber-500/50 flex items-start gap-2.5 text-xs text-amber-300">
-            <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+          <div className="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-2.5 text-xs text-amber-700">
+            <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
             <div className="flex-1">
               <span className="font-semibold">{tabBlurWarning}</span>
             </div>
             <button
               onClick={() => setTabBlurWarning(null)}
-              className="text-amber-400 hover:text-white"
+              className="text-amber-700 hover:text-[#1D1D1F]"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -283,25 +283,25 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
           {/* PART 1: 2-MINUTE CONCEPT SUMMARY (S6) */}
           {part === 1 && !quizFinished && (
             <div className="space-y-4 animate-in fade-in">
-              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
-                <span className="text-[10px] uppercase font-mono text-cyan-400 font-semibold tracking-wider">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5EA]">
+                <span className="text-[10px] uppercase font-mono text-sky-700 font-semibold tracking-wider">
                   Actionable Architecture
                 </span>
-                <h4 className="text-base font-bold text-white mt-1">
+                <h4 className="text-base font-bold text-[#1D1D1F] mt-1">
                   {sprint.part1Concept.title}
                 </h4>
-                <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+                <p className="text-xs text-[#333336] mt-2 leading-relaxed">
                   {sprint.part1Concept.summary}
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800 space-y-2">
-                <h5 className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5EA] space-y-2">
+                <h5 className="text-xs font-mono uppercase tracking-wider text-[#6E6E73] font-semibold">
                   Core Mental Models:
                 </h5>
                 <ul className="space-y-2">
                   {sprint.part1Concept.mentalModel.map((item, idx) => (
-                    <li key={idx} className="text-xs text-slate-300 flex items-start gap-2">
+                    <li key={idx} className="text-xs text-[#333336] flex items-start gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-1.5 shrink-0" />
                       <span>{item}</span>
                     </li>
@@ -309,8 +309,8 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
                 </ul>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-cyan-950/20 border border-cyan-500/30 text-xs text-cyan-200">
-                <strong className="text-cyan-400 font-mono uppercase block mb-1">
+              <div className="p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-700">
+                <strong className="text-sky-700 font-mono uppercase block mb-1">
                   Industrial Rule of Thumb:
                 </strong>
                 {sprint.part1Concept.keyTakeaway}
@@ -331,42 +331,42 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
           {/* PART 2: INDUSTRIAL DEBUGGING SCENARIO (S6) */}
           {part === 2 && !quizFinished && (
             <div className="space-y-4 animate-in fade-in">
-              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
-                <span className="text-[10px] uppercase font-mono text-amber-400 font-semibold tracking-wider">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5EA]">
+                <span className="text-[10px] uppercase font-mono text-amber-700 font-semibold tracking-wider">
                   Live Post-Mortem Incident
                 </span>
-                <h4 className="text-base font-bold text-white mt-1">
+                <h4 className="text-base font-bold text-[#1D1D1F] mt-1">
                   {sprint.part2Scenario.title}
                 </h4>
-                <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+                <p className="text-xs text-[#333336] mt-2 leading-relaxed">
                   {sprint.part2Scenario.incidentDescription}
                 </p>
               </div>
 
               {/* Broken Code Snippet */}
-              <div className="rounded-xl border border-red-500/30 bg-[#090b14] overflow-hidden">
-                <div className="px-3.5 py-1.5 bg-red-950/40 border-b border-red-500/20 text-[10px] font-mono text-red-300 font-semibold flex items-center justify-between">
+              <div className="rounded-xl border border-red-200 bg-[#090b14] overflow-hidden">
+                <div className="px-3.5 py-1.5 bg-red-50 border-b border-red-200 text-[10px] font-mono text-red-700 font-semibold flex items-center justify-between">
                   <span>BROKEN PRODUCTION QUERY / INCIDENT CODE</span>
-                  <span className="text-red-400">p99 = 8,400ms</span>
+                  <span className="text-red-700">p99 = 8,400ms</span>
                 </div>
-                <pre className="p-3 text-xs font-mono text-red-200 overflow-x-auto whitespace-pre leading-relaxed">
+                <pre className="p-3 text-xs font-mono text-red-700 overflow-x-auto whitespace-pre leading-relaxed">
                   {sprint.part2Scenario.brokenCodeSnippet}
                 </pre>
               </div>
 
               {/* Root cause */}
-              <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300">
-                <strong className="text-slate-200 block mb-0.5">Root Cause Analysis:</strong>
+              <div className="p-3 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA] text-xs text-[#333336]">
+                <strong className="text-[#1D1D1F] block mb-0.5">Root Cause Analysis:</strong>
                 {sprint.part2Scenario.rootCause}
               </div>
 
               {/* Remediation Snippet */}
-              <div className="rounded-xl border border-emerald-500/30 bg-[#090b14] overflow-hidden">
-                <div className="px-3.5 py-1.5 bg-emerald-950/40 border-b border-emerald-500/20 text-[10px] font-mono text-emerald-300 font-semibold flex items-center justify-between">
+              <div className="rounded-xl border border-emerald-200 bg-[#090b14] overflow-hidden">
+                <div className="px-3.5 py-1.5 bg-emerald-50 border-b border-emerald-200 text-[10px] font-mono text-emerald-700 font-semibold flex items-center justify-between">
                   <span>VERIFIED ZERO-DOWNTIME REMEDIATION PATCH</span>
-                  <span className="text-emerald-400">p99 = 0.8ms</span>
+                  <span className="text-emerald-700">p99 = 0.8ms</span>
                 </div>
-                <pre className="p-3 text-xs font-mono text-emerald-200 overflow-x-auto whitespace-pre leading-relaxed">
+                <pre className="p-3 text-xs font-mono text-emerald-700 overflow-x-auto whitespace-pre leading-relaxed">
                   {sprint.part2Scenario.remediationCodeSnippet}
                 </pre>
               </div>
@@ -374,7 +374,7 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
               <div className="flex items-center justify-between pt-2">
                 <button
                   onClick={() => setPart(1)}
-                  className="px-4 py-2 rounded-xl text-xs text-slate-400 hover:text-white"
+                  className="px-4 py-2 rounded-xl text-xs text-[#6E6E73] hover:text-[#1D1D1F]"
                 >
                   ← Back to Concept
                 </button>
@@ -383,7 +383,7 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
                     setPart(3);
                     setTimeLeft(90);
                   }}
-                  className="flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 transition-all"
+                  className="flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-semibold bg-[#0071E3] hover:bg-[#0077ED] text-slate-950 shadow-sm transition-all"
                 >
                   <span>Launch Part 3: Timed Assessment</span>
                   <ArrowRight className="w-4 h-4" />
@@ -396,12 +396,12 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
           {part === 3 && !quizFinished && (
             <div className="space-y-4 animate-in fade-in">
               {/* Question Header & 90s Urgency Timer */}
-              <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+              <div className="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#E5E5EA]">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono text-slate-400">
+                  <span className="text-xs font-mono text-[#6E6E73]">
                     Question {currentQuestionIndex + 1} of {sprint.part3Questions.length}
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-cyan-300">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F5F5F7] text-sky-700">
                     {currentQ.conceptTag}
                   </span>
                 </div>
@@ -410,29 +410,29 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
                 <div className="flex items-center gap-2">
                   <Clock
                     className={`w-4 h-4 ${
-                      timeLeft <= 20 ? "text-red-400" : "text-cyan-400"
+                      timeLeft <= 20 ? "text-red-700" : "text-sky-700"
                     }`}
                   />
                   <div className="font-mono text-xs font-bold">
                     <span
                       className={`text-sm ${
-                        timeLeft <= 20 ? "text-red-400" : "text-cyan-300"
+                        timeLeft <= 20 ? "text-red-700" : "text-sky-700"
                       }`}
                     >
                       {timeLeft}s
                     </span>{" "}
-                    <span className="text-[10px] text-slate-500">(S7 Anti-Copy)</span>
+                    <span className="text-[10px] text-[#6E6E73]">(S7 Anti-Copy)</span>
                   </div>
                 </div>
               </div>
 
               {/* Question Text */}
-              <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                <h4 className="text-sm font-semibold text-slate-100 leading-relaxed">
+              <div className="p-4 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA] space-y-2">
+                <h4 className="text-sm font-semibold text-[#1D1D1F] leading-relaxed">
                   {currentQ.question}
                 </h4>
                 {currentQ.codeSnippet && (
-                  <pre className="p-3 rounded-lg bg-slate-900 text-xs font-mono text-cyan-200 overflow-x-auto whitespace-pre">
+                  <pre className="p-3 rounded-lg bg-white text-xs font-mono text-sky-700 overflow-x-auto whitespace-pre">
                     {currentQ.codeSnippet}
                   </pre>
                 )}
@@ -442,15 +442,15 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
               <div className="space-y-2">
                 {currentQ.options.map((opt, optIdx) => {
                   const isSelected = selectedOption === optIdx;
-                  let borderStyle = "border-slate-800 hover:border-slate-700 bg-slate-900/50";
+                  let borderStyle = "border-[#E5E5EA] hover:border-[#D2D2D7] bg-white text-[#1D1D1F]";
                   if (isAnswerSubmitted) {
                     if (optIdx === currentQ.correctOptionIndex) {
-                      borderStyle = "border-emerald-500/80 bg-emerald-950/40 text-emerald-200";
+                      borderStyle = "border-emerald-500 bg-emerald-50 text-emerald-800";
                     } else if (isSelected) {
-                      borderStyle = "border-red-500/80 bg-red-950/40 text-red-200";
+                      borderStyle = "border-red-500 bg-red-50 text-red-800";
                     }
                   } else if (isSelected) {
-                    borderStyle = "border-cyan-500/80 bg-cyan-950/40 text-cyan-200";
+                    borderStyle = "border-[#0071E3] bg-[#0071E3]/5 text-[#0071E3]";
                   }
 
                   return (
@@ -461,7 +461,7 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
                       onClick={() => handleSelectOption(optIdx)}
                       className={`w-full p-3.5 rounded-xl border text-left text-xs transition-all flex items-start gap-3 ${borderStyle}`}
                     >
-                      <span className="w-5 h-5 rounded-md bg-slate-950 border border-slate-700 flex items-center justify-center font-mono text-[10px] shrink-0 font-semibold">
+                      <span className="w-5 h-5 rounded-md bg-[#F5F5F7] border border-[#E5E5EA] flex items-center justify-center font-mono text-[10px] shrink-0 font-semibold">
                         {String.fromCharCode(65 + optIdx)}
                       </span>
                       <span className="leading-relaxed flex-1">{opt}</span>
@@ -475,8 +475,8 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
                 <div
                   className={`p-4 rounded-xl border text-xs leading-relaxed animate-in fade-in ${
                     selectedOption === currentQ.correctOptionIndex
-                      ? "bg-emerald-950/30 border-emerald-500/40 text-emerald-200"
-                      : "bg-red-950/30 border-red-500/40 text-red-200"
+                      ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+                      : "bg-red-50 border-red-200 text-red-700"
                   }`}
                 >
                   <strong className="block mb-1 font-mono uppercase text-[10px]">
@@ -489,7 +489,7 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
               )}
 
               {/* Action Buttons */}
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#E5E5EA]">
                 {!isAnswerSubmitted ? (
                   <button
                     onClick={handleConfirmAnswer}
@@ -518,44 +518,44 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
           {/* QUIZ FINISHED / MINTED CREDENTIAL CELEBRATION */}
           {quizFinished && (
             <div className="space-y-5 py-4 text-center animate-in zoom-in-95">
-              <div className="w-16 h-16 rounded-xl bg-emerald-950 border border-emerald-800 flex items-center justify-center text-emerald-400 mx-auto">
+              <div className="w-16 h-16 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 mx-auto">
                 <ShieldCheck className="w-10 h-10" />
               </div>
 
               <div>
-                <h4 className="text-xl font-bold text-white">
+                <h4 className="text-xl font-bold text-[#1D1D1F]">
                   Assessment Complete  -  Competency Mastered!
                 </h4>
-                <p className="text-xs text-gray-400 mt-1">
-                  You scored <span className="text-emerald-400 font-bold font-mono text-sm">{score}%</span> on{" "}
-                  <span className="text-white font-semibold">{sprint.skillName}</span>.
+                <p className="text-xs text-[#6E6E73] mt-1">
+                  You scored <span className="text-emerald-700 font-bold font-mono text-sm">{score}%</span> on{" "}
+                  <span className="text-[#1D1D1F] font-semibold">{sprint.skillName}</span>.
                 </p>
               </div>
 
               {score >= 80 && mintedHash ? (
-                <div className="p-5 rounded-xl border border-gray-800 bg-gray-950 text-left space-y-3">
+                <div className="p-5 rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] text-left space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono uppercase text-emerald-400 font-semibold flex items-center gap-1.5">
+                    <span className="text-xs font-mono uppercase text-emerald-700 font-semibold flex items-center gap-1.5">
                       <ShieldCheck className="w-4 h-4" /> Verified SHA-256 Micro-Credential
                     </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
                       Immutable Proof
                     </span>
                   </div>
 
                   <div>
-                    <span className="text-xs text-gray-400 block mb-1">
+                    <span className="text-xs text-[#6E6E73] block mb-1">
                       Verification Digest Hash:
                     </span>
-                    <p className="p-2.5 rounded-lg bg-gray-900 text-xs font-mono text-emerald-300 break-all border border-gray-800">
+                    <p className="p-2.5 rounded-lg bg-white text-xs font-mono text-emerald-700 break-all border border-[#E5E5EA]">
                       {mintedHash}
                     </p>
                   </div>
 
-                  <div className="p-3 rounded-lg bg-gray-900 border border-gray-800 flex items-center justify-between text-xs">
+                  <div className="p-3 rounded-lg bg-white border border-[#E5E5EA] flex items-center justify-between text-xs">
                     <div>
-                      <p className="text-gray-200 font-medium">Public Verification URL</p>
-                      <p className="text-xs text-gray-400">
+                      <p className="text-[#1D1D1F] font-medium">Public Verification URL</p>
+                      <p className="text-xs text-[#6E6E73]">
                         Share on LinkedIn, resumes, or send to recruiters
                       </p>
                     </div>
@@ -569,20 +569,20 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
                   </div>
 
                   {/* Impact Notification */}
-                  <div className="p-3 rounded-lg bg-blue-950/40 border border-blue-800/60 flex items-center gap-2.5 text-xs text-blue-200">
-                    <Zap className="w-4 h-4 text-blue-400 shrink-0" />
+                  <div className="p-3 rounded-lg bg-blue-50 border border-blue-200 flex items-center gap-2.5 text-xs text-[#0071E3]">
+                    <Zap className="w-4 h-4 text-[#0071E3] shrink-0" />
                     <p>
-                      <strong className="text-white font-semibold">Readiness Impact:</strong>{" "}
+                      <strong className="text-[#1D1D1F] font-semibold">Readiness Impact:</strong>{" "}
                       Your fit score benchmark against employer openings has increased to{" "}
-                      <strong className="text-emerald-400 font-mono">Job-Ready (≥85%)</strong>!
+                      <strong className="text-emerald-700 font-mono">Job-Ready (≥85%)</strong>!
                       You are now elevated on the recruiter radar.
                     </p>
                   </div>
                 </div>
               ) : (
-                <div className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/40 text-xs text-amber-300 text-left">
+                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-700 text-left">
                   <p className="font-semibold">Pass threshold is 80% to mint a cryptographic proof.</p>
-                  <p className="mt-1 text-slate-300">
+                  <p className="mt-1 text-[#333336]">
                     Review the incident diff in Part 2 and re-attempt the adaptive challenge to earn your verifiable badge.
                   </p>
                 </div>
@@ -591,7 +591,7 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
               <div className="pt-2">
                 <button
                   onClick={onClose}
-                  className="px-6 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white transition-colors"
+                  className="px-6 py-2.5 rounded-xl text-xs font-semibold bg-[#F5F5F7] hover:bg-[#F5F5F7] text-[#1D1D1F] transition-colors"
                 >
                   Return to Dashboard
                 </button>

@@ -212,39 +212,39 @@ export default function JobCreatorModal({ onClose }: JobCreatorModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75">
-      <div className="relative w-full max-w-3xl rounded-xl border border-gray-700 bg-gray-900 p-6 shadow-2xl flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1D1D1F]/35">
+      <div className="relative w-full max-w-3xl rounded-xl border border-[#E5E5EA] bg-white p-6 shadow-sm flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="flex items-start justify-between pb-4 border-b border-gray-800">
+        <div className="flex items-start justify-between pb-4 border-b border-[#E5E5EA]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-blue-950 border border-blue-800 flex items-center justify-center text-blue-400">
+            <div className="w-10 h-10 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-[#0071E3]">
               <FileText className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-semibold text-white">
+              <h3 className="text-base font-semibold text-[#1D1D1F]">
                 Create Job Requisition
               </h3>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-[#6E6E73]">
                 Configure job details manually or paste a job description for automated skill extraction.
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-gray-800 transition-colors"
+            className="text-[#6E6E73] hover:text-[#1D1D1F] p-1 rounded-lg hover:bg-[#F5F5F7] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Tab Selection */}
-        <div className="flex items-center gap-2 mt-4 border-b border-gray-800 pb-2">
+        <div className="flex items-center gap-2 mt-4 border-b border-[#E5E5EA] pb-2">
           <button
             onClick={() => setTab("template")}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
               tab === "template"
-                ? "bg-gray-800 text-white border border-gray-700"
-                : "text-gray-400 hover:text-gray-200"
+                ? "bg-[#F5F5F7] text-[#1D1D1F] border border-[#E5E5EA]"
+                : "text-[#6E6E73] hover:text-[#1D1D1F]"
             }`}
           >
             Configure Requisition
@@ -253,8 +253,8 @@ export default function JobCreatorModal({ onClose }: JobCreatorModalProps) {
             onClick={() => setTab("raw")}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
               tab === "raw"
-                ? "bg-gray-800 text-white border border-gray-700"
-                : "text-gray-400 hover:text-gray-200"
+                ? "bg-[#F5F5F7] text-[#1D1D1F] border border-[#E5E5EA]"
+                : "text-[#6E6E73] hover:text-[#1D1D1F]"
             }`}
           >
             Paste Job Description
@@ -265,8 +265,8 @@ export default function JobCreatorModal({ onClose }: JobCreatorModalProps) {
         <div className="flex-1 overflow-y-auto py-4 space-y-4">
           {tab === "raw" ? (
             <div className="space-y-4">
-              <div className="p-4 rounded-lg bg-gray-950 border border-gray-800">
-                <label className="text-xs font-medium text-gray-200 block mb-1">
+              <div className="p-4 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA]">
+                <label className="text-xs font-medium text-[#1D1D1F] block mb-1">
                   Job Description Text:
                 </label>
                 <textarea
@@ -274,7 +274,7 @@ export default function JobCreatorModal({ onClose }: JobCreatorModalProps) {
                   onChange={(e) => setRawJDText(e.target.value)}
                   placeholder="Paste JD text here (e.g. 'We are hiring a Senior Software Engineer with strong experience in FastAPI, PostgreSQL performance tuning, and Next.js React Server Components...')"
                   rows={8}
-                  className="w-full p-3 rounded-lg bg-gray-900 border border-gray-800 text-xs text-gray-200 placeholder-gray-500 focus:outline-none focus:border-blue-500 transition-colors resize-none"
+                  className="w-full p-3 rounded-lg bg-white border border-[#E5E5EA] text-xs text-[#1D1D1F] placeholder-gray-500 focus:outline-none focus:border-[#0071E3] transition-colors resize-none"
                 />
                 <button
                   type="button"
@@ -290,7 +290,7 @@ export default function JobCreatorModal({ onClose }: JobCreatorModalProps) {
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Preconfigured Templates Row */}
               <div className="space-y-2">
-                <label className="text-xs font-medium uppercase tracking-wider text-gray-400 block">
+                <label className="text-xs font-medium uppercase tracking-wider text-[#6E6E73] block">
                   Role Templates:
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -301,12 +301,12 @@ export default function JobCreatorModal({ onClose }: JobCreatorModalProps) {
                       onClick={() => handleApplyTemplate(tmpl)}
                       className={`p-2.5 rounded-lg border text-left text-xs transition-colors ${
                         title === tmpl.name
-                          ? "bg-gray-800 border-gray-600 text-white"
-                          : "bg-gray-950 border-gray-800 text-gray-400 hover:text-gray-200"
+                          ? "bg-[#F5F5F7] border-[#E5E5EA] text-[#1D1D1F]"
+                          : "bg-[#F5F5F7] border-[#E5E5EA] text-[#6E6E73] hover:text-[#1D1D1F]"
                       }`}
                     >
                       <p className="font-semibold line-clamp-1">{tmpl.name}</p>
-                      <p className="text-[11px] text-gray-500 mt-1">
+                      <p className="text-[11px] text-[#6E6E73] mt-1">
                         {tmpl.critical.length} Mandatory • {tmpl.optional.length} Preferred
                       </p>
                     </button>
@@ -317,23 +317,23 @@ export default function JobCreatorModal({ onClose }: JobCreatorModalProps) {
               {/* Title & Department */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs text-gray-400 block mb-1">Job Title</label>
+                  <label className="text-xs text-[#6E6E73] block mb-1">Job Title</label>
                   <input
                     type="text"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     required
-                    className="w-full p-2.5 rounded-lg bg-gray-950 border border-gray-800 text-xs text-gray-200 focus:outline-none focus:border-blue-500"
+                    className="w-full p-2.5 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-gray-400 block mb-1">Department</label>
+                  <label className="text-xs text-[#6E6E73] block mb-1">Department</label>
                   <input
                     type="text"
                     value={department}
                     onChange={(e) => setDepartment(e.target.value)}
                     required
-                    className="w-full p-2.5 rounded-lg bg-gray-950 border border-gray-800 text-xs text-gray-200 focus:outline-none focus:border-blue-500"
+                    className="w-full p-2.5 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                   />
                 </div>
               </div>
@@ -341,36 +341,36 @@ export default function JobCreatorModal({ onClose }: JobCreatorModalProps) {
               {/* Location & Salary Range */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs text-gray-400 block mb-1">Location</label>
+                  <label className="text-xs text-[#6E6E73] block mb-1">Location</label>
                   <input
                     type="text"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     required
-                    className="w-full p-2.5 rounded-lg bg-gray-950 border border-gray-800 text-xs text-gray-200 focus:outline-none focus:border-blue-500"
+                    className="w-full p-2.5 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-gray-400 block mb-1">Salary Range</label>
+                  <label className="text-xs text-[#6E6E73] block mb-1">Salary Range</label>
                   <input
                     type="text"
                     value={salaryRange}
                     onChange={(e) => setSalaryRange(e.target.value)}
                     required
-                    className="w-full p-2.5 rounded-lg bg-gray-950 border border-gray-800 text-xs text-gray-200 focus:outline-none focus:border-blue-500"
+                    className="w-full p-2.5 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                   />
                 </div>
               </div>
 
               {/* Structured Skills Section */}
               <div className="space-y-3 pt-2">
-                <div className="p-3.5 rounded-lg bg-gray-950 border border-gray-800">
+                <div className="p-3.5 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA]">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                    <span className="text-xs font-semibold text-emerald-700 uppercase tracking-wider flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-emerald-400" />
                       Mandatory Skills (Weight: 3.0)
                     </span>
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-[#6E6E73]">
                       {criticalSkills.length} skills
                     </span>
                   </div>
@@ -378,22 +378,22 @@ export default function JobCreatorModal({ onClose }: JobCreatorModalProps) {
                     {criticalSkills.map((sk) => (
                       <span
                         key={sk.id}
-                        className="px-2.5 py-1 rounded bg-gray-900 text-emerald-300 border border-gray-800 text-xs flex items-center gap-1.5"
+                        className="px-2.5 py-1 rounded bg-white text-emerald-700 border border-[#E5E5EA] text-xs flex items-center gap-1.5"
                       >
                         {sk.name}
-                        <span className="text-[10px] text-gray-500 font-bold">3.0</span>
+                        <span className="text-[10px] text-[#6E6E73] font-bold">3.0</span>
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-lg bg-gray-950 border border-gray-800">
+                <div className="p-3.5 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA]">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-semibold text-gray-300 uppercase tracking-wider flex items-center gap-1.5">
+                    <span className="text-xs font-semibold text-[#333336] uppercase tracking-wider flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-gray-500" />
                       Preferred Skills (Weight: 1.0)
                     </span>
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-[#6E6E73]">
                       {optionalSkills.length} skills
                     </span>
                   </div>
@@ -401,10 +401,10 @@ export default function JobCreatorModal({ onClose }: JobCreatorModalProps) {
                     {optionalSkills.map((sk) => (
                       <span
                         key={sk.id}
-                        className="px-2.5 py-1 rounded bg-gray-900 text-gray-300 border border-gray-800 text-xs flex items-center gap-1.5"
+                        className="px-2.5 py-1 rounded bg-white text-[#333336] border border-[#E5E5EA] text-xs flex items-center gap-1.5"
                       >
                         {sk.name}
-                        <span className="text-[10px] text-gray-500">1.0</span>
+                        <span className="text-[10px] text-[#6E6E73]">1.0</span>
                       </span>
                     ))}
                   </div>
@@ -413,21 +413,21 @@ export default function JobCreatorModal({ onClose }: JobCreatorModalProps) {
 
               {/* Description */}
               <div>
-                <label className="text-xs text-gray-400 block mb-1">Description</label>
+                <label className="text-xs text-[#6E6E73] block mb-1">Description</label>
                 <textarea
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   rows={3}
-                  className="w-full p-2.5 rounded-lg bg-gray-950 border border-gray-800 text-xs text-gray-200 focus:outline-none focus:border-blue-500 resize-none"
+                  className="w-full p-2.5 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3] resize-none"
                 />
               </div>
 
               {/* Submit Buttons */}
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-gray-800">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#E5E5EA]">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-3.5 py-2 rounded-lg text-xs text-gray-400 hover:text-white transition-colors"
+                  className="px-3.5 py-2 rounded-lg text-xs text-[#6E6E73] hover:text-[#1D1D1F] transition-colors"
                 >
                   Cancel
                 </button>
