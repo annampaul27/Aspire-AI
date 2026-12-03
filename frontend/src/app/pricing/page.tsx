@@ -499,8 +499,12 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
               Monthly Billing
             </span>
             <button
+              type="button"
+              role="switch"
+              aria-checked={billingCycle === "annual"}
+              aria-label="Toggle annual billing cycle"
               onClick={() => setBillingCycle(billingCycle === "monthly" ? "annual" : "monthly")}
-              className="relative inline-flex h-6 w-11 items-center rounded-full bg-[#E5E5EA] transition-colors focus:outline-none"
+              className="relative inline-flex h-6 w-11 items-center rounded-full bg-[#E5E5EA] transition-colors focus:outline-none focus:ring-2 focus:ring-[#0071E3]"
             >
               <span
                 className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform ${

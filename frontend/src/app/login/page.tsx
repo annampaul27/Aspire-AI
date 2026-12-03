@@ -420,12 +420,13 @@ function LoginPageContent() {
               className="space-y-4"
             >
               <div>
-                <label className="text-xs font-medium text-[#333336] block mb-1">
+                <label htmlFor="login-email" className="text-xs font-medium text-[#333336] block mb-1">
                   Email Address / Username
                 </label>
                 <div className="relative">
                   <Mail className="w-4 h-4 text-[#6E6E73] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
+                    id="login-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -437,7 +438,7 @@ function LoginPageContent() {
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-medium text-[#333336]">Password</label>
+                  <label htmlFor="login-password" className="text-xs font-medium text-[#333336]">Password</label>
                   <button
                     type="button"
                     onClick={() => setShowForgotModal(true)}
@@ -449,6 +450,7 @@ function LoginPageContent() {
                 <div className="relative">
                   <Lock className="w-4 h-4 text-[#6E6E73] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
+                    id="login-password"
                     type={showPassword ? "text" : "password"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -458,6 +460,7 @@ function LoginPageContent() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
                     className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6E6E73] hover:text-[#333336]"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -468,10 +471,11 @@ function LoginPageContent() {
               {/* Employer Org Select */}
               {selectedRole === "employer" && (
                 <div>
-                  <label className="text-xs font-medium text-[#333336] block mb-1">
+                  <label htmlFor="login-org-select" className="text-xs font-medium text-[#333336] block mb-1">
                     Select Hiring Organization / Workspace
                   </label>
                   <select
+                    id="login-org-select"
                     value={selectedOrgId}
                     onChange={(e) => setSelectedOrgId(e.target.value)}
                     className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl px-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"

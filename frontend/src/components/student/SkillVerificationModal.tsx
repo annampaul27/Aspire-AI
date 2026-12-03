@@ -540,6 +540,14 @@ export default function SkillVerificationModal({
     handleSubmitAssessmentRef.current = handleSubmitAssessment;
   });
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+
   const handleRetake = () => {
     localStorage.removeItem(storageKey);
     localStorage.removeItem(answersStorageKey);
@@ -563,16 +571,21 @@ export default function SkillVerificationModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#1D1D1F]/35 animate-in fade-in">
-      <div className="relative w-full max-w-4xl rounded-xl border border-[#E5E5EA] p-5 sm:p-6 shadow-sm flex flex-col max-h-[95vh] bg-white overflow-hidden">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Skill Verification Assessment"
+        className="relative w-full max-w-4xl rounded-xl border border-[#E5E5EA] p-5 sm:p-6 shadow-sm flex flex-col max-h-[95vh] bg-white overflow-hidden"
+      >
         
         {/* Top Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-[#E5E5EA]">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-[#0071E3]">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E5E5EA]">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-[#0071E3] shrink-0">
               <Award className="w-5 h-5" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-base font-semibold text-[#1D1D1F]">
                   Skill Verification Assessment
                 </h3>
@@ -606,7 +619,8 @@ export default function SkillVerificationModal({
 
             <button
               onClick={onClose}
-              className="text-[#6E6E73] hover:text-[#1D1D1F] p-1 rounded-lg hover:bg-[#F5F5F7] transition-colors"
+              aria-label="Close assessment modal"
+              className="text-[#6E6E73] hover:text-[#1D1D1F] p-1.5 rounded-lg hover:bg-[#F5F5F7] transition-colors shrink-0"
             >
               <X className="w-5 h-5" />
             </button>
@@ -621,7 +635,7 @@ export default function SkillVerificationModal({
               className={`p-6 rounded-2xl border text-center space-y-4 shadow-sm ${
                 gradeResult.verification_status === "Passed"
                   ? "bg-white border-emerald-200"
-                  : "bg-[#0071E3] hover:bg-[#0077ED] border-red-200"
+                  : "bg-red-50 border-red-200"
               }`}
             >
               {/* Badge Icon / Status */}
@@ -733,7 +747,7 @@ export default function SkillVerificationModal({
             
             {/* Question Navigator Palette (1 to 20) */}
             <div className="p-3 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA] space-y-2">
-              <div className="flex items-center justify-between text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="text-[11px] font-mono text-[#6E6E73]">
                   Question Palette ({answeredCount} / {REQUIRED_QUESTIONS_COUNT} Answered)
                 </span>

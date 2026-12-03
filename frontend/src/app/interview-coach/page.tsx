@@ -8,19 +8,19 @@ import LiveInterviewStage from "@/components/interview/LiveInterviewStage";
 export default function InterviewCoachPage() {
   return (
     <div className="min-h-screen bg-[#FBFBFD] text-[#1D1D1F]">
-      {/* Top Navbar */}
-      <header className="border-b border-[#E5E5EA] bg-[#FBFBFD]/90 sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-4">
+      {/* Top Studio Bar */}
+      <div className="border-b border-[#E5E5EA] bg-[#FBFBFD]/90 sticky top-0 z-40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <Link
               href="/student"
-              className="flex items-center gap-1.5 text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition-colors"
+              className="flex items-center gap-1.5 text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition-colors shrink-0"
             >
               <ArrowLeft className="h-4 w-4" /> Back to Candidate Workspace
             </Link>
-            <div className="h-4 w-px bg-[#E5E5EA]" />
+            <div className="hidden sm:block h-4 w-px bg-[#E5E5EA]" />
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0071E3]/10 text-[#0071E3]">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0071E3]/10 text-[#0071E3] shrink-0">
                 <Mic className="h-4 w-4" />
               </span>
               <h1 className="text-base font-semibold tracking-tight text-[#1D1D1F]">
@@ -41,10 +41,10 @@ export default function InterviewCoachPage() {
             </span>
           </div>
         </div>
-      </header>
+      </div>
 
-      {/* Main Studio Viewport */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      {/* Studio Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-6">
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1D1D1F]">
             Real-Time Technical Interview Simulator
@@ -56,7 +56,7 @@ export default function InterviewCoachPage() {
         </div>
 
         <LiveInterviewStage />
-      </main>
+      </div>
     </div>
   );
 }

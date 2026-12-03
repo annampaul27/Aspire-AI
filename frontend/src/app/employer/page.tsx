@@ -162,7 +162,7 @@ export default function EmployerPage() {
 
         {/* Tab Controls */}
         <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-3">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center flex-wrap gap-2">
             <button
               onClick={() => setActiveTab("radar")}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${

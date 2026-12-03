@@ -364,7 +364,7 @@ async def process_payment(amount: float):
           <div className="space-y-1">
             <div className="flex items-center gap-2.5">
               <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-[#0071E3] text-white font-semibold text-xs">
-                
+                <ShieldCheck className="w-4 h-4" />
               </span>
               <h1 className="text-lg font-semibold text-[#1D1D1F] tracking-tight flex items-center gap-2">
                 Live Pitch Cockpit

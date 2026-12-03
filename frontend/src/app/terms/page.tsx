@@ -9,7 +9,7 @@ export const metadata = {
 export default function TermsPage() {
   return (
     <div className="min-h-screen bg-[#FBFBFD] text-[#1D1D1F]">
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="border-b border-[#E5E5EA] pb-8 mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F5F7] border border-[#E5E5EA] text-xs font-medium text-[#1D1D1F] mb-4">
             <span>Legal Documentation</span>
@@ -146,7 +146,7 @@ export default function TermsPage() {
             </Link>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

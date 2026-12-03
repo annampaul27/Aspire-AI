@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { SkillNode } from "@/types";
 import { useStore } from "@/lib/store";
 import { API_BASE_URL, fetchWithTimeout } from "@/lib/api/client";
@@ -62,6 +62,14 @@ const TEMPLATES = [
 export default function JobCreatorModal({ onClose }: JobCreatorModalProps) {
   const { addNewJob, currentOrg, addToast } = useStore();
   const [tab, setTab] = useState<"template" | "raw">("template");
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
 
   // Form states
   const [title, setTitle] = useState(TEMPLATES[0].name);
@@ -213,7 +221,12 @@ export default function JobCreatorModal({ onClose }: JobCreatorModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1D1D1F]/35">
-      <div className="relative w-full max-w-3xl rounded-xl border border-[#E5E5EA] bg-white p-6 shadow-sm flex flex-col max-h-[92vh]">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Create Job Requisition"
+        className="relative w-full max-w-3xl rounded-xl border border-[#E5E5EA] bg-white p-6 shadow-sm flex flex-col max-h-[92vh]"
+      >
         {/* Header */}
         <div className="flex items-start justify-between pb-4 border-b border-[#E5E5EA]">
           <div className="flex items-center gap-3">
@@ -231,6 +244,7 @@ export default function JobCreatorModal({ onClose }: JobCreatorModalProps) {
           </div>
           <button
             onClick={onClose}
+            aria-label="Close job requisition modal"
             className="text-[#6E6E73] hover:text-[#1D1D1F] p-1 rounded-lg hover:bg-[#F5F5F7] transition-colors"
           >
             <X className="w-5 h-5" />
