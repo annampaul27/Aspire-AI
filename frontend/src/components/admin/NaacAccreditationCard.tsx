@@ -8,10 +8,10 @@ import {
   CheckCircle2,
   AlertTriangle,
   Layers,
-  Sparkles,
   ShieldAlert,
   FileSpreadsheet,
-} from "lucide-react";
+  RefreshCw,
+} from "@/components/icons/Icons";
 import { tpoApi } from "@/lib/api/tpo";
 import { NaacAccreditationReport, ProctoringAnomalyRecord } from "@/types";
 
@@ -78,7 +78,7 @@ export default function NaacAccreditationCard() {
   if (loading || !report) {
     return (
       <div className="p-8 text-center text-gray-400 bg-gray-900 border border-gray-800 rounded-xl">
-        <Sparkles className="w-6 h-6 animate-spin mx-auto text-purple-400 mb-2" />
+        <RefreshCw className="w-6 h-6 animate-spin mx-auto text-purple-400 mb-2" />
         <p className="text-sm">Calculating NAAC Criterion 5 accreditation metrics & competency deltas...</p>
       </div>
     );

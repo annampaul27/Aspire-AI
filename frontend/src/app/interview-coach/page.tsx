@@ -2,14 +2,14 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowLeft, Mic, Video, ShieldCheck, Users } from "lucide-react";
+import { ArrowLeft, Mic, Video, ShieldCheck, Users } from "@/components/icons/Icons";
 import LiveInterviewStage from "@/components/interview/LiveInterviewStage";
 
 export default function InterviewCoachPage() {
   return (
     <div className="min-h-screen bg-[#FBFBFD] text-[#1D1D1F]">
       {/* Top Navbar */}
-      <header className="border-b border-[#E5E5EA] bg-[#FBFBFD]/90 backdrop-blur-md sticky top-0 z-40">
+      <header className="border-b border-[#E5E5EA] bg-[#FBFBFD]/90 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link

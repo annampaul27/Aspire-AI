@@ -20,7 +20,7 @@ import {
   TrendingUp,
   Clock,
   LogOut,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import RoleGuard from "@/components/auth/RoleGuard";
 import EnterpriseSettingsCard from "@/components/employer/EnterpriseSettingsCard";
 

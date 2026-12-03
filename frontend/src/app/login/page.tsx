@@ -24,7 +24,7 @@ import {
   User,
   Calendar,
   AlertTriangle,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import GithubIcon from "@/components/icons/GithubIcon";
 import { API_BASE_URL, BASE_SERVER_URL, fetchWithTimeout, setAuthToken } from "@/lib/api/client";
 
@@ -225,7 +225,7 @@ function LoginPageContent() {
     login("employer", empWorkEmail);
     addToast({
       type: "success",
-      title: "Organization Registered! 🏢",
+      title: "Organization Registered! ",
       message: `${empCompanyName} workspace initialized. ATS screening pipeline ready.`,
     });
     setIsLoading(false);
@@ -496,7 +496,7 @@ function LoginPageContent() {
                   <span>Remember session</span>
                 </label>
                 <span className="text-[11px] text-slate-500">
-                  {backendOnline ? "🟢 FastAPI Online" : "🟡 Offline Demo Mode"}
+                  {backendOnline ? "FastAPI Online" : "Offline Demo Mode"}
                 </span>
               </div>
 
@@ -680,7 +680,7 @@ function LoginPageContent() {
                           : "bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-700"
                       }`}
                     >
-                      {isSel ? "✓ " : "+ "}
+                      {isSel ? "" : "+ "}
                       {sk}
                     </button>
                   );
@@ -791,7 +791,7 @@ function LoginPageContent() {
 
         {/* Forgot Password Modal */}
         {showForgotModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-in fade-in">
             <div className="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-4 shadow-2xl">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
@@ -802,7 +802,7 @@ function LoginPageContent() {
                   onClick={() => setShowForgotModal(false)}
                   className="text-xs text-slate-400 hover:text-white"
                 >
-                  ✕
+                  Close
                 </button>
               </div>
               <p className="text-xs text-slate-300">

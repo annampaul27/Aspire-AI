@@ -22,7 +22,7 @@ import {
   Check,
   Settings,
   BarChart3,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import RoleGuard from "@/components/auth/RoleGuard";
 
 export default function EmployerPage() {

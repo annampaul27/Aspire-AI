@@ -8,11 +8,11 @@ import {
   Cpu,
   CheckCircle2,
   ExternalLink,
-  Sparkles,
   Zap,
   Award,
   ShieldCheck,
-} from "lucide-react";
+  RefreshCw,
+} from "@/components/icons/Icons";
 import GithubIcon from "@/components/icons/GithubIcon";
 import { GitHubAuditResult } from "@/lib/api";
 
@@ -48,10 +48,10 @@ export const GitHubAuditView: React.FC<GitHubAuditViewProps> = ({
       {/* Tab Controls */}
       <div className={`flex border-b border-slate-800 ${isModal ? "px-2" : "px-2"}`}>
         {[
-          { id: "audit", label: "📊 AST Overview & Score", icon: Code2 },
-          { id: "discrepancies", label: "🚨 Resume vs Code Discrepancies", icon: AlertTriangle },
-          { id: "repos", label: "📦 Audited Repositories", icon: Layers },
-          { id: "proof", label: "🛡️ Mint SHA-256 Proof", icon: Award },
+          { id: "audit", label: "AST Overview & Score", icon: Code2 },
+          { id: "discrepancies", label: "Resume vs Code Discrepancies", icon: AlertTriangle },
+          { id: "repos", label: "Audited Repositories", icon: Layers },
+          { id: "proof", label: "Mint SHA-256 Proof", icon: Award },
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -97,7 +97,7 @@ export const GitHubAuditView: React.FC<GitHubAuditViewProps> = ({
             <p className={`${isModal ? "text-sm" : "text-base"} font-semibold text-white`}>
               Auditing Codebase for @{username}
             </p>
-            <p className="text-xs text-purple-400 font-mono animate-pulse">
+            <p className="text-xs text-purple-400 font-mono">
               {scanningStep || "Parsing AST syntaxes and calculating code metrics..."}
             </p>
           </div>
@@ -399,7 +399,6 @@ export const GitHubAuditView: React.FC<GitHubAuditViewProps> = ({
                     {/* AI Resume Bullets */}
                     <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2.5">
                       <span className="text-xs font-semibold text-purple-400 flex items-center gap-2">
-                        <Sparkles className="w-3.5 h-3.5" />
                         <span>AI-Generated Resume Bullet Points</span>
                       </span>
                       <ul className="space-y-2">

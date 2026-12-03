@@ -8,11 +8,10 @@ import {
   MapPin,
   DollarSign,
   CheckCircle2,
-  Sparkles,
   ShieldCheck,
   Send,
   Layers,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import { useStore } from "@/lib/store";
 import { API_BASE_URL, BASE_SERVER_URL, fetchWithTimeout } from "@/lib/api/client";
 import confetti from "canvas-confetti";
@@ -126,7 +125,6 @@ export default function JobDetailsModal({ jobId, onClose }: JobDetailsModalProps
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gray-800">
               <div className="flex items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium bg-emerald-950 text-emerald-300 border border-emerald-800">
-                  <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
                   Eligible Match (≥80%)
                 </span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-xs text-blue-300 bg-blue-950 border border-blue-800">

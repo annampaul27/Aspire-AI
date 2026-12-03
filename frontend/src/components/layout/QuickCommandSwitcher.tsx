@@ -256,7 +256,7 @@ export default function QuickCommandSwitcher({
       role="dialog"
       aria-modal="true"
       aria-label="Feature Quick Switcher"
-      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/30 backdrop-blur-sm transition-opacity"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/30 transition-opacity"
       onClick={handleClose}
     >
       <div

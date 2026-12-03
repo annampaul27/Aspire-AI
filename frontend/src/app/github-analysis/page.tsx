@@ -6,7 +6,7 @@ import {
   ShieldCheck,
   RefreshCw,
   ArrowLeft,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import GithubIcon from "@/components/icons/GithubIcon";
 import { runDeepGitHubAudit, GitHubAuditResult } from "@/lib/backendApi";
 import GitHubAuditView from "@/components/github/GitHubAuditView";

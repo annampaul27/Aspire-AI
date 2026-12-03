@@ -11,10 +11,9 @@ import {
   AlertTriangle,
   ShieldCheck,
   Zap,
-  Sparkles,
   RotateCcw,
   Award,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 
 interface TestCaseResult {
   name: string;
@@ -276,7 +275,6 @@ export default function DynamicSandboxModal({
           <div className="p-4 rounded-lg bg-gray-950 border border-gray-800 space-y-3">
             <div className="flex items-center justify-between">
               <span className="font-semibold text-white flex items-center gap-1.5 text-xs">
-                <Sparkles className="w-3.5 h-3.5 text-blue-400" />
                 Target Challenge Setup
               </span>
             </div>

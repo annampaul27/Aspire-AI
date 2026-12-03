@@ -14,7 +14,7 @@ import {
   CheckCircle2,
   Send,
   Lock,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 
 interface CandidateScorecardDrawerProps {
   candidate: Candidate | null;
@@ -180,7 +180,7 @@ export default function CandidateScorecardDrawer({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex justify-end animate-fadeIn">
+    <div className="fixed inset-0 z-50 bg-black/60 flex justify-end animate-fadeIn">
       <div className="w-full max-w-xl bg-gray-900 border-l border-gray-800 h-full flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="p-4 border-b border-gray-800 flex items-center justify-between bg-gray-950/80">
@@ -517,7 +517,7 @@ export default function CandidateScorecardDrawer({
                     </div>
                     <div className="pb-3">
                       <p className="font-medium text-white">
-                        Moved from <strong className="text-gray-400">{h.from_stage}</strong> ➔ <strong className="text-blue-400">{h.to_stage.toUpperCase()}</strong>
+                        Moved from <strong className="text-gray-400">{h.from_stage}</strong> &rarr; <strong className="text-blue-400">{h.to_stage.toUpperCase()}</strong>
                       </p>
                       <p className="text-[11px] text-gray-500 mt-0.5">
                         By {h.changed_by} • {new Date(h.created_at).toLocaleString()}

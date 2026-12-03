@@ -15,7 +15,7 @@ import {
   Lock,
   History,
   X,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import { enterpriseApi } from "@/lib/api/enterprise";
 import {
   SSOConfig,
@@ -555,7 +555,7 @@ export default function EnterpriseSettingsCard({
 
       {/* Deliveries Modal */}
       {isDeliveriesModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
           <div className="relative w-full max-w-2xl max-h-[80vh] overflow-y-auto rounded-2xl border border-slate-800 bg-slate-950 p-6 shadow-2xl text-white">
             <div className="flex items-center justify-between pb-4 border-b border-slate-800">
               <h4 className="text-sm font-bold flex items-center gap-2">

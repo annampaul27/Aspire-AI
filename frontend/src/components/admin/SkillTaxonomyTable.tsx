@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useStore } from "@/lib/store";
-import { Network } from "lucide-react";
+import { Network } from "@/components/icons/Icons";
 
 export default function SkillTaxonomyTable() {
   const { taxonomy, addToast } = useStore();

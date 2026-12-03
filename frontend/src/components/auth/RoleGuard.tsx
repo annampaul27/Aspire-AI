@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useStore } from "@/lib/store";
 import { useMounted } from "@/lib/useMounted";
 import { RoleType } from "@/types";
-import { ShieldAlert, Lock, ArrowRight, GraduationCap, Briefcase, ShieldCheck, LogIn } from "lucide-react";
+import { ShieldAlert, Lock, ArrowRight, GraduationCap, Briefcase, ShieldCheck, LogIn } from "@/components/icons/Icons";
 
 interface RoleGuardProps {
   allowedRoles: RoleType[];
@@ -32,7 +32,7 @@ export default function RoleGuard({
   // Case 1: Unauthenticated
   if (!isAuthenticated || !currentUser) {
     return (
-      <div className="max-w-2xl mx-auto my-16 p-8 rounded-2xl bg-slate-900/90 border border-slate-800 text-center space-y-6 shadow-2xl backdrop-blur-xl">
+      <div className="max-w-2xl mx-auto my-16 p-8 rounded-2xl bg-slate-900/90 border border-slate-800 text-center space-y-6 shadow-2xl">
         <div className="w-16 h-16 mx-auto rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
           <Lock className="w-8 h-8" />
         </div>
@@ -70,7 +70,7 @@ export default function RoleGuard({
       currentUser.role === "employer" && allowedRoles.includes("student");
 
     return (
-      <div className="max-w-3xl mx-auto my-16 p-8 sm:p-10 rounded-3xl bg-slate-950 border border-rose-500/30 text-center space-y-6 shadow-2xl shadow-rose-950/20 backdrop-blur-xl relative overflow-hidden">
+      <div className="max-w-3xl mx-auto my-16 p-8 sm:p-10 rounded-3xl bg-slate-950 border border-rose-500/30 text-center space-y-6 shadow-2xl shadow-rose-950/20 relative overflow-hidden">
         {/* Glow ambient background */}
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-rose-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -81,7 +81,7 @@ export default function RoleGuard({
 
           <div className="space-y-2.5">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold">
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
               <span>ROLE-BASED ACCESS CONTROL (RBAC) RESTRICTED</span>
             </div>
 

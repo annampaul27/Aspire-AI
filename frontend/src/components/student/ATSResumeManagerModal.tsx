@@ -6,7 +6,6 @@ import { API_BASE_URL, fetchWithTimeout } from "@/lib/api/client";
 import {
   UploadCloud,
   FileText,
-  Sparkles,
   X,
   Plus,
   Trash2,
@@ -18,7 +17,7 @@ import {
   ShieldCheck,
   Check,
   Edit3,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 
 interface ATSResumeData {
   personal_info: {
@@ -400,7 +399,6 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                   Drag and drop or click to browse (.pdf format supported)
                 </p>
                 <div className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-mono text-cyan-400 bg-cyan-950/60 px-3 py-1 rounded-full border border-cyan-800">
-                  <Sparkles className="w-3.5 h-3.5" />
                   <span>Extracts to deterministic ATS JSON</span>
                 </div>
               </div>

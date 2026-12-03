@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useStore } from "@/lib/store";
-import { AlertTriangle, ShieldAlert, CheckCircle2 } from "lucide-react";
+import { AlertTriangle, ShieldAlert, CheckCircle2 } from "@/components/icons/Icons";
 
 export default function AnomalyMonitor() {
   const { anomalies, resolveAnomaly } = useStore();

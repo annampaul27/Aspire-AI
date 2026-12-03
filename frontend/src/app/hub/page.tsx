@@ -14,7 +14,7 @@ export default function BackendHubPage() {
           <div className="space-y-1.5">
             <div className="flex items-center gap-2.5">
               <span className="flex items-center justify-center w-8 h-8 rounded-xl bg-purple-500/20 border border-purple-500/40 text-purple-400 font-bold text-sm">
-                🧠
+                
               </span>
               <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
                 Backend AI Suite & 13-Course Academy
@@ -33,7 +33,7 @@ export default function BackendHubPage() {
               href="/demo"
               className="px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white shadow-md shadow-orange-500/20 transition-all"
             >
-              ⚡ Live Pitch Cockpit
+              Live Pitch Cockpit
             </Link>
             <Link
               href="/student"

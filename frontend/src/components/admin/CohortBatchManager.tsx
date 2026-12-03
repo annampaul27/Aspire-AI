@@ -8,13 +8,13 @@ import {
   CheckCircle2,
   AlertCircle,
   Clock,
-  Sparkles,
   ChevronDown,
   ChevronUp,
   Target,
   BarChart3,
   BookOpen,
-} from "lucide-react";
+  RefreshCw,
+} from "@/components/icons/Icons";
 import { tpoApi } from "@/lib/api/tpo";
 import { Cohort, CohortStudent, BatchDispatch } from "@/types";
 
@@ -101,7 +101,7 @@ export default function CohortBatchManager() {
   if (loading) {
     return (
       <div className="p-8 text-center text-gray-400 bg-gray-900 border border-gray-800 rounded-xl">
-        <Sparkles className="w-6 h-6 animate-spin mx-auto text-purple-400 mb-2" />
+        <RefreshCw className="w-6 h-6 animate-spin mx-auto text-purple-400 mb-2" />
         <p className="text-sm">Loading university cohorts & institutional rosters...</p>
       </div>
     );
@@ -398,7 +398,7 @@ export default function CohortBatchManager() {
 
       {/* 1-Click Batch Dispatch Modal */}
       {showDispatchModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70">
           <div className="w-full max-w-lg p-6 bg-gray-900 border border-gray-700 rounded-2xl shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-gray-800 pb-3">
               <div className="flex items-center gap-2">
@@ -409,7 +409,7 @@ export default function CohortBatchManager() {
                 onClick={() => setShowDispatchModal(false)}
                 className="text-gray-400 hover:text-white text-xs font-semibold"
               >
-                ✕
+                Close
               </button>
             </div>
 

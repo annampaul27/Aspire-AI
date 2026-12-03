@@ -12,8 +12,7 @@ import {
   TrendingUp,
   Eye,
   Mail,
-  Sparkles,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 
 interface TalentRadarProps {
   candidates: Candidate[];
@@ -115,8 +114,7 @@ export default function TalentRadar({
         <div className="p-4 rounded-xl bg-gray-900 border border-gray-800">
           <div className="flex items-center justify-between">
             <span className="text-xs text-gray-400">Est. Recruiter Time Saved</span>
-            <Sparkles className="w-4 h-4 text-blue-400" />
-          </div>
+            </div>
           <p className="text-2xl font-bold font-mono text-blue-400 mt-1">
             42.5 <span className="text-xs text-gray-400 font-sans font-normal">hrs</span>
           </p>
@@ -196,7 +194,7 @@ export default function TalentRadar({
           >
             {isAnonymizedScreening ? (
               <>
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-emerald-400" />
                 <Shield className="w-3.5 h-3.5 text-cyan-400" />
                 <span>Blind Merit Screening: ACTIVE</span>
               </>
@@ -334,7 +332,7 @@ export default function TalentRadar({
                             title="Click to inspect verification proof"
                           >
                             <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
-                            <span>✔ {cred.skillName.split(" ")[0]} ({tier})</span>
+                            <span>{cred.skillName.split(" ")[0]} ({tier})</span>
                           </button>
                         );
                       })
@@ -410,7 +408,7 @@ export default function TalentRadar({
                     title="Shortlist candidate"
                   >
                     <Mail className="w-3 h-3" />
-                    <span>{candidate.pipelineStatus === "shortlisted" ? "Shortlisted ✓" : "Shortlist"}</span>
+                    <span>{candidate.pipelineStatus === "shortlisted" ? "Shortlisted Done" : "Shortlist"}</span>
                   </button>
                 </div>
 
@@ -428,7 +426,6 @@ export default function TalentRadar({
                       className="flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium transition-colors"
                       title="Simulate candidate passing challenge"
                     >
-                      <Sparkles className="w-3 h-3" />
                       <span>Simulate Pass</span>
                     </button>
                   </div>

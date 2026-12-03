@@ -17,12 +17,11 @@ import {
   Edit3,
   Save,
   ArrowLeft,
-  Sparkles,
   Zap,
   Lock,
   LogOut,
   Briefcase,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import GithubIcon from "@/components/icons/GithubIcon";
 import RoleGuard from "@/components/auth/RoleGuard";
 
@@ -160,7 +159,7 @@ export default function StudentProfilePage() {
                         : "bg-amber-500/20 text-amber-300 border-amber-500/40"
                     }`}
                   >
-                    {isJobReady ? "🛡️ Job-Ready (Top Tier)" : "⚡ Bridgeable (Sprint Ready)"}
+                    {isJobReady ? "Job-Ready (Top Tier)" : "Bridgeable (Sprint Ready)"}
                   </span>
                 </div>
                 <p className="text-xs text-slate-300 flex items-center gap-2">
@@ -525,7 +524,6 @@ export default function StudentProfilePage() {
             {/* Quick Links & Learning Hub */}
             <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
               <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                 <span>Student Navigation Hub</span>
               </h3>
               <div className="space-y-2">

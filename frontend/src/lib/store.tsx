@@ -373,7 +373,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     addToast({
       type: "success",
-      title: `Welcome, ${newCandidate.fullName}! 🎉`,
+      title: `Welcome, ${newCandidate.fullName}! `,
       message: `Your student profile has been created and registered on Aspire AI.`,
     });
 
@@ -444,7 +444,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setCandidates(list);
     addToast({
       type: "success",
-      title: "25+ Campus Candidates Injected 🚀",
+      title: "25+ Campus Candidates Injected",
       message: `Populated ${list.length} multi-tier engineering candidates across IIT, NIT, BITS, VIT, and Tier-3 colleges.`,
     });
   };
@@ -643,7 +643,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     addToast({
       type: "credential",
-      title: "Real-Time Talent Liquidity (E9) ⚡",
+      title: "Real-Time Talent Liquidity (E9) ",
       message: `${
         isAnonymizedScreening ? cand.anonymizedId : cand.fullName
       } passed "${skillName}" sprint! Readiness boosted to ${boostedScore}% (${newTier.toUpperCase()}). Elevated on recruiter Talent Radar!`,
@@ -792,7 +792,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     addToast({
       type: "credential",
-      title: "Cryptographic Credential Minted! 🛡️",
+      title: "Cryptographic Credential Minted! ",
       message: `SHA-256 seal issued for ${credData.skillName}. Score: ${credData.score}%. Verification hash: ${hash.substring(0, 16)}...`,
     });
 

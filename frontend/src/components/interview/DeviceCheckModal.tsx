@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Camera, Mic, CheckCircle2, AlertCircle, X } from "lucide-react";
+import { Camera, Mic, CheckCircle2, AlertCircle, X } from "@/components/icons/Icons";
 
 interface DeviceCheckModalProps {
   isOpen: boolean;
@@ -85,7 +85,7 @@ export default function DeviceCheckModal({ isOpen, onClose, onReady }: DeviceChe
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
       <div className="relative w-full max-w-lg rounded-2xl border border-gray-800 bg-gray-950 p-6 shadow-2xl text-white">
         <button
           onClick={onClose}

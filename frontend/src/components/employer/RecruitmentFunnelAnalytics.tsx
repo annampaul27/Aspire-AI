@@ -29,7 +29,7 @@ import {
   Users,
   Zap,
   Code2,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 
 export default function RecruitmentFunnelAnalytics() {
   const { currentOrg, addToast } = useStore();
@@ -139,7 +139,7 @@ export default function RecruitmentFunnelAnalytics() {
                 Recruitment Funnel & Observability APM
               </h3>
               <span className="flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                 Live Telemetry
               </span>
             </div>
@@ -609,7 +609,7 @@ export default function RecruitmentFunnelAnalytics() {
 
       {/* Prometheus OpenMetrics Inspection Modal */}
       {showMetricsPreview && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
           <div className="bg-gray-900 border border-gray-800 rounded-xl max-w-2xl w-full p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">

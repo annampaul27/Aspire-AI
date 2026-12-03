@@ -30,7 +30,7 @@ import {
   ArrowRight,
   Bot,
   Video,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import GithubIcon from "@/components/icons/GithubIcon";
 import Link from "next/link";
 import RoleGuard from "@/components/auth/RoleGuard";

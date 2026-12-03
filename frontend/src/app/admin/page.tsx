@@ -17,7 +17,7 @@ import {
   KeyRound,
   GraduationCap,
   Award,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import RoleGuard from "@/components/auth/RoleGuard";
 
 export default function AdminPage() {

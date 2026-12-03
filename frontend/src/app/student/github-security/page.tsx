@@ -15,7 +15,6 @@ import {
   ExternalLink,
   Eye,
   ArrowLeft,
-  Sparkles,
   Zap,
   Award,
   Check,
@@ -23,7 +22,7 @@ import {
   Star,
   GitFork,
   FileCheck,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import GithubIcon from "@/components/icons/GithubIcon";
 import RoleGuard from "@/components/auth/RoleGuard";
 import {
@@ -414,7 +413,7 @@ export default function StudentGithubSecurityPage() {
                       : "bg-amber-500/20 text-amber-300 border-amber-500/40"
                   }`}
                 >
-                  {allClear ? "🛡️ Verified Pristine" : "⚠️ Remediations Pending"}
+                  {allClear ? "Verified Pristine" : "Remediations Pending"}
                 </span>
               </div>
             </div>
@@ -429,7 +428,7 @@ export default function StudentGithubSecurityPage() {
           <div className="p-4 rounded-2xl bg-gradient-to-r from-rose-950/40 via-amber-950/30 to-purple-950/40 border border-amber-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="p-2.5 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 shrink-0">
-                <Zap className="w-5 h-5 animate-pulse" />
+                <Zap className="w-5 h-5" />
               </div>
               <div>
                 <h3 className="text-sm font-bold text-white">
@@ -444,7 +443,6 @@ export default function StudentGithubSecurityPage() {
               onClick={handleFixAllRepositories}
               className="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-950/50 flex items-center justify-center gap-2 whitespace-nowrap transition-all"
             >
-              <Sparkles className="w-4 h-4" />
               <span>Fix All Repositories (1-Click Auto-Remediate)</span>
             </button>
           </div>
@@ -590,7 +588,7 @@ export default function StudentGithubSecurityPage() {
                         >
                           {!hasEnvFile ? <Check className="w-3 h-3" /> : <AlertTriangle className="w-3 h-3" />}
                           <span>
-                            {hasEnvFile ? "🚨 Committed .env Secret File (-30)!" : "No .env Leaked"}
+                            {hasEnvFile ? "Committed .env Secret File (-30)!" : "No .env Leaked"}
                           </span>
                         </span>
 
@@ -685,7 +683,6 @@ export default function StudentGithubSecurityPage() {
                             disabled={isRemediating}
                             className="px-3 py-1 rounded-lg text-xs font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white flex items-center gap-1 shadow-sm transition-all disabled:opacity-50"
                           >
-                            <Sparkles className="w-3 h-3" />
                             <span>1-Click Fix All</span>
                           </button>
                         )}
@@ -757,7 +754,7 @@ export default function StudentGithubSecurityPage() {
 
         {/* Code & Manifest Inspection Modal */}
         {inspectedRepo && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-in fade-in">
             <div className="w-full max-w-3xl rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                 <div className="flex items-center gap-2.5">
@@ -770,7 +767,7 @@ export default function StudentGithubSecurityPage() {
                   onClick={() => setInspectedRepo(null)}
                   className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300"
                 >
-                  ✕ Close
+                  Close Close
                 </button>
               </div>
 
@@ -784,7 +781,7 @@ export default function StudentGithubSecurityPage() {
                         key={m}
                         className="px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-300 border border-purple-500/20 text-xs font-mono"
                       >
-                        📄 {m}
+                        {m}
                       </span>
                     ))
                   ) : (

@@ -10,7 +10,7 @@ import {
   CheckCircle,
   Copy,
   Check,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import Link from "next/link";
 
 export default function CredentialLedger() {

@@ -6,10 +6,9 @@ import { useStore } from "@/lib/store";
 import { API_BASE_URL, fetchWithTimeout } from "@/lib/api/client";
 import {
   FileText,
-  Sparkles,
   X,
   ArrowRight,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 
 interface JobCreatorModalProps {
   onClose: () => void;
@@ -283,7 +282,6 @@ export default function JobCreatorModal({ onClose }: JobCreatorModalProps) {
                   disabled={isParsing || !rawJDText.trim()}
                   className="mt-3 flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium bg-blue-600 hover:bg-blue-500 text-white transition-colors disabled:opacity-50"
                 >
-                  <Sparkles className="w-4 h-4" />
                   {isParsing ? "Extracting Skills..." : "Extract Skills from Text"}
                 </button>
               </div>

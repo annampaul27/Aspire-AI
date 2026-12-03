@@ -7,7 +7,6 @@ import {
   Award,
   Download,
   Printer,
-  Sparkles,
   ShieldAlert,
   CheckCircle2,
   AlertTriangle,
@@ -16,7 +15,7 @@ import {
   RefreshCw,
   ChevronDown,
   ChevronUp,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import { MultiAgentPanelEvaluationResponse } from "@/types";
 
 interface MultiAgentPanelModalProps {
@@ -69,7 +68,7 @@ export default function MultiAgentPanelModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 overflow-y-auto">
       <div className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl border border-gray-800 bg-gray-950 p-6 md:p-8 shadow-2xl text-white">
         {/* Close Button */}
         <button
@@ -211,10 +210,10 @@ export default function MultiAgentPanelModal({
                         <div className="flex items-center gap-2.5">
                           <span className="text-lg p-1.5 rounded-lg bg-gray-800/80 font-bold">
                             {panelist.agent_id === "tech_lead"
-                              ? "👨‍💻"
+                              ? "‍"
                               : panelist.agent_id === "system_design"
-                              ? "⚡"
-                              : "🤝"}
+                              ? ""
+                              : ""}
                           </span>
                           <div>
                             <h4 className="text-xs font-bold text-white leading-tight">
@@ -369,7 +368,6 @@ export default function MultiAgentPanelModal({
             {/* Footer */}
             <div className="flex items-center justify-between border-t border-gray-800 pt-4 text-xs text-gray-400">
               <span className="flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
                 Multi-Agent Consensus Engine v2.0
               </span>
               <button

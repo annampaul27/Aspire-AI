@@ -2,13 +2,12 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import {
-  Sparkles,
   Building2,
   ArrowRight,
   X,
   ShieldCheck,
-  BellRing
-} from "lucide-react";
+  BellRing,
+} from "@/components/icons/Icons";
 import { UserNotification } from "@/types";
 import { API_BASE_URL, fetchWithTimeout } from "@/lib/api/client";
 
@@ -111,8 +110,7 @@ export default function RealtimeJobAlerts({
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-blue-950 border border-blue-800 flex items-center justify-center text-blue-400">
-                  <Sparkles className="w-4 h-4" />
-                </div>
+                  </div>
                 <div>
                   <div className="flex items-center gap-1.5">
                     <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-400">

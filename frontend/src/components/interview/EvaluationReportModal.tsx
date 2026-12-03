@@ -7,13 +7,12 @@ import {
   AlertTriangle,
   Download,
   Printer,
-  Sparkles,
   BarChart3,
   X,
   Volume2,
   Eye,
   Brain,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import { HireabilityEvaluationReport } from "@/lib/api/interviewCoach";
 
 interface EvaluationReportModalProps {
@@ -52,7 +51,7 @@ export default function EvaluationReportModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 overflow-y-auto">
       <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-gray-800 bg-gray-950 p-6 md:p-8 shadow-2xl text-white">
         {/* Close Button */}
         <button
@@ -238,7 +237,7 @@ export default function EvaluationReportModal({
         {/* Model Senior Response */}
         <div className="mt-6 rounded-xl border border-gray-800 bg-gray-900/80 p-5">
           <h4 className="text-sm font-bold text-gray-200 flex items-center gap-2 mb-2">
-            <Sparkles className="h-4 w-4 text-emerald-400" /> Model Senior-Level Response
+            Model Senior-Level Response
           </h4>
           <p className="text-xs text-gray-300 leading-relaxed font-mono bg-black/40 p-3.5 rounded-lg border border-gray-800/80">
             {report.model_senior_response}

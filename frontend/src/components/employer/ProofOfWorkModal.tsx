@@ -16,7 +16,7 @@ import {
   X,
   Copy,
   Check,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import Link from "next/link";
 
 interface ProofOfWorkModalProps {
@@ -161,7 +161,7 @@ export default function ProofOfWorkModal({
                       {verificationResult.loading
                         ? "Calculating Client-Side Digest..."
                         : verificationResult.verified
-                        ? "Cryptographic Integrity Verified ✓"
+                        ? "Cryptographic Integrity Verified Done"
                         : "Integrity Mismatch / Corrupted"}
                     </h4>
                     <p className="text-xs text-gray-400 mt-0.5">
@@ -261,7 +261,7 @@ export default function ProofOfWorkModal({
                       Q{idx + 1}: {ans.question}
                     </span>
                     <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 shrink-0">
-                      Correct ✓
+                      Correct Done
                     </span>
                   </div>
                   <div className="p-2.5 rounded bg-gray-900 border border-gray-800 text-emerald-300 font-mono text-xs">

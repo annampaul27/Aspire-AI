@@ -5,14 +5,13 @@ import {
   Volume2,
   Mic,
   Square,
-  Sparkles,
   Zap,
   AlertCircle,
   HelpCircle,
   Send,
   Camera,
   Users,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import {
   interviewCoachApi,
   RoleTopicPreset,
@@ -315,7 +314,7 @@ export default function LiveInterviewStage() {
   return (
     <div className="space-y-6">
       {/* Top Controls Bar */}
-      <div className="rounded-2xl border border-gray-800 bg-gray-900/60 p-5 backdrop-blur-md">
+      <div className="rounded-2xl border border-gray-800 bg-gray-900/60 p-5">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1">
             {/* Role Select */}
@@ -400,7 +399,6 @@ export default function LiveInterviewStage() {
               disabled={isLoadingQuestion}
               className="flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-2.5 text-sm font-bold text-white hover:bg-emerald-500 shadow-lg shadow-emerald-950 disabled:opacity-50"
             >
-              <Sparkles className="h-4 w-4" />
               {isLoadingQuestion ? "Formulating Scenario..." : "Generate Question"}
             </button>
           </div>
@@ -473,7 +471,7 @@ export default function LiveInterviewStage() {
               </div>
               <p className="text-sm font-semibold text-amber-100">{followUp.probe_question}</p>
               {followUp.hint && (
-                <p className="text-xs text-amber-300/80 mt-2 font-mono">💡 Hint: {followUp.hint}</p>
+                <p className="text-xs text-amber-300/80 mt-2 font-mono">Hint: {followUp.hint}</p>
               )}
             </div>
           )}
@@ -490,7 +488,7 @@ export default function LiveInterviewStage() {
                   disabled={!question}
                   className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all ${
                     isRecording
-                      ? "bg-red-600 text-white animate-pulse"
+                      ? "bg-red-600 text-white"
                       : "bg-emerald-600 text-white hover:bg-emerald-500 disabled:opacity-40"
                   }`}
                 >
@@ -573,11 +571,11 @@ export default function LiveInterviewStage() {
 
               {/* HUD Badge Overlay */}
               <div className="absolute top-3 left-3 flex gap-2">
-                <span className="rounded-md bg-black/70 backdrop-blur-md px-2.5 py-1 text-[11px] font-bold text-emerald-400 border border-emerald-500/30">
-                  👁️ Gaze: {eyeContactPercent}%
+                <span className="rounded-md bg-black/70 px-2.5 py-1 text-[11px] font-bold text-emerald-400 border border-emerald-500/30">
+                  Gaze: {eyeContactPercent}%
                 </span>
-                <span className="rounded-md bg-black/70 backdrop-blur-md px-2.5 py-1 text-[11px] font-bold text-blue-400 border border-blue-500/30">
-                  ⚡ {wpm} WPM
+                <span className="rounded-md bg-black/70 px-2.5 py-1 text-[11px] font-bold text-blue-400 border border-blue-500/30">
+                  {wpm} WPM
                 </span>
               </div>
             </div>

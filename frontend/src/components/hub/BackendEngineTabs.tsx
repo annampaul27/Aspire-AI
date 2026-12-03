@@ -18,7 +18,7 @@ import {
   ShieldCheck,
   TrendingUp,
   Activity,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import GithubIcon from "@/components/icons/GithubIcon";
 import {
   fetchAllCourses,
@@ -200,12 +200,12 @@ export default function BackendEngineTabs({
   };
 
   const tabs = [
-    { id: 1, label: "📚 13-Course Academy", badge: "13 Courses", router: "/api/v1/courses" },
-    { id: 2, label: "🧭 90-Day Roadmap", badge: "Career Compass", router: "/api/v1/career-compass" },
-    { id: 3, label: "🐙 GitHub AST Verifier", badge: "Anti-Fraud Radar", router: "features/github_analysis" },
-    { id: 4, label: "🎤 AI Coach & Capstone", badge: "5 Grill Qs", router: "features/interview_coach" },
-    { id: 5, label: "💼 60-JD Matcher & CTC", badge: "60 JDs Live", router: "jobs.py + 60 JDs" },
-    { id: 6, label: "🔔 FR-04 Worker & Routers", badge: "10 Routers Online", router: "notifications.py (FR-04)" },
+    { id: 1, label: "13-Course Academy", badge: "13 Courses", router: "/api/v1/courses" },
+    { id: 2, label: "90-Day Roadmap", badge: "Career Compass", router: "/api/v1/career-compass" },
+    { id: 3, label: "GitHub AST Verifier", badge: "Anti-Fraud Radar", router: "features/github_analysis" },
+    { id: 4, label: "AI Coach & Capstone", badge: "5 Grill Qs", router: "features/interview_coach" },
+    { id: 5, label: "60-JD Matcher & CTC", badge: "60 JDs Live", router: "jobs.py + 60 JDs" },
+    { id: 6, label: "FR-04 Worker & Routers", badge: "10 Routers Online", router: "notifications.py (FR-04)" },
   ];
 
   return (
@@ -214,7 +214,7 @@ export default function BackendEngineTabs({
       <div className="px-6 py-4 bg-gradient-to-r from-slate-900 via-purple-950/40 to-slate-900 border-b border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-400 font-bold text-sm">
-            ⚡
+            
           </div>
           <div>
             <div className="flex items-center gap-2">
@@ -380,7 +380,7 @@ export default function BackendEngineTabs({
 
             {/* Lesson Reader Modal */}
             {activeLessonModal && (
-              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
                 <div className="max-w-3xl w-full max-h-[85vh] bg-slate-950 border border-slate-800 rounded-2xl p-6 flex flex-col space-y-4 overflow-hidden">
                   <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                     <h3 className="text-sm font-bold text-white flex items-center gap-2">
@@ -391,7 +391,7 @@ export default function BackendEngineTabs({
                       onClick={() => setActiveLessonModal(null)}
                       className="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800"
                     >
-                      ✕ Close
+                      Close Close
                     </button>
                   </div>
 
@@ -417,7 +417,7 @@ export default function BackendEngineTabs({
 
             {/* Timed Mock Test Modal */}
             {activeMockTest && (
-              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85">
                 <div className="max-w-2xl w-full max-h-[90vh] bg-slate-950 border border-slate-800 rounded-2xl p-6 flex flex-col space-y-4 overflow-hidden">
                   <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                     <div>
@@ -433,7 +433,7 @@ export default function BackendEngineTabs({
                       onClick={() => setActiveMockTest(null)}
                       className="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800"
                     >
-                      ✕ Cancel
+                      Close Cancel
                     </button>
                   </div>
 
@@ -461,7 +461,7 @@ export default function BackendEngineTabs({
                                   <span className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center text-[9px] ${
                                     isChecked ? "border-purple-400 bg-purple-500 text-white" : "border-slate-700"
                                   }`}>
-                                    {isChecked && "✓"}
+                                    {isChecked && "Done"}
                                   </span>
                                   <span>{opt}</span>
                                 </button>
@@ -652,7 +652,7 @@ export default function BackendEngineTabs({
                   title="Open Student GitHub Defense & Secret Shield"
                 >
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>🛡️ Secret Shield & 1-Click Fix</span>
+                  <span>Secret Shield & 1-Click Fix</span>
                 </Link>
               </div>
             </div>
@@ -866,7 +866,7 @@ export default function BackendEngineTabs({
                             }}
                             className="text-xs font-medium text-purple-400 hover:text-purple-300 flex items-center gap-1"
                           >
-                            <span>{copiedCapstoneId === cap.id ? "✓ Copied Blueprint" : "Copy README Blueprint"}</span>
+                            <span>{copiedCapstoneId === cap.id ? "Copied Blueprint" : "Copy README Blueprint"}</span>
                           </button>
                         </div>
                       </div>
@@ -937,7 +937,7 @@ export default function BackendEngineTabs({
                     <div className="flex flex-wrap gap-1 text-[10px]">
                       {m.matched_skills.map((s) => (
                         <span key={s} className="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
-                          ✓ {s}
+                          {s}
                         </span>
                       ))}
                       {m.missing_skills.map((s) => (
@@ -1007,7 +1007,7 @@ export default function BackendEngineTabs({
                 className="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white shadow-lg shadow-orange-500/25 flex items-center gap-2"
               >
                 <Zap className={`w-3.5 h-3.5 ${workerLoading ? "animate-spin" : ""}`} />
-                <span>{workerLoading ? "Sweeping Deadlines..." : "⚡ Trigger FR-04 Sprint Deadline Worker"}</span>
+                <span>{workerLoading ? "Sweeping Deadlines..." : "Trigger FR-04 Sprint Deadline Worker"}</span>
               </button>
             </div>
 
@@ -1049,7 +1049,7 @@ export default function BackendEngineTabs({
                       <span className="text-[10px] font-mono font-bold text-slate-400 uppercase">
                         {r.router}
                       </span>
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-emerald-400" />
                     </div>
                     <div className="text-xs font-bold text-white font-mono">{r.status}</div>
                     <div className="flex items-center justify-between text-[10px] text-slate-500 font-mono">

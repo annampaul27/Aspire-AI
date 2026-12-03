@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { useStore, ToastNotification } from "@/lib/store";
-import { CheckCircle2, AlertTriangle, Info, ShieldCheck, X } from "lucide-react";
+import { CheckCircle2, AlertTriangle, Info, ShieldCheck, X } from "@/components/icons/Icons";
 
 interface ToastItemProps {
   toast: ToastNotification;
@@ -68,7 +68,7 @@ function ToastCard({ toast, onDismiss, durationMs = 4000 }: ToastItemProps) {
     <div
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`pointer-events-auto relative overflow-hidden flex flex-col p-3.5 rounded-xl bg-slate-900/95 backdrop-blur-xl border ${borderColor} shadow-2xl shadow-slate-950/80 transition-all duration-200 animate-in fade-in slide-in-from-bottom-3`}
+      className={`pointer-events-auto relative overflow-hidden flex flex-col p-3.5 rounded-xl bg-slate-900/95 border ${borderColor} shadow-2xl shadow-slate-950/80 transition-all duration-200 animate-in fade-in slide-in-from-bottom-3`}
     >
       <div className="flex items-start gap-2.5">
         {icon}

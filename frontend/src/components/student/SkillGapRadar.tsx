@@ -9,7 +9,7 @@ import {
   Zap,
   CheckCircle2,
   Lock,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 
 interface SkillGapRadarProps {
   onLaunchSprint: (skillId: string) => void;

@@ -6,7 +6,6 @@ import {
   GraduationCap,
   Briefcase,
   CheckCircle2,
-  Sparkles,
   ShieldCheck,
   ArrowRight,
   HelpCircle,
@@ -22,7 +21,7 @@ import {
   Lock,
   RefreshCw,
   CheckCircle,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import { useStore } from "@/lib/store";
 import {
   billingApi,
@@ -139,7 +138,7 @@ export default function PricingRevenuePage() {
 
       addToast({
         type: "success",
-        title: "Subscription Activated! 🚀",
+        title: "Subscription Activated!",
         message: `Plan ${selectedPlanModal.name} (${billingCycle}) is active. Live quotas provisioned!`,
       });
       setCheckoutStep("success");
@@ -187,11 +186,11 @@ export default function PricingRevenuePage() {
   const copySlideToClipboard = () => {
     const slideText = `### Monetization & Revenue Model
 
-🎓 1. Job Seekers & Students (Upskilling)
+1. Job Seekers & Students (Upskilling)
 • Free Tier (₹0): Resume upload, Skill Gap Delta Radar, micro-sprints, and free bug-fix sandbox challenges.
 • Pro Upskilling (₹299/mo): AI mock interviews, deep GitHub code analysis, and personalized 90-day career roadmaps.
 
-💼 2. Employers & Recruiters (B2B SaaS)
+2. Employers & Recruiters (B2B SaaS)
 • Starter / Bootstrapped Startup (₹4,999/mo): 25 evaluations/mo, Talent Radar, & 3-tier candidate segmentation (Job-Ready, Bridgeable, Mismatch).
 • Growth / Scale-Up (₹14,999/mo): 150 evaluations/mo, 1-Click Gap Sprints, Blind Screening toggles, & Kanban collaboration pipelines.
 • Enterprise / Corporate (₹49,999/mo): Unlimited evaluations, custom bug repositories, ATS webhooks, and secure shareable shortlists (/verify/[hash]).
@@ -277,7 +276,6 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-[#E5E5EA] pb-8">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F5F7] border border-[#E5E5EA] text-[#1D1D1F] text-xs font-medium mb-3">
-              <Sparkles className="w-3.5 h-3.5 text-[#0071E3]" />
               <span>Transparent & Proof-Driven Monetization</span>
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1D1D1F] tracking-tight">
@@ -328,7 +326,7 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
         {/* OPTIONAL: PPT PRESENTATION SLIDE MODE                      */}
         {/* ========================================================= */}
         {isSlideMode && (
-          <div className="relative rounded-3xl border-2 border-amber-500/50 bg-slate-900/95 backdrop-blur-2xl p-6 sm:p-10 shadow-2xl space-y-8 animate-in fade-in zoom-in-95 duration-200">
+          <div className="relative rounded-3xl border-2 border-amber-500/50 bg-slate-900/95 p-6 sm:p-10 shadow-2xl space-y-8 animate-in fade-in zoom-in-95 duration-200">
             {/* Slide Badge */}
             <div className="flex items-center justify-between border-b border-slate-800 pb-4">
               <div className="flex items-center gap-2">
@@ -374,7 +372,6 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
                   <div className="p-4 rounded-xl bg-gradient-to-br from-emerald-950/40 via-purple-950/30 to-slate-900 border border-purple-500/40">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-sm font-bold text-white flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-purple-400" />
                         <span>Pro Upskilling</span>
                       </span>
                       <span className="text-xs font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">
@@ -1316,12 +1313,11 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
       {/* LIVE SUBSCRIPTION CHECKOUT & PAYMENT MODAL                */}
       {/* ========================================================= */}
       {selectedPlanModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 animate-in fade-in">
           <div className="w-full max-w-lg rounded-2xl bg-white border border-[#E5E5EA] p-6 shadow-xl space-y-5">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-3">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#0071E3]" />
                 <h3 className="text-base font-semibold text-[#1D1D1F]">
                   Checkout: {selectedPlanModal.name}
                 </h3>
@@ -1334,7 +1330,7 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
                 }}
                 className="text-[#6E6E73] hover:text-[#1D1D1F] text-sm"
               >
-                ✕
+                Close
               </button>
             </div>
 
@@ -1391,7 +1387,7 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
                       }`}
                     >
                       <div className="flex items-center justify-between w-full">
-                        <span className="text-xs font-semibold text-[#1D1D1F]">🌐 Stripe</span>
+                        <span className="text-xs font-semibold text-[#1D1D1F]">Stripe</span>
                         {paymentProvider === "stripe" && (
                           <Check className="w-3.5 h-3.5 text-[#0071E3]" />
                         )}

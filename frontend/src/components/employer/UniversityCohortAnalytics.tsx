@@ -11,7 +11,7 @@ import {
   TrendingUp,
   CheckCircle2,
   X,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 
 export default function UniversityCohortAnalytics() {
   const { currentOrg, addToast } = useStore();
@@ -107,7 +107,7 @@ export default function UniversityCohortAnalytics() {
               className="flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium bg-gray-800 hover:bg-gray-700 border border-gray-700 text-white transition-colors shrink-0"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>{exported ? "Dossier Exported ✓" : "Export NAAC/NIRF Dossier"}</span>
+              <span>{exported ? "Dossier Exported Done" : "Export NAAC/NIRF Dossier"}</span>
             </button>
           </div>
         </div>

@@ -10,7 +10,7 @@ import {
   Lock,
   Eye,
   EyeOff,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 
 interface ResumeUploadDrawerProps {
   onClose: () => void;
@@ -245,7 +245,7 @@ export default function ResumeUploadDrawer({ onClose }: ResumeUploadDrawerProps)
             </div>
             {isParsing && (
               <div className="w-32 h-1 bg-gray-800 rounded-full mx-auto overflow-hidden">
-                <div className="w-full h-full bg-blue-500 animate-pulse" />
+                <div className="w-full h-full bg-blue-500" />
               </div>
             )}
           </div>

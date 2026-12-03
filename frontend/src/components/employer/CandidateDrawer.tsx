@@ -15,10 +15,9 @@ import {
   GraduationCap,
   Calendar,
   Send,
-  Sparkles,
   Zap,
   Shield,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import GithubIcon from "@/components/icons/GithubIcon";
 import { GitHubAnalysisModal } from "@/components/student/GitHubAnalysisModal";
 
@@ -167,7 +166,6 @@ export default function CandidateDrawer({
                     className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium transition-colors"
                     title="Simulate candidate completing challenge"
                   >
-                    <Sparkles className="w-3.5 h-3.5" />
                     <span>Simulate Pass</span>
                   </button>
                 </div>

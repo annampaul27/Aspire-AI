@@ -295,7 +295,7 @@ export async function triggerFR04DeadlineWorker(): Promise<FR04WorkerSweepResult
         title: "Senior Distributed Systems Engineer",
         company: "Acme HyperScale Systems",
         hours_remaining: 4,
-        alert_message: "🚨 SPRINT DEADLINE: Closes in 4 hours for Acme HyperScale Systems (FinTech Unicorn)!",
+        alert_message: "SPRINT DEADLINE: Closes in 4 hours for Acme HyperScale Systems (FinTech Unicorn)!",
       },
       {
         job_id: "job-cloud-02",

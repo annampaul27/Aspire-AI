@@ -20,7 +20,7 @@ import {
   Terminal,
   LogOut,
   ExternalLink,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import RoleGuard from "@/components/auth/RoleGuard";
 
 export default function AdminProfilePage() {

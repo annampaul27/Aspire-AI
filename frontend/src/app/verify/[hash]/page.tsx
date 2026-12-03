@@ -16,8 +16,7 @@ import {
   Share2,
   Printer,
   ExternalLink,
-  Sparkles,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import Link from "next/link";
 
 export default function VerifyCredentialPage() {
@@ -173,7 +172,6 @@ export default function VerifyCredentialPage() {
               </>
             ) : (
               <>
-                <Sparkles className="w-3.5 h-3.5 text-purple-400" />
                 <span>Copy GitHub Badge</span>
               </>
             )}
@@ -201,7 +199,7 @@ export default function VerifyCredentialPage() {
       </div>
 
       {/* Main Certificate Card */}
-      <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-6 sm:p-8 shadow-2xl backdrop-blur-xl">
+      <div className="rounded-2xl bg-slate-900/90 border border-slate-800 p-6 sm:p-8 shadow-2xl">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 pb-6 border-b border-slate-800">
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">

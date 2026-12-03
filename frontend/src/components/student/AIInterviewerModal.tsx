@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import {
-  Sparkles,
   Bot,
   CheckCircle2,
   AlertTriangle,
@@ -12,7 +11,7 @@ import {
   X,
   Sliders,
   Send,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import { API_BASE_URL, fetchWithTimeout } from "@/lib/api/client";
 
 interface AIInterviewerModalProps {
@@ -161,7 +160,7 @@ export default function AIInterviewerModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 animate-fadeIn">
       <div className="w-full max-w-3xl max-h-[90vh] rounded-2xl bg-gray-900 border border-gray-800 shadow-2xl flex flex-col overflow-hidden">
         {/* Header */}
         <div className="p-5 border-b border-gray-800 bg-[#0c1220] flex items-center justify-between">
@@ -224,7 +223,6 @@ export default function AIInterviewerModal({
           {/* Generate Action Button */}
           {!activeQuestion && (
             <div className="p-8 rounded-xl bg-gray-950/60 border border-gray-800/80 text-center space-y-3">
-              <Sparkles className="w-8 h-8 text-purple-400 mx-auto" />
               <div>
                 <h4 className="text-sm font-semibold text-white">Ready for your AI Mock Interview?</h4>
                 <p className="text-xs text-gray-400 mt-1 max-w-md mx-auto">
@@ -243,7 +241,6 @@ export default function AIInterviewerModal({
                   </>
                 ) : (
                   <>
-                    <Sparkles className="w-3.5 h-3.5" />
                     <span>Generate Interview Question</span>
                   </>
                 )}
@@ -299,7 +296,7 @@ export default function AIInterviewerModal({
                 {/* Hints Accordion */}
                 {showHints && (
                   <div className="p-3 rounded-lg bg-amber-950/20 border border-amber-800/60 text-xs space-y-1.5 text-amber-200 animate-fadeIn">
-                    <span className="font-semibold text-amber-300 block">💡 Technical Hints:</span>
+                    <span className="font-semibold text-amber-300 block">Technical Hints:</span>
                     <ul className="list-disc list-inside space-y-0.5 text-[11px] text-amber-300/90">
                       {activeQuestion.hints.map((h, i) => (
                         <li key={i}>{h}</li>
@@ -319,7 +316,7 @@ export default function AIInterviewerModal({
                     onClick={handleFillSampleAnswer}
                     className="text-[11px] font-medium text-purple-400 hover:text-purple-300 flex items-center gap-1 transition-colors"
                   >
-                    <span>⚡ 1-Click Fill Sample Answer</span>
+                    <span>1-Click Fill Sample Answer</span>
                   </button>
                 </div>
 
@@ -431,7 +428,7 @@ export default function AIInterviewerModal({
                       {evaluation.strengths && evaluation.strengths.length > 0 && (
                         <div className="p-3 rounded-lg bg-gray-900/90 border border-gray-800 space-y-1.5">
                           <span className="text-[11px] font-semibold text-purple-300 block">
-                            🎯 Demonstrated Competencies:
+                            Demonstrated Competencies:
                           </span>
                           <div className="flex flex-wrap gap-1.5">
                             {evaluation.strengths.map((str, sIdx) => (
@@ -449,7 +446,7 @@ export default function AIInterviewerModal({
                       {evaluation.recommended_topics && evaluation.recommended_topics.length > 0 && (
                         <div className="p-3 rounded-lg bg-gray-900/90 border border-gray-800 space-y-1.5">
                           <span className="text-[11px] font-semibold text-blue-300 block">
-                            📚 Recommended Focus Areas:
+                            Recommended Focus Areas:
                           </span>
                           <div className="flex flex-wrap gap-1.5">
                             {evaluation.recommended_topics.map((top, tIdx) => (
@@ -469,7 +466,7 @@ export default function AIInterviewerModal({
                   {/* Ideal Model Answer */}
                   <div className="p-3 rounded-lg bg-gray-900 border border-gray-800 text-xs space-y-1">
                     <span className="text-[10px] uppercase font-mono text-gray-400 block font-semibold">
-                      💡 Benchmark Ideal Response:
+                      Benchmark Ideal Response:
                     </span>
                     <p className="text-[11px] text-gray-300 leading-relaxed">
                       {evaluation.better_answer}

@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useStore } from "@/lib/store";
-import { Building2, CheckCircle, Ban } from "lucide-react";
+import { Building2, CheckCircle, Ban } from "@/components/icons/Icons";
 
 export default function OrgManager() {
   const { organizations, setOrganizations, addToast } = useStore();

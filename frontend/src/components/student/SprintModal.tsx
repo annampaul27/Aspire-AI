@@ -5,7 +5,6 @@ import { MicroSprintData } from "@/types";
 import { useStore } from "@/lib/store";
 import confetti from "canvas-confetti";
 import {
-  Sparkles,
   BookOpen,
   Bug,
   HelpCircle,
@@ -16,7 +15,7 @@ import {
   X,
   ExternalLink,
   Zap,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import Link from "next/link";
 
 interface SprintModalProps {
@@ -50,7 +49,7 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
       if (part === 3 && !quizFinished) {
         setTabBlurEvents((prev) => {
           const updated = prev + 1;
-          const warningMsg = `⚠️ Anti-Cheat Warning (S8): Window focus lost! Tab blur count: ${updated}. All blur events are recorded in your cryptographic audit log.`;
+          const warningMsg = `Anti-Cheat Warning (S8): Window focus lost! Tab blur count: ${updated}. All blur events are recorded in your cryptographic audit log.`;
           setTabBlurWarning(warningMsg);
           logAnomaly({
             type: "Tab-blur Threshold Exceeded",
@@ -182,14 +181,13 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 animate-in fade-in">
       <div className="relative w-full max-w-3xl rounded-2xl glass-panel-elevated border-cyan-500/50 p-6 shadow-2xl flex flex-col max-h-[92vh]">
         {/* Header */}
         <div className="flex items-start justify-between pb-4 border-b border-slate-800">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-              <Sparkles className="w-5 h-5" />
-            </div>
+              </div>
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base font-semibold text-white">
@@ -412,7 +410,7 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
                 <div className="flex items-center gap-2">
                   <Clock
                     className={`w-4 h-4 ${
-                      timeLeft <= 20 ? "text-red-400 animate-pulse" : "text-cyan-400"
+                      timeLeft <= 20 ? "text-red-400" : "text-cyan-400"
                     }`}
                   />
                   <div className="font-mono text-xs font-bold">
@@ -483,8 +481,8 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
                 >
                   <strong className="block mb-1 font-mono uppercase text-[10px]">
                     {selectedOption === currentQ.correctOptionIndex
-                      ? "✓ Correct Answer Explanation (S9)"
-                      : "✕ Diagnostic Explanation (S9)"}
+                      ? "Correct Answer Explanation (S9)"
+                      : "Close Diagnostic Explanation (S9)"}
                   </strong>
                   <p>{currentQ.explanations[currentQ.correctOptionIndex]}</p>
                 </div>

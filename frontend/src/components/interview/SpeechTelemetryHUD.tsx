@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Gauge, Eye, MessageSquare, AlertTriangle, ShieldCheck } from "lucide-react";
+import { Gauge, Eye, MessageSquare, AlertTriangle, ShieldCheck } from "@/components/icons/Icons";
 
 interface SpeechTelemetryHUDProps {
   wpm: number;
@@ -34,7 +34,7 @@ export default function SpeechTelemetryHUD({
   };
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 bg-gray-950/80 border border-gray-800/80 backdrop-blur-md rounded-xl p-3.5 shadow-xl text-white">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 bg-gray-950/80 border border-gray-800/80 rounded-xl p-3.5 shadow-xl text-white">
       {/* 1. Speaking Cadence / WPM */}
       <div className="flex flex-col gap-1 rounded-lg bg-gray-900/60 border border-gray-800/60 p-2.5">
         <div className="flex items-center justify-between text-xs text-gray-400">

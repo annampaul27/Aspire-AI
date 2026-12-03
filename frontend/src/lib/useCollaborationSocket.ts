@@ -92,7 +92,7 @@ export function useCollaborationSocket({
 
                 addToast({
                   type: "info",
-                  title: `🔄 Real-Time Pipeline Update`,
+                  title: `Real-Time Pipeline Update`,
                   message: `${data.changed_by?.name || "A team member"} moved ${data.candidate_name || "candidate"} to ${data.to_stage.toUpperCase()}.`,
                 });
               }
@@ -115,7 +115,7 @@ export function useCollaborationSocket({
               }
               addToast({
                 type: "info",
-                title: `💬 New Recruiter Note`,
+                title: `New Recruiter Note`,
                 message: `${data.author_name || "A recruiter"} posted a private candidate note.`,
               });
               break;

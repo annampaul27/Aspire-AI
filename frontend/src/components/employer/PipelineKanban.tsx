@@ -6,7 +6,7 @@ import { useStore } from "@/lib/store";
 import { useCollaborationSocket } from "@/lib/useCollaborationSocket";
 import { collaborationApi } from "@/lib/api/collaboration";
 import CandidateScorecardDrawer from "./CandidateScorecardDrawer";
-import { ShieldCheck, Star, ArrowRight, ArrowLeft } from "lucide-react";
+import { ShieldCheck, Star, ArrowRight, ArrowLeft } from "@/components/icons/Icons";
 
 interface PipelineKanbanProps {
   onSelectCandidate: (candidate: Candidate) => void;
@@ -96,7 +96,7 @@ export default function PipelineKanban({
           >
             <span
               className={`w-2 h-2 rounded-full ${
-                isConnected ? "bg-emerald-400 animate-pulse" : "bg-gray-500"
+                isConnected ? "bg-emerald-400" : "bg-gray-500"
               }`}
             />
             <span className="font-semibold">

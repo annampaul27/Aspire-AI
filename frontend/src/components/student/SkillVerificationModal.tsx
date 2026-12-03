@@ -15,7 +15,7 @@ import {
   RotateCcw,
   Bookmark,
   Check,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 
 interface QuestionItem {
   id: string;
@@ -489,7 +489,7 @@ export default function SkillVerificationModal({
       badge_metadata: badgeTier ? {
         tier: badgeTier,
         title: `${badgeTier} Certified Specialist`,
-        icon: badgeTier === "Diamond" ? "💎" : badgeTier === "Gold" ? "🥇" : badgeTier === "Silver" ? "🥈" : "🥉",
+        icon: badgeTier === "Diamond" ? "" : badgeTier === "Gold" ? "" : badgeTier === "Silver" ? "" : "",
         accent_color: badgeTier === "Diamond" ? "#06B6D4" : badgeTier === "Gold" ? "#F59E0B" : badgeTier === "Silver" ? "#94A3B8" : "#CD7F32",
         description: `Verified competency achieved with ${scorePercent}% pass rate.`,
       } : undefined,
@@ -594,7 +594,7 @@ export default function SkillVerificationModal({
                 id="assessment-timer-display"
                 className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl border font-mono text-sm font-bold shadow-sm transition-colors ${
                   isTimerCritical
-                    ? "bg-rose-950/80 border-rose-500 text-rose-300 animate-pulse"
+                    ? "bg-rose-950/80 border-rose-500 text-rose-300"
                     : "bg-slate-900 border-slate-700 text-cyan-400"
                 }`}
               >
@@ -627,7 +627,7 @@ export default function SkillVerificationModal({
               {/* Badge Icon / Status */}
               <div className="mx-auto w-20 h-20 rounded-2xl flex items-center justify-center text-4xl shadow-inner border border-white/10 bg-slate-900">
                 {gradeResult.verification_status === "Passed" ? (
-                  gradeResult.badge_metadata?.icon || "🏅"
+                  gradeResult.badge_metadata?.icon || ""
                 ) : (
                   <XCircle className="w-12 h-12 text-rose-400" />
                 )}
@@ -688,16 +688,16 @@ export default function SkillVerificationModal({
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
                   <div className={`p-1.5 rounded border ${gradeResult.badge_tier === "Diamond" ? "bg-cyan-950 border-cyan-500 text-cyan-300 font-bold" : "border-slate-800 text-slate-400"}`}>
-                    💎 Diamond (≥95%)
+                    Diamond (≥95%)
                   </div>
                   <div className={`p-1.5 rounded border ${gradeResult.badge_tier === "Gold" ? "bg-amber-950 border-amber-500 text-amber-300 font-bold" : "border-slate-800 text-slate-400"}`}>
-                    🥇 Gold (85-94%)
+                    Gold (85-94%)
                   </div>
                   <div className={`p-1.5 rounded border ${gradeResult.badge_tier === "Silver" ? "bg-slate-800 border-slate-500 text-slate-200 font-bold" : "border-slate-800 text-slate-400"}`}>
-                    🥈 Silver (75-84%)
+                    Silver (75-84%)
                   </div>
                   <div className={`p-1.5 rounded border ${gradeResult.badge_tier === "Bronze" ? "bg-orange-950 border-orange-700 text-orange-300 font-bold" : "border-slate-800 text-slate-400"}`}>
-                    🥉 Bronze (70-74%)
+                    Bronze (70-74%)
                   </div>
                 </div>
                 <p className="text-[10px] text-slate-500 italic mt-1">
