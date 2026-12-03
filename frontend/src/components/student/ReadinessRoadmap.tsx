@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useStore } from "@/lib/store";
+import { API_BASE_URL, fetchWithTimeout } from "@/lib/api/client";
 import {
   Compass,
   Clock,
@@ -98,7 +99,7 @@ export default function ReadinessRoadmap({ onLaunchSprint }: ReadinessRoadmapPro
 
   const handleRefreshFit = async () => {
     try {
-      const res = await fetch("http://localhost:8000/api/v1/fit-scores", {
+      const res = await fetchWithTimeout(`${API_BASE_URL}/fit-scores`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -148,7 +149,7 @@ export default function ReadinessRoadmap({ onLaunchSprint }: ReadinessRoadmapPro
         .filter((s) => !s.isCompleted)
         .map((s) => s.skill.name);
 
-      const res = await fetch("http://localhost:8000/api/v1/roadmaps/generate", {
+      const res = await fetchWithTimeout(`${API_BASE_URL}/roadmaps/generate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -34,6 +34,7 @@ import {
 import GithubIcon from "@/components/icons/GithubIcon";
 import Link from "next/link";
 import RoleGuard from "@/components/auth/RoleGuard";
+import { API_BASE_URL, fetchWithTimeout } from "@/lib/api/client";
 
 export default function StudentPage() {
   const { currentStudent, activeJob } = useStore();
@@ -53,7 +54,7 @@ export default function StudentPage() {
   useEffect(() => {
     async function fetchDeadlines() {
       try {
-        const res = await fetch("http://localhost:8000/api/v1/notifications?user_id=cand-1");
+        const res = await fetchWithTimeout(`${API_BASE_URL}/notifications?user_id=cand-1`);
         if (res.ok) {
           const data = await res.json();
           const deadlines = (data.notifications || []).filter(
@@ -70,7 +71,7 @@ export default function StudentPage() {
 
   const handleMarkAlertRead = async (notifId: string) => {
     try {
-      await fetch(`http://localhost:8000/api/v1/notifications/${notifId}/read`, {
+      await fetchWithTimeout(`${API_BASE_URL}/notifications/${notifId}/read`, {
         method: "PATCH",
       });
       setDeadlineAlerts((prev) =>

@@ -26,7 +26,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import GithubIcon from "@/components/icons/GithubIcon";
-import { setAuthToken } from "@/lib/api/client";
+import { API_BASE_URL, BASE_SERVER_URL, fetchWithTimeout, setAuthToken } from "@/lib/api/client";
 
 function LoginPageContent() {
   const router = useRouter();
@@ -87,7 +87,7 @@ function LoginPageContent() {
   const [showOfflineFallback, setShowOfflineFallback] = useState<boolean>(false);
 
   useEffect(() => {
-    fetch("http://localhost:8000/health")
+    fetchWithTimeout(`${BASE_SERVER_URL}/health`, {}, 3000)
       .then((res) => {
         if (res.ok) setBackendOnline(true);
       })
@@ -134,7 +134,7 @@ function LoginPageContent() {
     const targetOrg = orgId || selectedOrgId;
 
     try {
-      const response = await fetch("http://localhost:8000/api/v1/auth/login", {
+      const response = await fetchWithTimeout(`${API_BASE_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -163,7 +163,7 @@ function LoginPageContent() {
     } catch (err) {
       console.warn("Backend authentication connection failed:", err);
       setAuthError(
-        "Authentication service unreachable on http://localhost:8000. Start the backend or proceed in simulated mode."
+        `Authentication service unreachable (${BASE_SERVER_URL}). Start the backend or proceed in simulated mode.`
       );
       setShowOfflineFallback(true);
     } finally {
@@ -182,7 +182,7 @@ function LoginPageContent() {
 
     try {
       // Try registering with backend
-      await fetch("http://localhost:8000/api/v1/auth/register", {
+      await fetchWithTimeout(`${API_BASE_URL}/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

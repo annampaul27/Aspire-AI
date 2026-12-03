@@ -45,23 +45,23 @@ export default function PrivacyPage() {
             </p>
             <ul className="list-disc pl-5 space-y-2 text-[#424245]">
               <li>
-                <strong>Account Credentials:</strong> Full name, professional email address, account password
-                hashes (bcrypt hashed with work factor 12), and institutional affiliation (university or employer).
+                <strong>Account Credentials:</strong> Full name, email address, bcrypt password hashes,
+                and institutional affiliation (university or employer).
               </li>
               <li>
                 <strong>Code Assessment Data:</strong> Source code submissions, unit test execution logs,
-                time-to-completion metrics, and performance telemetry (runtime duration and memory allocation).
+                time-to-completion metrics, and execution latency telemetry.
               </li>
               <li>
                 <strong>Acoustic and Conversational Telemetry:</strong> In the Multimodal Interview Coach Studio,
-                audio signals are analyzed for speaking pace (words per minute), pause intervals, and technical
-                lexicon density. Audio streams are processed in ephemeral server memory and are not used to train
-                public foundation models.
+                speech transcripts and microphone telemetry are analyzed for speaking pace (words per minute),
+                filler rate, and technical lexicon clarity. When Groq/Gemini LLM keys are configured, evaluation
+                prompts are sent to the configured inference provider; otherwise local heuristic scoring is used.
               </li>
               <li>
-                <strong>Public GitHub Information:</strong> When you connect your GitHub profile, we inspect
-                public repository metadata, commit frequencies, and language distributions to construct verified
-                skills profiles. We do not access private repositories without explicit authorization.
+                <strong>Public GitHub Information:</strong> When you analyze a GitHub handle, we inspect
+                public repository metadata, commit activity, and dependency/config files to assess engineering
+                readiness.
               </li>
             </ul>
           </section>
@@ -72,13 +72,12 @@ export default function PrivacyPage() {
             </h2>
             <p>
               When a verified credential is minted, a canonical JSON payload containing the evaluation score,
-              date, and an anonymous candidate identifier is hashed using SHA-256. This 64-character hexadecimal
-              digest is recorded on the verification ledger.
+              date, skill identifier, and candidate identifier is hashed using SHA-256. This 64-character
+              hexadecimal digest is recorded in the verification ledger.
             </p>
             <p>
-              Public verification links display only the assessment title, score percentile, and institutional
-              signing authority. Personal contact information (such as email or telephone numbers) is never
-              exposed on public verification endpoints.
+              Public verification links display the assessment title, verified score, candidate display name,
+              and canonical audit payload. [DRAFT: Review whether public pages should omit or mask any identifier fields prior to public release.]
             </p>
           </section>
 
@@ -87,9 +86,9 @@ export default function PrivacyPage() {
               4. Multi-Tenant Isolation and Data Storage
             </h2>
             <p>
-              Enterprise and university tenant data is strictly segregated using tenant-specific identifiers
-              and row-level database policies. Data at rest is encrypted using AES-256. All communications
-              between client browsers, microservices, and execution sandboxes are enforced over TLS 1.3.
+              Organization data is partitioned by organization identifier (`org_id`) and role-based access
+              dependencies (`require_role`). Database storage uses SQLAlchemy-backed SQLite in local development
+              or PostgreSQL in production deployments. [DRAFT: Specify hosting region, backup retention schedule, and encryption-at-rest configuration once production infrastructure is provisioned.]
             </p>
           </section>
 
@@ -98,19 +97,17 @@ export default function PrivacyPage() {
               5. Third-Party Data Processors
             </h2>
             <p>
-              We partner with trusted third-party service providers solely to deliver core infrastructure:
+              Depending on deployment configuration, Aspire AI integrates with external providers:
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-[#424245]">
               <li>
-                <strong>Payment Infrastructure:</strong> Razorpay (INR transactions) and Stripe (USD transactions)
-                process subscription payments. Aspire AI does not store raw credit card numbers.
+                <strong>Payment Infrastructure:</strong> Razorpay (INR) and Stripe (USD) for subscription billing.
               </li>
               <li>
-                <strong>Authentication & Identity:</strong> Secure JWT cookies and OAuth providers (GitHub).
+                <strong>LLM & Code Sandbox Providers:</strong> Groq or Google Gemini APIs (when configured) and optional remote Judge0 execution containers.
               </li>
               <li>
-                <strong>Cloud Infrastructure:</strong> Managed container runtimes hosted in compliant ISO 27001
-                and SOC 2 certified data centers.
+                <strong>Source Code Platforms:</strong> GitHub REST API for public repository audits.
               </li>
             </ul>
           </section>
@@ -120,16 +117,11 @@ export default function PrivacyPage() {
               6. Your Rights and Data Retention
             </h2>
             <p>
-              You maintain full control over your personal data. You have the right to:
+              [DRAFT - PENDING LEGAL REVIEW: Define formal data retention windows, automated erasure SLA,
+              and verified GDPR/CCPA/DPDP contact channel before external launch.]
             </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-[#424245]">
-              <li>Export your complete assessment history, telemetry scores, and canonical credential payloads.</li>
-              <li>Request the permanent erasure of your account, candidate profile, and historical submission records.</li>
-              <li>Opt out of optional interview audio telemetry recording at any time during practice sessions.</li>
-            </ul>
             <p>
-              To exercise these rights, submit a written request to <span className="font-mono text-[#0071E3]">privacy@aspire-ai.internal</span>.
-              Requests are fulfilled within 30 calendar days.
+              Privacy Inquiries: <span className="font-mono text-[#0071E3]">[DRAFT: privacy-contact@example.com]</span>
             </p>
           </section>
 
@@ -138,10 +130,8 @@ export default function PrivacyPage() {
               7. Security Disclosures
             </h2>
             <p>
-              If you identify a potential security vulnerability within our isolated sandboxes, credential
-              verification endpoints, or authentication flows, please contact our security team directly at
-              <span className="font-mono text-[#0071E3]"> security@aspire-ai.internal</span>. We operate a coordinated
-              vulnerability disclosure process.
+              [DRAFT - PENDING LEGAL REVIEW: Replace with monitored security disclosure email and PGP key before public deployment.]{" "}
+              Contact: <span className="font-mono text-[#0071E3]">[DRAFT: security-contact@example.com]</span>.
             </p>
           </section>
 

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useStore } from "@/lib/store";
+import { BASE_SERVER_URL, fetchWithTimeout } from "@/lib/api/client";
 import {
   analyticsApi,
 } from "@/lib/api/analytics";
@@ -98,8 +99,7 @@ export default function RecruitmentFunnelAnalytics() {
 
   const handleFetchPrometheusPreview = async () => {
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-      const res = await fetch(`${baseUrl}/metrics`);
+      const res = await fetchWithTimeout(`${BASE_SERVER_URL}/metrics`);
       if (res.ok) {
         const text = await res.text();
         setRawPrometheusText(text);

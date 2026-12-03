@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useStore } from "@/lib/store";
+import { API_BASE_URL, fetchWithTimeout } from "@/lib/api/client";
 import {
   X,
   Play,
@@ -87,8 +88,8 @@ export default function DynamicSandboxModal({
     setMintedSuccess(false);
 
     try {
-      const apiUrl = "http://localhost:8000/api/v1/sandbox/generate-challenge";
-      const res = await fetch(apiUrl, {
+      const apiUrl = `${API_BASE_URL}/sandbox/generate-challenge`;
+      const res = await fetchWithTimeout(apiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -127,8 +128,8 @@ export default function DynamicSandboxModal({
     setIsRunningTests(true);
     setErrorMessage(null);
     try {
-      const apiUrl = "http://localhost:8000/api/v1/sandbox/run-tests";
-      const res = await fetch(apiUrl, {
+      const apiUrl = `${API_BASE_URL}/sandbox/run-tests`;
+      const res = await fetchWithTimeout(apiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

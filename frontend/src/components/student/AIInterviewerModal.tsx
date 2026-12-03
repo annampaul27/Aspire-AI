@@ -13,6 +13,7 @@ import {
   Sliders,
   Send,
 } from "lucide-react";
+import { API_BASE_URL, fetchWithTimeout } from "@/lib/api/client";
 
 interface AIInterviewerModalProps {
   isOpen: boolean;
@@ -86,7 +87,7 @@ export default function AIInterviewerModal({
     setShowHints(false);
 
     try {
-      const response = await fetch("http://localhost:8000/api/v1/career-compass/interview/question", {
+      const response = await fetchWithTimeout(`${API_BASE_URL}/career-compass/interview/question`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ role, topic }),
@@ -119,7 +120,7 @@ export default function AIInterviewerModal({
     setIsEvaluating(true);
 
     try {
-      const response = await fetch("http://localhost:8000/api/v1/career-compass/interview/evaluate", {
+      const response = await fetchWithTimeout(`${API_BASE_URL}/career-compass/interview/evaluate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -19,7 +19,7 @@ import {
 } from "./mockData";
 import { CAMPUS_25_CANDIDATES } from "./campusCandidatesSeed";
 import { computeSHA256, canonicalizeJSON } from "./crypto";
-import { clearAuthToken } from "./api/client";
+import { API_BASE_URL, fetchWithTimeout, clearAuthToken } from "./api/client";
 
 export interface ToastNotification {
   id: string;
@@ -455,7 +455,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     // Call FastAPI Sprint Dispatch API (E6)
     try {
-      await fetch("http://localhost:8000/api/v1/sprints/dispatch", {
+      await fetchWithTimeout(`${API_BASE_URL}/sprints/dispatch`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -516,7 +516,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     // Call FastAPI Sprint Complete API (E9)
     try {
-      const res = await fetch("http://localhost:8000/api/v1/sprints/complete", {
+      const res = await fetchWithTimeout(`${API_BASE_URL}/sprints/complete`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -718,7 +718,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     // Notify backend sprint registry (E9)
     try {
-      fetch("http://localhost:8000/api/v1/sprints/complete", {
+      fetchWithTimeout(`${API_BASE_URL}/sprints/complete`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

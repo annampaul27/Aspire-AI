@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useStore } from "@/lib/store";
+import { API_BASE_URL, fetchWithTimeout } from "@/lib/api/client";
 import {
   UploadCloud,
   FileText,
@@ -65,13 +66,13 @@ export default function ResumeUploadDrawer({ onClose }: ResumeUploadDrawerProps)
 
     try {
       // First attempt authentic ATS parsing engine
-      let response = await fetch("http://localhost:8000/api/v1/resume/parse", {
+      let response = await fetchWithTimeout(`${API_BASE_URL}/resume/parse`, {
         method: "POST",
         body: formData,
       });
 
       if (!response.ok) {
-        response = await fetch("http://localhost:8000/api/v1/ats/parse-resume", {
+        response = await fetchWithTimeout(`${API_BASE_URL}/ats/parse-resume`, {
           method: "POST",
           body: formData,
         });
@@ -145,7 +146,7 @@ export default function ResumeUploadDrawer({ onClose }: ResumeUploadDrawerProps)
 
     // Persist to relational database backend if available
     try {
-      await fetch("http://localhost:8000/api/v1/resume/save-profile", {
+      await fetchWithTimeout(`${API_BASE_URL}/resume/save-profile`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

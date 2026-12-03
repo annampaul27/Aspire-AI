@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { UserNotification } from "@/types";
+import { API_BASE_URL, fetchWithTimeout } from "@/lib/api/client";
 
 interface NotificationCenterProps {
   userId?: string;
@@ -17,7 +18,7 @@ export default function NotificationCenter({ userId = "cand-1" }: NotificationCe
 
   const fetchNotifications = React.useCallback(async () => {
     try {
-      const res = await fetch(`http://localhost:8000/api/v1/notifications?user_id=${userId}`);
+      const res = await fetchWithTimeout(`${API_BASE_URL}/notifications?user_id=${userId}`);
       if (res.ok) {
         const data = await res.json();
         setNotifications(data.notifications || []);
@@ -63,7 +64,7 @@ export default function NotificationCenter({ userId = "cand-1" }: NotificationCe
     setUnreadCount((prev) => Math.max(0, prev - 1));
 
     try {
-      await fetch(`http://localhost:8000/api/v1/notifications/${notificationId}/read`, {
+      await fetchWithTimeout(`${API_BASE_URL}/notifications/${notificationId}/read`, {
         method: "PATCH",
       });
     } catch {
@@ -76,7 +77,7 @@ export default function NotificationCenter({ userId = "cand-1" }: NotificationCe
     setUnreadCount(0);
 
     try {
-      await fetch("http://localhost:8000/api/v1/notifications/mark-all-read", {
+      await fetchWithTimeout(`${API_BASE_URL}/notifications/mark-all-read`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ user_id: userId }),

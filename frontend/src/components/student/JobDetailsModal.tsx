@@ -14,6 +14,7 @@ import {
   Layers,
 } from "lucide-react";
 import { useStore } from "@/lib/store";
+import { API_BASE_URL, BASE_SERVER_URL, fetchWithTimeout } from "@/lib/api/client";
 import confetti from "canvas-confetti";
 
 interface JobDetailsModalProps {
@@ -49,12 +50,12 @@ export default function JobDetailsModal({ jobId, onClose }: JobDetailsModalProps
     const fetchJob = async () => {
       setIsLoading(true);
       try {
-        const res = await fetch(`http://localhost:8000/api/jobs/${jobId}`);
+        const res = await fetchWithTimeout(`${BASE_SERVER_URL}/api/jobs/${jobId}`);
         if (res.ok) {
           const data = await res.json();
           setJob(data);
         } else {
-          const res2 = await fetch(`http://localhost:8000/api/v1/jobs/${jobId}`);
+          const res2 = await fetchWithTimeout(`${API_BASE_URL}/jobs/${jobId}`);
           if (res2.ok) {
             const data2 = await res2.json();
             setJob(data2);

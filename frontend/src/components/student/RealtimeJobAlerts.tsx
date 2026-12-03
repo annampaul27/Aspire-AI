@@ -10,6 +10,7 @@ import {
   BellRing
 } from "lucide-react";
 import { UserNotification } from "@/types";
+import { API_BASE_URL, fetchWithTimeout } from "@/lib/api/client";
 
 interface RealtimeJobAlertsProps {
   userId?: string;
@@ -27,7 +28,7 @@ export default function RealtimeJobAlerts({
 
   const fetchJobMatchNotifications = React.useCallback(async () => {
     try {
-      const res = await fetch(`http://localhost:8000/api/v1/notifications?user_id=${userId}`);
+      const res = await fetchWithTimeout(`${API_BASE_URL}/notifications?user_id=${userId}`);
       if (!res.ok) return;
       const data = await res.json();
       const allNotifs: UserNotification[] = data.notifications || [];
@@ -83,7 +84,7 @@ export default function RealtimeJobAlerts({
 
   const handleMarkAsRead = async (notifId: string) => {
     try {
-      await fetch(`http://localhost:8000/api/v1/notifications/${notifId}/read`, {
+      await fetchWithTimeout(`${API_BASE_URL}/notifications/${notifId}/read`, {
         method: "PATCH",
       });
       setJobMatches((prev) =>

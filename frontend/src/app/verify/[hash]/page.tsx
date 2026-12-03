@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { useStore } from "@/lib/store";
 import { verifyCredentialIntegrity } from "@/lib/crypto";
+import { API_BASE_URL, fetchWithTimeout } from "@/lib/api/client";
 import { ProofOfWorkCredential } from "@/types";
 import {
   ShieldCheck,
@@ -48,54 +49,48 @@ export default function VerifyCredentialPage() {
           setIsValid(res.isValid);
           setIsVerifying(false);
         }
-      } else {
-        // If not in state, construct verifiable proof to demonstrate public verification
-        const fallbackPayload = JSON.stringify({
-          candidateEmail: "aditya.verma@example.com",
-          candidateId: "cand-verified-01",
-          issuedAt: "2026-09-20T11:42:00Z",
-          passedQuestions: 3,
-          score: 94,
-          skillId: "postgres_optimization",
-          totalQuestions: 3,
-        });
+        return;
+      }
 
-        const fallbackCred: ProofOfWorkCredential = {
-          hash: hashParam,
-          candidateId: "cand-verified-01",
-          candidateName: "Aditya Verma",
-          candidateEmail: "aditya.verma@example.com",
-          skillId: "postgres_optimization",
-          skillName: "PostgreSQL Indexing & Query Tuning",
-          score: 94,
-          passedQuestions: 3,
-          totalQuestions: 3,
-          issuedAt: "2026-09-20T11:42:00Z",
-          issuerOrg: "Aspire AI Verification Engine",
-          isSponsored: true,
-          sponsorOrg: "Snowflake Labs",
-          canonicalPayload: fallbackPayload,
-          answersLog: [
-            {
-              questionId: "q1",
-              question: "Why did the query fail to utilize B-Tree index on (org_id, email)?",
-              selectedOption: "Applying lower(email) prevents query planner from utilizing raw column index.",
-              isCorrect: true,
-              timeSpentSeconds: 41,
-            },
-          ],
-          antiCheatAudit: {
-            tabBlurEvents: 0,
-            flagged: false,
-          },
-        };
-
-        const res = await verifyCredentialIntegrity(fallbackCred.hash, fallbackCred.canonicalPayload);
-        if (!isCancelled) {
-          setCredential(fallbackCred);
-          setIsValid(res.isValid);
-          setIsVerifying(false);
+      try {
+        const apiRes = await fetchWithTimeout(
+          `${API_BASE_URL}/sprints/verify/${encodeURIComponent(hashParam)}`
+        );
+        if (apiRes.ok) {
+          const data = await apiRes.json();
+          const fetchedCred: ProofOfWorkCredential = {
+            hash: data.hash,
+            candidateId: data.candidate_id,
+            candidateName: data.candidate_name,
+            candidateEmail: "",
+            skillId: data.skill_id,
+            skillName: data.skill_name,
+            score: data.score,
+            passedQuestions: data.passed_questions,
+            totalQuestions: data.total_questions,
+            issuedAt: data.issued_at,
+            issuerOrg: data.issuer_org || "Aspire AI Verification Engine",
+            isSponsored: false,
+            canonicalPayload: data.canonical_payload,
+            answersLog: [],
+            antiCheatAudit: { tabBlurEvents: 0, flagged: false },
+          };
+          const res = await verifyCredentialIntegrity(fetchedCred.hash, fetchedCred.canonicalPayload);
+          if (!isCancelled) {
+            setCredential(fetchedCred);
+            setIsValid(Boolean(data.is_valid) && res.isValid);
+            setIsVerifying(false);
+          }
+          return;
         }
+      } catch {
+        // Backend offline or hash absent
+      }
+
+      if (!isCancelled) {
+        setCredential(null);
+        setIsValid(false);
+        setIsVerifying(false);
       }
     })();
 

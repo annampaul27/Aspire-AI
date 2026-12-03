@@ -67,33 +67,33 @@ export default function TermsPage() {
               3. Code Sandbox Acceptable Use Policy
             </h2>
             <p>
-              All code submissions execute within containerized gVisor micro-sandboxes allocated with
-              a ceiling of 2.0 vCPU, 512 MB RAM, and zero egress networking. You explicitly agree not to:
+              Code submissions execute inside AST-filtered Python subprocesses with a strict 3.0-second
+              wall-clock timeout, ephemeral in-memory SQLite benchmark environments, or configured remote
+              Judge0 execution adapters. You explicitly agree not to:
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-[#424245]">
-              <li>Attempt to circumvent container boundaries, access host kernel structures, or execute fork bombs.</li>
-              <li>Deploy automated scripts designed to mine cryptocurrency, exfiltrate test harness memory, or conduct denial-of-service attempts.</li>
-              <li>Submit malicious payloads, reverse engineer proprietary evaluation harnesses, or interfere with tenant isolation.</li>
+              <li>Attempt to circumvent AST static analysis filters, access host file systems, or spawn unauthorized subprocesses.</li>
+              <li>Deploy automated scripts designed to mine cryptocurrency, exhaust host memory, or conduct denial-of-service attempts.</li>
+              <li>Submit malicious payloads, reverse engineer evaluation harnesses, or interfere with tenant isolation.</li>
             </ul>
             <p className="text-xs text-[#6E6E73] bg-[#F5F5F7] p-3 rounded-lg border border-[#E5E5EA]">
-              Violation of the Sandbox Acceptable Use Policy results in immediate credential revocation,
-              permanent IP blocklisting, and notification to affiliated institutional sponsors.
+              Violation of the Sandbox Acceptable Use Policy may result in credential revocation,
+              account suspension, and notification to affiliated institutional sponsors.
             </p>
           </section>
 
           <section className="space-y-3">
             <h2 className="text-lg font-semibold text-[#1D1D1F] tracking-tight">
-              4. Cryptographic Credential Authority
+              4. Cryptographic Credential Integrity
             </h2>
             <p>
-              Credentials minted by Aspire AI are deterministic SHA-256 digests generated from canonical
-              JSON payloads conforming to RFC 8785. The platform guarantees mathematical verification of
-              unaltered credentials against registered institutional public keys.
+              Credentials minted by Aspire AI are deterministic SHA-256 digests computed over sorted-key
+              canonical JSON payloads and persisted in the platform verification ledger. Anyone with the
+              digest can verify that the stored payload has not been altered.
             </p>
             <p>
-              Aspire AI reserves the right to issue revocation markers on the public ledger if an assessment
-              is subsequently determined to have been completed through proxy test-taking, harness tampering,
-              or confirmed plagiarism.
+              Aspire AI reserves the right to revoke a credential record if an assessment is determined
+              to have been completed through proxy test-taking, harness tampering, or confirmed plagiarism.
             </p>
           </section>
 
@@ -102,11 +102,10 @@ export default function TermsPage() {
               5. Multi-Tenant Subscriptions and Billing
             </h2>
             <p>
-              Candidate accounts are complimentary for standard public modules. Employer ATS and
+              Candidate accounts are complimentary for core diagnostic modules. Employer ATS and
               Institutional Governance consoles are billed monthly or annually in accordance with the
-              published pricing schedule. Payments are processed through authorized payment gateways
-              (Razorpay for INR transactions, Stripe for USD transactions). Subscriptions renew automatically
-              unless cancelled prior to the end of the current billing cycle.
+              published pricing schedule. Payment workflows integrate Razorpay (INR) and Stripe (USD)
+              test/production adapters. [DRAFT: Finalize refund policy, tax/GST invoicing entity, and cancellation notice window before commercial launch.]
             </p>
           </section>
 
@@ -124,12 +123,11 @@ export default function TermsPage() {
 
           <section className="space-y-3">
             <h2 className="text-lg font-semibold text-[#1D1D1F] tracking-tight">
-              7. Governance and Dispute Resolution
+              7. Governance, Legal Entity, and Dispute Resolution
             </h2>
             <p>
-              These Terms are governed by and construed in accordance with the laws of Delaware, USA,
-              without regard to its conflict of law principles. Any dispute arising from these Terms will
-              be resolved through binding confidential arbitration.
+              [DRAFT - PENDING LEGAL REVIEW: Insert registered legal entity name, registered business
+              address, governing jurisdiction, and formal dispute resolution clause prior to commercial launch.]
             </p>
           </section>
 

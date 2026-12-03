@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { useStore } from "@/lib/store";
+import { API_BASE_URL, fetchWithTimeout } from "@/lib/api/client";
 import confetti from "canvas-confetti";
 import {
   Clock,
@@ -96,7 +97,7 @@ export default function SkillVerificationModal({
     let isMounted = true;
     async function loadQuestions() {
       try {
-        const res = await fetch(`http://localhost:8000/api/v1/assessments/${skillId}/questions`);
+        const res = await fetchWithTimeout(`${API_BASE_URL}/assessments/${skillId}/questions`);
         if (res.ok) {
           const data = await res.json();
           if (isMounted && data.questions && data.questions.length >= REQUIRED_QUESTIONS_COUNT) {
@@ -387,7 +388,7 @@ export default function SkillVerificationModal({
     const timeSpent = TOTAL_TEST_SECONDS - secondsRemaining;
 
     try {
-      const response = await fetch("http://localhost:8000/api/v1/assessments/grade", {
+      const response = await fetchWithTimeout(`${API_BASE_URL}/assessments/grade`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

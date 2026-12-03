@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { SkillNode } from "@/types";
 import { useStore } from "@/lib/store";
+import { API_BASE_URL, fetchWithTimeout } from "@/lib/api/client";
 import {
   FileText,
   Sparkles,
@@ -90,7 +91,7 @@ export default function JobCreatorModal({ onClose }: JobCreatorModalProps) {
     setIsParsing(true);
 
     try {
-      const response = await fetch("http://localhost:8000/api/v1/ats/parse-jd", {
+      const response = await fetchWithTimeout(`${API_BASE_URL}/ats/parse-jd`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ raw_text: rawJDText }),

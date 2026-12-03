@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useStore } from "@/lib/store";
+import { API_BASE_URL, fetchWithTimeout } from "@/lib/api/client";
 import {
   UploadCloud,
   FileText,
@@ -180,7 +181,7 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
       const uploadFormData = new FormData();
       uploadFormData.append("file", file);
 
-      const response = await fetch("http://localhost:8000/api/v1/resume/parse", {
+      const response = await fetchWithTimeout(`${API_BASE_URL}/resume/parse`, {
         method: "POST",
         body: uploadFormData,
       });
@@ -215,7 +216,7 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
 
   const handleSaveProfile = async () => {
     try {
-      const response = await fetch("http://localhost:8000/api/v1/resume/save-profile", {
+      const response = await fetchWithTimeout(`${API_BASE_URL}/resume/save-profile`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
