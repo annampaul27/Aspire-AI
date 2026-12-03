@@ -256,34 +256,34 @@ function LoginPageContent() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 text-slate-100">
+    <div className="min-h-screen bg-[#FBFBFD] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 text-[#1D1D1F]">
       <div className="sm:mx-auto sm:w-full sm:max-w-xl">
         {/* Brand Logo & Headline */}
         <div className="text-center space-y-2">
           <Link href="/" className="inline-flex items-center gap-2.5 group">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-purple-600 via-indigo-600 to-blue-500 flex items-center justify-center shadow-lg shadow-purple-950/60 ring-2 ring-purple-500/30 group-hover:scale-105 transition-transform">
+            <div className="w-11 h-11 rounded-2xl bg-[#0071E3] hover:bg-[#0077ED] flex items-center justify-center shadow-sm transition-colors">
               <ShieldCheck className="w-6 h-6 text-white" />
             </div>
-            <span className="text-2xl font-black tracking-tight text-white">
-              Aspire <span className="text-purple-400">AI</span>
+            <span className="text-2xl font-black tracking-tight text-[#1D1D1F]">
+              Aspire <span className="text-[#0071E3]">AI</span>
             </span>
           </Link>
-          <h2 className="text-2xl font-bold tracking-tight text-white">
+          <h2 className="text-2xl font-bold tracking-tight text-[#1D1D1F]">
             Unified Career & Talent Gateway
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#6E6E73]">
             Sign in to your role dashboard or register a new candidate / employer profile.
           </p>
         </div>
 
         {/* Mode Switcher Tabs */}
-        <div className="mt-6 p-1 bg-slate-900/90 rounded-2xl border border-slate-800 flex items-center shadow-inner">
+        <div className="mt-6 p-1 bg-white rounded-2xl border border-[#E5E5EA] flex items-center shadow-sm">
           <button
             onClick={() => setActiveTab("login")}
             className={`flex-1 py-2 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-all ${
               activeTab === "login"
-                ? "bg-purple-600 text-white shadow-md shadow-purple-950/50"
-                : "text-slate-400 hover:text-white"
+                ? "bg-[#0071E3] text-white shadow-md"
+                : "text-[#6E6E73] hover:text-[#1D1D1F]"
             }`}
           >
             <LogIn className="w-3.5 h-3.5" />
@@ -293,8 +293,8 @@ function LoginPageContent() {
             onClick={() => setActiveTab("register-student")}
             className={`flex-1 py-2 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-all ${
               activeTab === "register-student"
-                ? "bg-emerald-600 text-white shadow-md shadow-emerald-950/50"
-                : "text-slate-400 hover:text-white"
+                ? "bg-emerald-600 text-white shadow-md"
+                : "text-[#6E6E73] hover:text-[#1D1D1F]"
             }`}
           >
             <GraduationCap className="w-3.5 h-3.5" />
@@ -304,8 +304,8 @@ function LoginPageContent() {
             onClick={() => setActiveTab("register-employer")}
             className={`flex-1 py-2 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-all ${
               activeTab === "register-employer"
-                ? "bg-blue-600 text-white shadow-md shadow-blue-950/50"
-                : "text-slate-400 hover:text-white"
+                ? "bg-blue-600 text-white shadow-md"
+                : "text-[#6E6E73] hover:text-[#1D1D1F]"
             }`}
           >
             <Briefcase className="w-3.5 h-3.5" />
@@ -315,21 +315,21 @@ function LoginPageContent() {
 
         {/* TAB 1: SIGN IN */}
         {activeTab === "login" && (
-          <div className="mt-5 bg-slate-900/90 border border-slate-800/80 shadow-2xl rounded-2xl p-6 sm:p-8 space-y-6 animate-in fade-in">
+          <div className="mt-5 bg-white border border-[#E5E5EA] shadow-sm rounded-2xl p-6 sm:p-8 space-y-6 animate-in fade-in">
             {/* Role Selector Tabs */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-300 block">Select Role Persona</label>
+              <label className="text-xs font-semibold text-[#333336] block">Select Role Persona</label>
               <div className="grid grid-cols-3 gap-2">
                 <button
                   type="button"
                   onClick={() => handleRoleTabChange("student")}
                   className={`py-2 px-3 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all ${
                     selectedRole === "student"
-                      ? "bg-emerald-500/15 border-emerald-500/50 text-emerald-300 shadow-sm"
-                      : "bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200"
+                      ? "bg-emerald-50 border-emerald-200 text-emerald-700 shadow-sm"
+                      : "bg-[#F5F5F7] border-[#E5E5EA] text-[#6E6E73] hover:border-[#E5E5EA] hover:text-[#1D1D1F]"
                   }`}
                 >
-                  <GraduationCap className="w-4 h-4 text-emerald-400" />
+                  <GraduationCap className="w-4 h-4 text-emerald-700" />
                   <span>Student</span>
                 </button>
                 <button
@@ -337,11 +337,11 @@ function LoginPageContent() {
                   onClick={() => handleRoleTabChange("employer")}
                   className={`py-2 px-3 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all ${
                     selectedRole === "employer"
-                      ? "bg-blue-500/15 border-blue-500/50 text-blue-300 shadow-sm"
-                      : "bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200"
+                      ? "bg-blue-50 border-blue-200 text-[#0071E3] shadow-sm"
+                      : "bg-[#F5F5F7] border-[#E5E5EA] text-[#6E6E73] hover:border-[#E5E5EA] hover:text-[#1D1D1F]"
                   }`}
                 >
-                  <Briefcase className="w-4 h-4 text-blue-400" />
+                  <Briefcase className="w-4 h-4 text-[#0071E3]" />
                   <span>Employer</span>
                 </button>
                 <button
@@ -349,41 +349,41 @@ function LoginPageContent() {
                   onClick={() => handleRoleTabChange("admin")}
                   className={`py-2 px-3 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all ${
                     selectedRole === "admin"
-                      ? "bg-purple-500/15 border-purple-500/50 text-purple-300 shadow-sm"
-                      : "bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200"
+                      ? "bg-[#F5F5F7] border-[#D2D2D7] text-[#0071E3] shadow-sm"
+                      : "bg-[#F5F5F7] border-[#E5E5EA] text-[#6E6E73] hover:border-[#E5E5EA] hover:text-[#1D1D1F]"
                   }`}
                 >
-                  <Shield className="w-4 h-4 text-purple-400" />
+                  <Shield className="w-4 h-4 text-[#0071E3]" />
                   <span>Super Admin</span>
                 </button>
               </div>
             </div>
 
             {/* 1-Click Fast Instant Demo Access */}
-            <div className="p-3.5 rounded-xl bg-purple-950/20 border border-purple-500/25 space-y-2">
-              <span className="text-[11px] font-bold text-purple-300 flex items-center gap-1.5 uppercase tracking-wider">
-                <Zap className="w-3.5 h-3.5 text-amber-400" />
+            <div className="p-3.5 rounded-xl bg-[#F5F5F7] border border-[#D2D2D7] space-y-2">
+              <span className="text-[11px] font-bold text-[#0071E3] flex items-center gap-1.5 uppercase tracking-wider">
+                <Zap className="w-3.5 h-3.5 text-amber-700" />
                 <span>1-Click Instant Demo Access (Evaluation Bypass)</span>
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <button
                   type="button"
                   onClick={() => handleQuickLogin("student", "aditya.verma@example.com")}
-                  className="px-2.5 py-1.5 rounded-lg bg-emerald-950/60 hover:bg-emerald-900/60 border border-emerald-500/30 text-emerald-300 text-xs font-semibold transition-colors flex items-center justify-center gap-1"
+                  className="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-semibold transition-colors flex items-center justify-center gap-1"
                 >
                   <span>Student (Aditya)</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleQuickLogin("employer", "priya.sharma@acme.com", organizations[0].id)}
-                  className="px-2.5 py-1.5 rounded-lg bg-blue-950/60 hover:bg-blue-900/60 border border-blue-500/30 text-blue-300 text-xs font-semibold transition-colors flex items-center justify-center gap-1"
+                  className="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#0071E3] text-xs font-semibold transition-colors flex items-center justify-center gap-1"
                 >
                   <span>Recruiter (Priya)</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleQuickLogin("admin", "root@aspire.ai")}
-                  className="px-2.5 py-1.5 rounded-lg bg-purple-950/60 hover:bg-purple-900/60 border border-purple-500/30 text-purple-300 text-xs font-semibold transition-colors flex items-center justify-center gap-1"
+                  className="px-2.5 py-1.5 rounded-lg bg-[#F5F5F7] hover:bg-[#E8E8ED] border border-[#D2D2D7] text-[#0071E3] text-xs font-semibold transition-colors flex items-center justify-center gap-1"
                 >
                   <span>Super Admin (Root)</span>
                 </button>
@@ -392,19 +392,19 @@ function LoginPageContent() {
 
             {/* Authentication Notice Banner */}
             {authError && (
-              <div className="p-3.5 rounded-xl bg-rose-950/40 border border-rose-500/40 text-rose-300 text-xs space-y-2">
-                <div className="flex items-center gap-2 font-bold text-rose-200">
-                  <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
+              <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs space-y-2">
+                <div className="flex items-center gap-2 font-bold text-red-700">
+                  <AlertTriangle className="w-4 h-4 text-red-700 shrink-0" />
                   <span>Authentication Notice</span>
                 </div>
-                <p className="text-slate-300 text-[11px] leading-relaxed">{authError}</p>
+                <p className="text-[#333336] text-[11px] leading-relaxed">{authError}</p>
                 {showOfflineFallback && (
                   <button
                     type="button"
                     onClick={() => handleOfflineSimulationLogin(selectedRole, email)}
-                    className="w-full mt-2 py-2 px-3 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-semibold transition-all flex items-center justify-center gap-1.5 shadow-sm"
+                    className="w-full mt-2 py-2 px-3 rounded-lg bg-amber-50 hover:bg-amber-50 border border-amber-200 text-amber-700 text-xs font-semibold transition-all flex items-center justify-center gap-1.5 shadow-sm"
                   >
-                    <Zap className="w-3.5 h-3.5 text-amber-400" />
+                    <Zap className="w-3.5 h-3.5 text-amber-700" />
                     <span>Proceed in Simulated Offline Demo Mode</span>
                   </button>
                 )}
@@ -420,45 +420,45 @@ function LoginPageContent() {
               className="space-y-4"
             >
               <div>
-                <label className="text-xs font-medium text-slate-300 block mb-1">
+                <label className="text-xs font-medium text-[#333336] block mb-1">
                   Email Address / Username
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-[#6E6E73] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2 text-xs text-white focus:outline-none focus:border-purple-500 transition-colors"
+                    className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl pl-10 pr-4 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3] transition-colors"
                   />
                 </div>
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-medium text-slate-300">Password</label>
+                  <label className="text-xs font-medium text-[#333336]">Password</label>
                   <button
                     type="button"
                     onClick={() => setShowForgotModal(true)}
-                    className="text-[11px] text-purple-400 hover:underline"
+                    className="text-[11px] text-[#0071E3] hover:underline"
                   >
                     Forgot password?
                   </button>
                 </div>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-[#6E6E73] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type={showPassword ? "text" : "password"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-10 py-2 text-xs text-white focus:outline-none focus:border-purple-500 transition-colors font-mono"
+                    className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl pl-10 pr-10 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3] transition-colors font-mono"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6E6E73] hover:text-[#333336]"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -468,13 +468,13 @@ function LoginPageContent() {
               {/* Employer Org Select */}
               {selectedRole === "employer" && (
                 <div>
-                  <label className="text-xs font-medium text-slate-300 block mb-1">
+                  <label className="text-xs font-medium text-[#333336] block mb-1">
                     Select Hiring Organization / Workspace
                   </label>
                   <select
                     value={selectedOrgId}
                     onChange={(e) => setSelectedOrgId(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
+                    className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl px-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                   >
                     {organizations.map((org) => (
                       <option key={org.id} value={org.id}>
@@ -486,16 +486,16 @@ function LoginPageContent() {
               )}
 
               <div className="flex items-center justify-between text-xs pt-1">
-                <label className="flex items-center gap-2 cursor-pointer text-slate-400">
+                <label className="flex items-center gap-2 cursor-pointer text-[#6E6E73]">
                   <input
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="rounded bg-slate-950 border-slate-800 text-purple-600 focus:ring-0"
+                    className="rounded bg-[#F5F5F7] border-[#E5E5EA] text-purple-600 focus:ring-0"
                   />
                   <span>Remember session</span>
                 </label>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-[11px] text-[#6E6E73]">
                   {backendOnline ? "FastAPI Online" : "Offline Demo Mode"}
                 </span>
               </div>
@@ -503,7 +503,7 @@ function LoginPageContent() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-lg shadow-purple-950/60 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-[#0071E3] hover:bg-[#0077ED] text-white shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {isLoading ? (
                   <span>Authenticating...</span>
@@ -522,140 +522,140 @@ function LoginPageContent() {
         {activeTab === "register-student" && (
           <form
             onSubmit={handleStudentRegistration}
-            className="mt-5 bg-slate-900/90 border border-slate-800/80 shadow-2xl rounded-2xl p-6 sm:p-8 space-y-5 animate-in fade-in"
+            className="mt-5 bg-white border border-[#E5E5EA] shadow-sm rounded-2xl p-6 sm:p-8 space-y-5 animate-in fade-in"
           >
-            <div className="border-b border-slate-800 pb-3">
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <GraduationCap className="w-5 h-5 text-emerald-400" />
+            <div className="border-b border-[#E5E5EA] pb-3">
+              <h3 className="text-base font-bold text-[#1D1D1F] flex items-center gap-2">
+                <GraduationCap className="w-5 h-5 text-emerald-700" />
                 <span>Create Student Candidate Account</span>
               </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-[#6E6E73] mt-0.5">
                 Register your engineering credentials to access verified skill sprints, tamper-proof proof-of-work badges, and direct ATS matching.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-slate-300 block mb-1">Full Legal Name *</label>
+                <label className="text-xs font-medium text-[#333336] block mb-1">Full Legal Name *</label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <User className="w-4 h-4 text-[#6E6E73] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={regFullName}
                     onChange={(e) => setRegFullName(e.target.value)}
                     placeholder="e.g. Aarav Sharma"
                     required
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl pl-9 pr-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-medium text-slate-300 block mb-1">College Email Address *</label>
+                <label className="text-xs font-medium text-[#333336] block mb-1">College Email Address *</label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-[#6E6E73] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
                     placeholder="e.g. aarav.sharma@iitm.ac.in"
                     required
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl pl-9 pr-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-medium text-slate-300 block mb-1">College / University *</label>
+                <label className="text-xs font-medium text-[#333336] block mb-1">College / University *</label>
                 <div className="relative">
-                  <Building className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Building className="w-4 h-4 text-[#6E6E73] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={regCollege}
                     onChange={(e) => setRegCollege(e.target.value)}
                     placeholder="e.g. IIT Madras, Anna University, NIT Trichy"
                     required
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl pl-9 pr-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-medium text-slate-300 block mb-1">Degree & Major</label>
+                <label className="text-xs font-medium text-[#333336] block mb-1">Degree & Major</label>
                 <input
                   type="text"
                   value={regDegree}
                   onChange={(e) => setRegDegree(e.target.value)}
                   placeholder="e.g. B.Tech Computer Science & Engineering"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl px-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-medium text-slate-300 block mb-1">Graduation Year</label>
+                <label className="text-xs font-medium text-[#333336] block mb-1">Graduation Year</label>
                 <div className="relative">
-                  <Calendar className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Calendar className="w-4 h-4 text-[#6E6E73] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="number"
                     value={regGradYear}
                     onChange={(e) => setRegGradYear(Number(e.target.value))}
                     min={2024}
                     max={2030}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl pl-9 pr-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-medium text-slate-300 block mb-1">Target Engineering Role</label>
+                <label className="text-xs font-medium text-[#333336] block mb-1">Target Engineering Role</label>
                 <input
                   type="text"
                   value={regTargetRole}
                   onChange={(e) => setRegTargetRole(e.target.value)}
                   placeholder="e.g. Backend Distributed Systems Engineer"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl px-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-medium text-slate-300 block mb-1">GitHub Username</label>
+                <label className="text-xs font-medium text-[#333336] block mb-1">GitHub Username</label>
                 <div className="relative">
-                  <GithubIcon className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <GithubIcon className="w-4 h-4 text-[#6E6E73] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={regGithub}
                     onChange={(e) => setRegGithub(e.target.value)}
                     placeholder="e.g. aaravsharma-dev"
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 font-mono"
+                    className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl pl-9 pr-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3] font-mono"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-medium text-slate-300 block mb-1">LinkedIn Profile</label>
+                <label className="text-xs font-medium text-[#333336] block mb-1">LinkedIn Profile</label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <User className="w-4 h-4 text-[#6E6E73] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={regLinkedin}
                     onChange={(e) => setRegLinkedin(e.target.value)}
                     placeholder="e.g. aarav-sharma-tech"
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 font-mono"
+                    className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl pl-9 pr-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3] font-mono"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-medium text-slate-300 block mb-1">Account Password *</label>
+                <label className="text-xs font-medium text-[#333336] block mb-1">Account Password *</label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-[#6E6E73] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="password"
                     value={regPassword}
                     onChange={(e) => setRegPassword(e.target.value)}
                     placeholder="Min. 6 characters"
                     required
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 font-mono"
+                    className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl pl-9 pr-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3] font-mono"
                   />
                 </div>
               </div>
@@ -663,7 +663,7 @@ function LoginPageContent() {
 
             {/* Technical Skills Selector */}
             <div className="space-y-1.5 pt-2">
-              <label className="text-xs font-medium text-slate-300 block">
+              <label className="text-xs font-medium text-[#333336] block">
                 Primary Technical Competencies (Select all that apply)
               </label>
               <div className="flex flex-wrap gap-2">
@@ -676,8 +676,8 @@ function LoginPageContent() {
                       onClick={() => toggleSkill(sk)}
                       className={`px-3 py-1 rounded-lg text-xs font-semibold border transition-all ${
                         isSel
-                          ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
-                          : "bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-700"
+                          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                          : "bg-[#F5F5F7] text-[#6E6E73] border-[#E5E5EA] hover:border-[#E5E5EA]"
                       }`}
                     >
                       {isSel ? "" : "+ "}
@@ -691,7 +691,7 @@ function LoginPageContent() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-950/60 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-[#1D1D1F] shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50"
             >
               <UserPlus className="w-4 h-4" />
               <span>Register Candidate Profile & Launch Dashboard</span>
@@ -703,73 +703,73 @@ function LoginPageContent() {
         {activeTab === "register-employer" && (
           <form
             onSubmit={handleEmployerRegistration}
-            className="mt-5 bg-slate-900/90 border border-slate-800/80 shadow-2xl rounded-2xl p-6 sm:p-8 space-y-4 animate-in fade-in"
+            className="mt-5 bg-white border border-[#E5E5EA] shadow-sm rounded-2xl p-6 sm:p-8 space-y-4 animate-in fade-in"
           >
-            <div className="border-b border-slate-800 pb-3">
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <Briefcase className="w-5 h-5 text-blue-400" />
+            <div className="border-b border-[#E5E5EA] pb-3">
+              <h3 className="text-base font-bold text-[#1D1D1F] flex items-center gap-2">
+                <Briefcase className="w-5 h-5 text-[#0071E3]" />
                 <span>Register Organization & Hiring Team</span>
               </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-[#6E6E73] mt-0.5">
                 Set up a verified multi-tenant employer workspace to post job openings and filter verified candidates.
               </p>
             </div>
 
             <div className="space-y-3">
               <div>
-                <label className="text-xs font-medium text-slate-300 block mb-1">Company / Organization Name *</label>
+                <label className="text-xs font-medium text-[#333336] block mb-1">Company / Organization Name *</label>
                 <input
                   type="text"
                   value={empCompanyName}
                   onChange={(e) => setEmpCompanyName(e.target.value)}
                   placeholder="e.g. Acme HyperScale Systems, Razorpay, Swiggy"
                   required
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
+                  className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl px-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-medium text-slate-300 block mb-1">Hiring Manager / Recruiter Name *</label>
+                  <label className="text-xs font-medium text-[#333336] block mb-1">Hiring Manager / Recruiter Name *</label>
                   <input
                     type="text"
                     value={empRecruiterName}
                     onChange={(e) => setEmpRecruiterName(e.target.value)}
                     placeholder="e.g. Priya Sharma"
                     required
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
+                    className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl px-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-slate-300 block mb-1">Work Email Address *</label>
+                  <label className="text-xs font-medium text-[#333336] block mb-1">Work Email Address *</label>
                   <input
                     type="email"
                     value={empWorkEmail}
                     onChange={(e) => setEmpWorkEmail(e.target.value)}
                     placeholder="e.g. priya.sharma@acme.com"
                     required
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
+                    className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl px-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-medium text-slate-300 block mb-1">Primary Role You Are Hiring For</label>
+                <label className="text-xs font-medium text-[#333336] block mb-1">Primary Role You Are Hiring For</label>
                 <input
                   type="text"
                   value={empHiringRole}
                   onChange={(e) => setEmpHiringRole(e.target.value)}
                   placeholder="e.g. Senior Backend Engineer (FastAPI / Distributed Systems)"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
+                  className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl px-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-medium text-slate-300 block mb-1">Industry Type</label>
+                <label className="text-xs font-medium text-[#333336] block mb-1">Industry Type</label>
                 <select
                   value={empIndustry}
                   onChange={(e) => setEmpIndustry(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
+                  className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl px-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                 >
                   <option value="corporate">Enterprise Software / SaaS</option>
                   <option value="staffing">Staffing & Recruitment Agency</option>
@@ -781,7 +781,7 @@ function LoginPageContent() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg shadow-blue-950/60 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-[#0071E3] hover:bg-[#0077ED] text-white shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50"
             >
               <Building2 className="w-4 h-4" />
               <span>Create Employer Workspace</span>
@@ -791,21 +791,21 @@ function LoginPageContent() {
 
         {/* Forgot Password Modal */}
         {showForgotModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-in fade-in">
-            <div className="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-4 shadow-2xl">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <KeyRound className="w-4 h-4 text-purple-400" />
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1D1D1F]/35 animate-in fade-in">
+            <div className="w-full max-w-md rounded-2xl bg-white border border-[#E5E5EA] p-6 space-y-4 shadow-sm">
+              <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-3">
+                <h3 className="text-sm font-bold text-[#1D1D1F] flex items-center gap-2">
+                  <KeyRound className="w-4 h-4 text-[#0071E3]" />
                   <span>Reset Password</span>
                 </h3>
                 <button
                   onClick={() => setShowForgotModal(false)}
-                  className="text-xs text-slate-400 hover:text-white"
+                  className="text-xs text-[#6E6E73] hover:text-[#1D1D1F]"
                 >
                   Close
                 </button>
               </div>
-              <p className="text-xs text-slate-300">
+              <p className="text-xs text-[#333336]">
                 Enter your registered email address and we will dispatch a cryptographic password recovery token.
               </p>
               <input
@@ -813,12 +813,12 @@ function LoginPageContent() {
                 value={forgotEmail}
                 onChange={(e) => setForgotEmail(e.target.value)}
                 placeholder="you@college.edu or you@company.com"
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl px-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
               />
               <div className="flex items-center justify-end gap-2 pt-2">
                 <button
                   onClick={() => setShowForgotModal(false)}
-                  className="px-3 py-1.5 rounded-xl text-xs text-slate-400 hover:text-white"
+                  className="px-3 py-1.5 rounded-xl text-xs text-[#6E6E73] hover:text-[#1D1D1F]"
                 >
                   Cancel
                 </button>
@@ -831,7 +831,7 @@ function LoginPageContent() {
                     });
                     setShowForgotModal(false);
                   }}
-                  className="px-4 py-1.5 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-500 text-white"
+                  className="px-4 py-1.5 rounded-xl text-xs font-bold bg-[#0071E3] hover:bg-[#0077ED] text-white"
                 >
                   Send Recovery Link
                 </button>
@@ -848,7 +848,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-400">
+        <div className="min-h-screen bg-[#F5F5F7] flex items-center justify-center text-[#6E6E73]">
           Loading authentication portal...
         </div>
       }

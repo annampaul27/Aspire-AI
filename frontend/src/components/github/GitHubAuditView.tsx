@@ -11,7 +11,6 @@ import {
   Zap,
   Award,
   ShieldCheck,
-  RefreshCw,
 } from "@/components/icons/Icons";
 import GithubIcon from "@/components/icons/GithubIcon";
 import { GitHubAuditResult } from "@/lib/api";

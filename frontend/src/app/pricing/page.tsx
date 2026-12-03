@@ -106,19 +106,19 @@ export default function PricingRevenuePage() {
     if (!selectedPlanModal || !checkoutSession) return;
     setIsProcessingCheckout(true);
     try {
-      const mockPayId =
+      const sandboxPaymentId =
         paymentProvider === "razorpay"
-          ? `pay_${Date.now().toString().slice(-8)}`
-          : `pi_${Date.now().toString().slice(-8)}`;
-      const mockSig = `sig_${Math.random().toString(36).substring(2, 14)}`;
+          ? `pay_test_${Date.now().toString().slice(-8)}`
+          : `pi_test_${Date.now().toString().slice(-8)}`;
+      const sandboxSig = `sig_sandbox_${Math.random().toString(36).substring(2, 14)}`;
 
       const res = await billingApi.verifyPayment({
         provider: paymentProvider,
         plan_id: selectedPlanModal.planId,
         billing_cycle: billingCycle,
         order_id: checkoutSession.order_id,
-        payment_id: mockPayId,
-        signature: mockSig,
+        payment_id: sandboxPaymentId,
+        signature: sandboxSig,
         session_id: checkoutSession.session_id,
       });
 
@@ -326,59 +326,59 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
         {/* OPTIONAL: PPT PRESENTATION SLIDE MODE                      */}
         {/* ========================================================= */}
         {isSlideMode && (
-          <div className="relative rounded-3xl border-2 border-amber-500/50 bg-slate-900/95 p-6 sm:p-10 shadow-2xl space-y-8 animate-in fade-in zoom-in-95 duration-200">
+          <div className="relative rounded-3xl border-2 border-amber-200 bg-white p-6 sm:p-10 shadow-sm space-y-8 animate-in fade-in zoom-in-95 duration-200">
             {/* Slide Badge */}
-            <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-4">
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 text-xs font-mono font-bold uppercase tracking-wider">
+                <span className="px-2.5 py-1 rounded bg-amber-50 text-amber-700 text-xs font-mono font-bold uppercase tracking-wider">
                   Investor & Demo Slide
                 </span>
-                <span className="text-xs text-slate-400">Slide Title: Monetization & Revenue Model</span>
+                <span className="text-xs text-[#6E6E73]">Slide Title: Monetization & Revenue Model</span>
               </div>
-              <span className="text-xs font-mono text-slate-500">Aspire AI · 16:9 Presentation View</span>
+              <span className="text-xs font-mono text-[#6E6E73]">Aspire AI · 16:9 Presentation View</span>
             </div>
 
             {/* Slide 2-Column Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {/* Column 1: Job Seekers & Students */}
-              <div className="rounded-2xl bg-slate-950/70 border border-emerald-500/30 p-6 space-y-5">
+              <div className="rounded-2xl bg-[#F5F5F7] border border-emerald-200 p-6 space-y-5">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
                     <GraduationCap className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-white flex items-center gap-2">
+                    <h3 className="text-xl font-bold text-[#1D1D1F] flex items-center gap-2">
                       <span>1. Job Seekers & Students</span>
                     </h3>
-                    <span className="text-xs font-medium text-emerald-400">B2C Upskilling & Placement Acceleration</span>
+                    <span className="text-xs font-medium text-emerald-700">B2C Upskilling & Placement Acceleration</span>
                   </div>
                 </div>
 
                 <div className="space-y-4">
                   {/* Free Tier */}
-                  <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                  <div className="p-4 rounded-xl bg-white border border-[#E5E5EA]">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-bold text-white">Free Tier</span>
-                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">
+                      <span className="text-sm font-bold text-[#1D1D1F]">Free Tier</span>
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold">
                         ₹0
                       </span>
                     </div>
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-xs text-[#333336] leading-relaxed">
                       Resume upload, Skill Gap Delta Radar, micro-sprints, and free bug-fix sandbox challenges.
                     </p>
                   </div>
 
                   {/* Pro Upskilling */}
-                  <div className="p-4 rounded-xl bg-gradient-to-br from-emerald-950/40 via-purple-950/30 to-slate-900 border border-purple-500/40">
+                  <div className="p-4 rounded-xl bg-white border border-[#D2D2D7]">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-bold text-white flex items-center gap-1.5">
+                      <span className="text-sm font-bold text-[#1D1D1F] flex items-center gap-1.5">
                         <span>Pro Upskilling</span>
                       </span>
-                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#F5F5F7] text-[#0071E3] font-bold">
                         ₹299 / mo
                       </span>
                     </div>
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-xs text-[#333336] leading-relaxed">
                       AI mock interviews, deep GitHub code analysis, and personalized 90-day career roadmaps.
                     </p>
                   </div>
@@ -386,59 +386,59 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
               </div>
 
               {/* Column 2: Employers & Recruiters */}
-              <div className="rounded-2xl bg-slate-950/70 border border-blue-500/30 p-6 space-y-5">
+              <div className="rounded-2xl bg-[#F5F5F7] border border-blue-200 p-6 space-y-5">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-[#0071E3]">
                     <Briefcase className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-white flex items-center gap-2">
+                    <h3 className="text-xl font-bold text-[#1D1D1F] flex items-center gap-2">
                       <span>2. Employers & Recruiters</span>
                     </h3>
-                    <span className="text-xs font-medium text-blue-400">B2B SaaS Verified ATS Platform</span>
+                    <span className="text-xs font-medium text-[#0071E3]">B2B SaaS Verified ATS Platform</span>
                   </div>
                 </div>
 
                 <div className="space-y-3">
                   {/* Starter */}
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+                  <div className="p-3.5 rounded-xl bg-white border border-[#E5E5EA]">
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-xs font-bold text-white">Starter / Bootstrapped Startup</span>
-                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-bold">
+                      <span className="text-xs font-bold text-[#1D1D1F]">Starter / Bootstrapped Startup</span>
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-blue-50 text-[#0071E3] font-bold">
                         ₹4,999 / mo
                       </span>
                     </div>
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-xs text-[#333336] leading-relaxed">
                       25 evaluations/mo, Talent Radar, & 3-tier candidate segmentation (Job-Ready, Bridgeable, Mismatch).
                     </p>
                   </div>
 
                   {/* Growth */}
-                  <div className="p-3.5 rounded-xl bg-gradient-to-br from-blue-950/40 via-indigo-950/30 to-slate-900 border border-blue-500/40">
+                  <div className="p-3.5 rounded-xl bg-white border border-blue-200">
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <Crown className="w-3.5 h-3.5 text-amber-400" />
+                      <span className="text-xs font-bold text-[#1D1D1F] flex items-center gap-1.5">
+                        <Crown className="w-3.5 h-3.5 text-amber-700" />
                         <span>Growth / Scale-Up</span>
                       </span>
-                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-bold">
                         ₹14,999 / mo
                       </span>
                     </div>
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-xs text-[#333336] leading-relaxed">
                       150 evaluations/mo, 1-Click Gap Sprints, Blind Screening toggles, & Kanban collaboration pipelines.
                     </p>
                   </div>
 
                   {/* Enterprise */}
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-purple-500/30">
+                  <div className="p-3.5 rounded-xl bg-white border border-[#D2D2D7]">
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-xs font-bold text-white">Enterprise / Corporate</span>
-                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">
+                      <span className="text-xs font-bold text-[#1D1D1F]">Enterprise / Corporate</span>
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#F5F5F7] text-[#0071E3] font-bold">
                         ₹49,999 / mo
                       </span>
                     </div>
-                    <p className="text-xs text-slate-300 leading-relaxed">
-                      Unlimited evaluations, custom bug repositories, ATS webhooks, and secure shareable shortlists (<code className="text-purple-300">/verify/[hash]</code>).
+                    <p className="text-xs text-[#333336] leading-relaxed">
+                      Unlimited evaluations, custom bug repositories, ATS webhooks, and secure shareable shortlists (<code className="text-[#0071E3]">/verify/[hash]</code>).
                     </p>
                   </div>
                 </div>
@@ -520,7 +520,7 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
         {(activeSegment === "all" || activeSegment === "students") && (
           <div className="space-y-6">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+              <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
                 <GraduationCap className="w-5 h-5" />
               </div>
               <div>
@@ -1314,7 +1314,7 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
       {/* ========================================================= */}
       {selectedPlanModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 animate-in fade-in">
-          <div className="w-full max-w-lg rounded-2xl bg-white border border-[#E5E5EA] p-6 shadow-xl space-y-5">
+          <div className="w-full max-w-lg rounded-2xl bg-white border border-[#E5E5EA] p-6 shadow-sm space-y-5">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-3">
               <div className="flex items-center gap-2">
