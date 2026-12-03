@@ -957,7 +957,7 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
 
             <button
               onClick={handleSaveProfile}
-              className="flex items-center gap-2 px-6 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-slate-950 shadow-sm transition-all"
+              className="flex items-center gap-2 px-6 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition-all"
             >
               <Check className="w-4 h-4" />
               <span>Save ATS Profile (FR-02)</span>

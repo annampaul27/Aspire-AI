@@ -491,7 +491,7 @@ function LoginPageContent() {
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="rounded bg-[#F5F5F7] border-[#E5E5EA] text-purple-600 focus:ring-0"
+                    className="rounded bg-[#F5F5F7] border-[#E5E5EA] text-[#0071E3] focus:ring-0"
                   />
                   <span>Remember session</span>
                 </label>
@@ -691,7 +691,7 @@ function LoginPageContent() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-[#1D1D1F] shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50"
             >
               <UserPlus className="w-4 h-4" />
               <span>Register Candidate Profile & Launch Dashboard</span>

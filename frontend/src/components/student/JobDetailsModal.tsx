@@ -225,13 +225,13 @@ export default function JobDetailsModal({ jobId, onClose }: JobDetailsModalProps
                 onClick={handleApply}
                 className={`flex items-center gap-2 px-5 py-2 rounded-lg text-xs font-medium transition-colors ${
                   hasApplied
-                    ? "bg-emerald-700 text-[#1D1D1F] cursor-default"
-                    : "bg-blue-600 hover:bg-blue-500 text-white"
+                    ? "bg-emerald-700 text-white cursor-default"
+                    : "bg-[#0071E3] hover:bg-[#0077ED] text-white"
                 }`}
               >
                 {hasApplied ? (
                   <>
-                    <CheckCircle2 className="w-4 h-4 text-[#1D1D1F]" />
+                    <CheckCircle2 className="w-4 h-4 text-white" />
                     <span>Application Submitted!</span>
                   </>
                 ) : (

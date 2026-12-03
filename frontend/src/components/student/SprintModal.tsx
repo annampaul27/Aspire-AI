@@ -319,7 +319,7 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
               <div className="flex justify-end pt-2">
                 <button
                   onClick={() => setPart(2)}
-                  className="flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition-all"
+                  className="flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-semibold bg-[#0071E3] hover:bg-[#0077ED] text-white transition-all"
                 >
                   <span>Proceed to Part 2: Incident Debugging</span>
                   <ArrowRight className="w-4 h-4" />
@@ -344,7 +344,7 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
               </div>
 
               {/* Broken Code Snippet */}
-              <div className="rounded-xl border border-red-200 bg-[#090b14] overflow-hidden">
+              <div className="rounded-xl border border-red-200 bg-white overflow-hidden">
                 <div className="px-3.5 py-1.5 bg-red-50 border-b border-red-200 text-[10px] font-mono text-red-700 font-semibold flex items-center justify-between">
                   <span>BROKEN PRODUCTION QUERY / INCIDENT CODE</span>
                   <span className="text-red-700">p99 = 8,400ms</span>
@@ -361,7 +361,7 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
               </div>
 
               {/* Remediation Snippet */}
-              <div className="rounded-xl border border-emerald-200 bg-[#090b14] overflow-hidden">
+              <div className="rounded-xl border border-emerald-200 bg-white overflow-hidden">
                 <div className="px-3.5 py-1.5 bg-emerald-50 border-b border-emerald-200 text-[10px] font-mono text-emerald-700 font-semibold flex items-center justify-between">
                   <span>VERIFIED ZERO-DOWNTIME REMEDIATION PATCH</span>
                   <span className="text-emerald-700">p99 = 0.8ms</span>
@@ -383,7 +383,7 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
                     setPart(3);
                     setTimeLeft(90);
                   }}
-                  className="flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-semibold bg-[#0071E3] hover:bg-[#0077ED] text-slate-950 shadow-sm transition-all"
+                  className="flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-semibold bg-[#0071E3] hover:bg-[#0077ED] text-white shadow-sm transition-all"
                 >
                   <span>Launch Part 3: Timed Assessment</span>
                   <ArrowRight className="w-4 h-4" />
@@ -494,7 +494,7 @@ export default function SprintModal({ sprint, onClose }: SprintModalProps) {
                   <button
                     onClick={handleConfirmAnswer}
                     disabled={selectedOption === undefined}
-                    className="px-5 py-2 rounded-xl text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition-all disabled:opacity-40"
+                    className="px-5 py-2 rounded-xl text-xs font-semibold bg-[#0071E3] hover:bg-[#0077ED] text-white transition-all disabled:opacity-40"
                   >
                     Lock & Submit Answer
                   </button>

@@ -449,7 +449,7 @@ async def process_payment(amount: float):
 
           <div className="bg-white p-2.5 rounded-xl border border-[#E5E5EA] flex items-center justify-between shadow-xs">
             <span className="text-[#6E6E73]">Time-to-Hire Saved</span>
-            <span className="font-mono font-semibold text-purple-700 text-sm">68% / 14 Days</span>
+            <span className="font-mono font-semibold text-[#1D1D1F] text-sm">68% / 14 Days</span>
           </div>
         </div>
 
@@ -489,10 +489,10 @@ async def process_payment(amount: float):
                 "In-Browser Bug Fixer Sandbox: Direct proctored challenge environment testing actual production bug fixing (asyncio event loop deadlocks, container security) instead of LeetCode trivia."
               )
             }
-            className="shrink-0 px-2.5 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-800 hover:bg-purple-100 transition-colors flex items-center gap-1 font-medium"
+            className="shrink-0 px-2.5 py-1 rounded-full bg-[#F5F5F7] border border-[#E5E5EA] text-[#1D1D1F] hover:bg-[#E8E8ED] transition-colors flex items-center gap-1 font-medium"
           >
             <span>Code Bug-Fixer Sandbox</span>
-            <HelpCircle className="w-3 h-3 text-purple-700" />
+            <HelpCircle className="w-3 h-3 text-[#0071E3]" />
           </button>
 
           <button
@@ -733,7 +733,7 @@ async def process_payment(amount: float):
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E5E5EA]">
             <div>
               <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-purple-50 text-purple-700 border border-purple-200">
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#F5F5F7] text-[#1D1D1F] border border-[#E5E5EA]">
                   Zone B • Student Perspective
                 </span>
                 <span className="text-xs font-semibold text-[#1D1D1F]">Skill Gap & Bug-Fixer Sandbox</span>
@@ -815,7 +815,7 @@ async def process_payment(amount: float):
 
             {/* Test Runner Console Output */}
             {testRunLogs.length > 0 && (
-              <div className="p-2.5 rounded-lg bg-[#1D1D1F] border border-[#333336] font-mono text-[10px] space-y-1 text-gray-300">
+              <div className="p-2.5 rounded-lg bg-[#1D1D1F] border border-[#333336] font-mono text-[10px] space-y-1 text-[#D2D2D7]">
                 {testRunLogs.map((log, lIdx) => (
                   <div
                     key={lIdx}

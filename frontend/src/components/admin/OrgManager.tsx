@@ -25,21 +25,21 @@ export default function OrgManager() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="p-6 rounded-xl bg-gray-900 border border-gray-800">
+      <div className="p-6 rounded-xl bg-white border border-[#E5E5EA]">
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-lg bg-blue-950/60 border border-blue-800/80 flex items-center justify-center text-blue-400">
+          <div className="w-10 h-10 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-[#0071E3]">
             <Building2 className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-base font-semibold text-white">
+              <h3 className="text-base font-semibold text-[#1D1D1F]">
                 Organization & Tenant Management
               </h3>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-gray-800 text-gray-300 border border-gray-700 font-medium">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F5F5F7] text-[#333336] border border-[#E5E5EA] font-medium">
                 Admin Console
               </span>
             </div>
-            <p className="text-xs text-gray-400 mt-0.5">
+            <p className="text-xs text-[#6E6E73] mt-0.5">
               Manage enterprise tenants, seat quotas, and subscription lifecycle.
             </p>
           </div>
@@ -56,19 +56,19 @@ export default function OrgManager() {
               key={org.id}
               className={`p-5 rounded-xl border transition-colors flex flex-col justify-between ${
                 isActive
-                  ? "bg-gray-900 border-gray-800"
-                  : "bg-red-950/10 border-red-800/40"
+                  ? "bg-white border-[#E5E5EA]"
+                  : "bg-red-50 border-red-200"
               }`}
             >
               <div>
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
-                    <span className="text-xl p-2 rounded-lg bg-gray-950 border border-gray-800">
+                    <span className="text-xl p-2 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA]">
                       {org.logo}
                     </span>
                     <div>
-                      <h4 className="text-sm font-semibold text-white">{org.name}</h4>
-                      <p className="text-xs text-gray-400 capitalize">
+                      <h4 className="text-sm font-semibold text-[#1D1D1F]">{org.name}</h4>
+                      <p className="text-xs text-[#6E6E73] capitalize">
                         {org.type} • {org.plan} Plan
                       </p>
                     </div>
@@ -76,8 +76,8 @@ export default function OrgManager() {
                   <span
                     className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded font-medium border ${
                       isActive
-                        ? "bg-emerald-950 text-emerald-400 border-emerald-800"
-                        : "bg-red-950 text-red-400 border-red-800"
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                        : "bg-red-50 text-red-700 border-red-200"
                     }`}
                   >
                     {org.status}
@@ -85,14 +85,14 @@ export default function OrgManager() {
                 </div>
 
                 {/* Seat Quotas & Metrics */}
-                <div className="mt-4 pt-3 border-t border-gray-800 space-y-2 text-xs">
+                <div className="mt-4 pt-3 border-t border-[#E5E5EA] space-y-2 text-xs">
                   <div className="flex items-center justify-between">
-                    <span className="text-gray-400">Recruiter Seats:</span>
-                    <span className="font-mono text-gray-200 font-medium">
+                    <span className="text-[#6E6E73]">Recruiter Seats:</span>
+                    <span className="font-mono text-[#1D1D1F] font-medium">
                       {org.seatsUsed} / {org.seatsTotal} ({Math.round((org.seatsUsed / org.seatsTotal) * 100)}%)
                     </span>
                   </div>
-                  <div className="w-full h-1.5 rounded-full bg-gray-800 overflow-hidden">
+                  <div className="w-full h-1.5 rounded-full bg-[#F5F5F7] overflow-hidden">
                     <div
                       className="h-full bg-blue-500 rounded-full"
                       style={{ width: `${(org.seatsUsed / org.seatsTotal) * 100}%` }}
@@ -100,29 +100,29 @@ export default function OrgManager() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 pt-2 text-xs">
-                    <div className="p-2.5 rounded-lg bg-gray-950 border border-gray-800">
-                      <span className="text-gray-500 text-[11px] block">Screened</span>
-                      <span className="text-gray-200 font-medium">{org.metrics.candidatesScreened}</span>
+                    <div className="p-2.5 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA]">
+                      <span className="text-[#6E6E73] text-[11px] block">Screened</span>
+                      <span className="text-[#1D1D1F] font-medium">{org.metrics.candidatesScreened}</span>
                     </div>
-                    <div className="p-2.5 rounded-lg bg-gray-950 border border-gray-800">
-                      <span className="text-gray-500 text-[11px] block">Skill Sprints</span>
-                      <span className="text-emerald-400 font-medium">{org.metrics.gapSprintsCompleted}</span>
+                    <div className="p-2.5 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA]">
+                      <span className="text-[#6E6E73] text-[11px] block">Skill Sprints</span>
+                      <span className="text-emerald-700 font-medium">{org.metrics.gapSprintsCompleted}</span>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Action buttons */}
-              <div className="mt-5 pt-3 border-t border-gray-800 flex items-center justify-between">
-                <span className="text-xs text-gray-500">
+              <div className="mt-5 pt-3 border-t border-[#E5E5EA] flex items-center justify-between">
+                <span className="text-xs text-[#6E6E73]">
                   Added {org.createdDate}
                 </span>
                 <button
                   onClick={() => handleToggleStatus(org.id)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                     isActive
-                      ? "bg-red-950/40 hover:bg-red-900/60 text-red-300 border border-red-800/80"
-                      : "bg-emerald-950/40 hover:bg-emerald-900/60 text-emerald-300 border border-emerald-800/80"
+                      ? "bg-red-50 hover:bg-red-100 text-red-700 border border-red-200"
+                      : "bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200"
                   }`}
                 >
                   {isActive ? (

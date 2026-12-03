@@ -288,11 +288,11 @@ export default function RecruitmentFunnelAnalytics() {
 
               // Color configs
               const colors: Record<string, { bar: string; text: string; bg: string }> = {
-                blue: { bar: "bg-blue-600", text: "text-blue-400", bg: "bg-blue-950/30" },
-                purple: { bar: "bg-purple-600", text: "text-purple-400", bg: "bg-purple-950/30" },
-                amber: { bar: "bg-amber-600", text: "text-amber-400", bg: "bg-amber-950/30" },
-                emerald: { bar: "bg-emerald-600", text: "text-emerald-400", bg: "bg-emerald-950/30" },
-                teal: { bar: "bg-teal-600", text: "text-teal-400", bg: "bg-teal-950/30" },
+                blue: { bar: "bg-[#0071E3]", text: "text-[#0071E3]", bg: "bg-blue-50" },
+                purple: { bar: "bg-[#1D1D1F]", text: "text-[#1D1D1F]", bg: "bg-[#F5F5F7]" },
+                amber: { bar: "bg-amber-600", text: "text-amber-700", bg: "bg-amber-50" },
+                emerald: { bar: "bg-emerald-600", text: "text-emerald-700", bg: "bg-emerald-50" },
+                teal: { bar: "bg-sky-600", text: "text-sky-700", bg: "bg-sky-50" },
               };
               const col = colors[stg.color] || colors.blue;
 
@@ -533,7 +533,7 @@ export default function RecruitmentFunnelAnalytics() {
               </div>
               <div className="w-full bg-[#F5F5F7] h-2 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-purple-500 rounded-full"
+                  className="h-full bg-[#0071E3] rounded-full"
                   style={{ width: `${(funnelData.interviewer_consensus.communication_rating_avg / 5.0) * 100}%` }}
                 />
               </div>

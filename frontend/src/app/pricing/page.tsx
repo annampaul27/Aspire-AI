@@ -849,7 +849,7 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
                 <div>
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="text-xs font-semibold uppercase tracking-wider text-purple-700">Enterprise</span>
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[#6E6E73]">Enterprise</span>
                       <h3 className="text-xl font-semibold text-[#1D1D1F] mt-1">Enterprise / Corporate</h3>
                     </div>
                   </div>
@@ -867,23 +867,23 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
                     <p className="text-xs font-semibold text-[#1D1D1F] uppercase tracking-wider">Enterprise Powerhouse:</p>
                     <ul className="space-y-2.5 text-xs text-[#333336]">
                       <li className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-purple-700 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#0071E3] shrink-0 mt-0.5" />
                         <span><strong>Unlimited Evaluations:</strong> Scale seamlessly through thousands of applicants</span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-purple-700 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#0071E3] shrink-0 mt-0.5" />
                         <span><strong>Custom Bug Repositories:</strong> Embed your team&apos;s proprietary codebase into sandbox tests</span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-purple-700 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#0071E3] shrink-0 mt-0.5" />
                         <span><strong>ATS Webhooks & Bi-Directional Sync:</strong> Native connectors for Greenhouse, Lever, & Workday</span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-purple-700 shrink-0 mt-0.5" />
-                        <span><strong>Secure Shareable Shortlists:</strong> Cryptographic public verification URLs (<code className="text-purple-700 font-mono">/verify/[hash]</code>)</span>
+                        <CheckCircle2 className="w-4 h-4 text-[#0071E3] shrink-0 mt-0.5" />
+                        <span><strong>Secure Shareable Shortlists:</strong> Cryptographic public verification URLs (<code className="text-[#0071E3] font-mono">/verify/[hash]</code>)</span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-purple-700 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#0071E3] shrink-0 mt-0.5" />
                         <span><strong>Dedicated Talent Success Engineer:</strong> 99.9% uptime SLA & custom role skill modeling</span>
                       </li>
                     </ul>
@@ -962,7 +962,7 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
               </div>
 
               <div className="p-5 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA]">
-                <div className="w-8 h-8 rounded-lg bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-700 mb-3">
+                <div className="w-8 h-8 rounded-lg bg-white border border-[#E5E5EA] flex items-center justify-center text-[#0071E3] mb-3">
                   <Users className="w-4 h-4" />
                 </div>
                 <h4 className="text-sm font-semibold text-[#1D1D1F]">Human at the Center</h4>
@@ -1147,7 +1147,7 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
                   <th className="p-4 text-center text-[#0071E3]">Candidate Pro (₹299)</th>
                   <th className="p-4 text-center">Employer Starter (₹4,999)</th>
                   <th className="p-4 text-center text-[#0071E3]">Employer Growth (₹14,999)</th>
-                  <th className="p-4 text-center text-purple-700">Enterprise (₹49,999)</th>
+                  <th className="p-4 text-center text-[#1D1D1F]">Enterprise (₹49,999)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5EA] text-[#333336]">
@@ -1157,7 +1157,7 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
                   <td className="p-4 text-center"><Check className="w-4 h-4 text-emerald-600 mx-auto" /></td>
                   <td className="p-4 text-center font-mono">25 / mo</td>
                   <td className="p-4 text-center font-mono">150 / mo</td>
-                  <td className="p-4 text-center font-mono text-purple-700 font-bold">Unlimited</td>
+                  <td className="p-4 text-center font-mono text-[#1D1D1F] font-bold">Unlimited</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-semibold text-[#1D1D1F]">Skill Gap Delta Radar (vs 60 JDs)</td>

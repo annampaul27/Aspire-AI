@@ -21,7 +21,7 @@ import {
 import RoleGuard from "@/components/auth/RoleGuard";
 
 export default function AdminPage() {
-  const { jobs, credentials, organizations, anomalies } = useStore();
+  const { jobs, credentials, candidates, organizations, anomalies } = useStore();
   const [activeTab, setActiveTab] = useState<
     "cohorts" | "naac" | "ledger" | "taxonomy" | "orgs" | "anomalies"
   >("cohorts");
@@ -43,7 +43,7 @@ export default function AdminPage() {
                   <h2 className="text-xl font-semibold text-[#1D1D1F]">
                     Platform Administration
                   </h2>
-                  <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200">
+                  <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#F5F5F7] text-[#1D1D1F] border border-[#E5E5EA]">
                     Institutional Governance
                   </span>
                 </div>
@@ -69,10 +69,10 @@ export default function AdminPage() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-5 border-t border-[#E5E5EA]">
             <div className="p-3.5 bg-[#F5F5F7] rounded-xl border border-[#E5E5EA]">
               <span className="text-[11px] uppercase tracking-wider font-semibold text-[#6E6E73]">
-                Candidates
+                Candidates (Seeded)
               </span>
               <p className="text-2xl font-bold font-mono text-[#1D1D1F] mt-1">
-                1,420
+                {candidates.length}
               </p>
             </div>
 
@@ -89,7 +89,7 @@ export default function AdminPage() {
               <span className="text-[11px] uppercase tracking-wider font-semibold text-[#6E6E73]">
                 Verified Credentials
               </span>
-              <p className="text-2xl font-bold font-mono text-purple-700 mt-1">
+              <p className="text-2xl font-bold font-mono text-emerald-700 mt-1">
                 {credentials.length}
               </p>
             </div>

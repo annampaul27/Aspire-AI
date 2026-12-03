@@ -441,7 +441,7 @@ export default function StudentGithubSecurityPage() {
             </div>
             <button
               onClick={handleFixAllRepositories}
-              className="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-[#1D1D1F] shadow-sm flex items-center justify-center gap-2 whitespace-nowrap transition-all"
+              className="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm flex items-center justify-center gap-2 whitespace-nowrap transition-all"
             >
               <span>Fix All Repositories (1-Click Auto-Remediate)</span>
             </button>
@@ -681,7 +681,7 @@ export default function StudentGithubSecurityPage() {
                           <button
                             onClick={() => handleRemediate(repo, "fix_all")}
                             disabled={isRemediating}
-                            className="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-[#1D1D1F] flex items-center gap-1 shadow-sm transition-all disabled:opacity-50"
+                            className="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white flex items-center gap-1 shadow-sm transition-all disabled:opacity-50"
                           >
                             <span>1-Click Fix All</span>
                           </button>

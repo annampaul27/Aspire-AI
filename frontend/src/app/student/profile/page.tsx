@@ -414,7 +414,7 @@ export default function StudentProfilePage() {
                       <span className="text-amber-700 font-medium">{m}</span>
                       <Link
                         href="/student"
-                        className="px-2 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 text-[10px] font-bold transition-colors"
+                        className="px-2 py-0.5 rounded bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-bold transition-colors"
                       >
                         Start Sprint
                       </Link>

@@ -30,8 +30,8 @@ export default function InterviewCoachPage() {
           </div>
 
           <div className="flex items-center gap-2 text-xs">
-            <span className="rounded-full bg-purple-50 border border-purple-200 px-3 py-1 font-semibold text-purple-700 hidden lg:flex items-center gap-1">
-              <Users className="h-3.5 w-3.5" /> Multi-Agent Panel
+            <span className="rounded-full bg-[#F5F5F7] border border-[#E5E5EA] px-3 py-1 font-semibold text-[#1D1D1F] hidden lg:flex items-center gap-1">
+              <Users className="h-3.5 w-3.5 text-[#0071E3]" /> Multi-Agent Panel
             </span>
             <span className="rounded-full bg-blue-50 border border-blue-200 px-3 py-1 font-semibold text-[#0071E3] flex items-center gap-1">
               <Video className="h-3.5 w-3.5" /> Video & Audio Telemetry

@@ -754,7 +754,7 @@ export default function SkillVerificationModal({
                       onClick={() => setCurrentIndex(idx)}
                       className={`h-8 rounded-lg font-mono text-xs font-bold transition-all relative flex items-center justify-center ${
                         isCurrent
-                          ? "bg-cyan-500 text-slate-950 ring-2 ring-cyan-400 shadow-md scale-105"
+                          ? "bg-[#0071E3] text-white ring-2 ring-[#0071E3]/30 shadow-sm scale-105"
                           : isAnswered
                           ? "bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100"
                           : isFlagged
@@ -828,7 +828,7 @@ export default function SkillVerificationModal({
                           <div
                             className={`w-6 h-6 rounded-lg font-mono text-xs font-bold flex items-center justify-center border transition-colors ${
                               isSelected
-                                ? "bg-cyan-500 text-slate-950 border-cyan-400"
+                                ? "bg-[#0071E3] text-white border-[#0071E3]"
                                 : "bg-white text-[#6E6E73] border-[#E5E5EA]"
                             }`}
                           >
@@ -865,7 +865,7 @@ export default function SkillVerificationModal({
                       <button
                         disabled={isSubmitting}
                         onClick={handleSubmitAssessment}
-                        className="flex items-center gap-2 px-6 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-slate-950 shadow-sm transition-all"
+                        className="flex items-center gap-2 px-6 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition-all"
                       >
                         {isSubmitting ? (
                           <span>Grading...</span>
