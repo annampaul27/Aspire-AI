@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { API_BASE_URL } from "@/lib/api/client";
 import {
   BookOpen,
   Compass,
@@ -17,7 +18,7 @@ import {
   ShieldCheck,
   TrendingUp,
   Activity,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import GithubIcon from "@/components/icons/GithubIcon";
 import {
   fetchAllCourses,
@@ -199,32 +200,32 @@ export default function BackendEngineTabs({
   };
 
   const tabs = [
-    { id: 1, label: "📚 13-Course Academy", badge: "13 Courses", router: "/api/v1/courses" },
-    { id: 2, label: "🧭 90-Day Roadmap", badge: "Career Compass", router: "/api/v1/career-compass" },
-    { id: 3, label: "🐙 GitHub AST Verifier", badge: "Anti-Fraud Radar", router: "features/github_analysis" },
-    { id: 4, label: "🎤 AI Coach & Capstone", badge: "5 Grill Qs", router: "features/interview_coach" },
-    { id: 5, label: "💼 60-JD Matcher & CTC", badge: "60 JDs Live", router: "jobs.py + 60 JDs" },
-    { id: 6, label: "🔔 FR-04 Worker & Routers", badge: "10 Routers Online", router: "notifications.py (FR-04)" },
+    { id: 1, label: "13-Course Academy", badge: "13 Courses", router: "/api/v1/courses" },
+    { id: 2, label: "90-Day Roadmap", badge: "Career Compass", router: "/api/v1/career-compass" },
+    { id: 3, label: "GitHub AST Verifier", badge: "Anti-Fraud Radar", router: "features/github_analysis" },
+    { id: 4, label: "AI Coach & Capstone", badge: "5 Grill Qs", router: "features/interview_coach" },
+    { id: 5, label: "60-JD Matcher & CTC", badge: "60 JDs Live", router: "jobs.py + 60 JDs" },
+    { id: 6, label: "FR-04 Worker & Routers", badge: "10 Routers Online", router: "notifications.py (FR-04)" },
   ];
 
   return (
-    <div className="w-full bg-slate-950 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden text-slate-100 font-sans">
+    <div className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-2xl shadow-sm overflow-hidden text-[#1D1D1F] font-sans">
       {/* Module Title Banner */}
-      <div className="px-6 py-4 bg-gradient-to-r from-slate-900 via-purple-950/40 to-slate-900 border-b border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="px-6 py-4 bg-white border-b border-[#E5E5EA] flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-400 font-bold text-sm">
-            ⚡
+          <div className="w-9 h-9 rounded-xl bg-[#F5F5F7] border border-[#D2D2D7] flex items-center justify-center text-[#0071E3] font-bold text-sm">
+            
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold text-white tracking-tight">
+              <h2 className="text-base font-bold text-[#1D1D1F] tracking-tight">
                 Live Backend Engine Modules
               </h2>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                 10 FastAPI Routers Connected
               </span>
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#6E6E73]">
               Direct interactive frontend integration exposing CareerCompass, Courses, JDs & AI features with zero-fail resilience.
             </p>
           </div>
@@ -235,13 +236,13 @@ export default function BackendEngineTabs({
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
-          <span className="text-slate-400">Host:</span>
-          <span className="text-emerald-400">localhost:8000/api/v1</span>
+          <span className="text-[#6E6E73]">Endpoint:</span>
+          <span className="text-emerald-700">{API_BASE_URL}</span>
         </div>
       </div>
 
       {/* Main Tab Bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-b border-slate-800 bg-slate-900/60 divide-x divide-slate-800/80">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-b border-[#E5E5EA] bg-white divide-x divide-[#E5E5EA]">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
@@ -250,15 +251,15 @@ export default function BackendEngineTabs({
               onClick={() => setActiveTab(tab.id)}
               className={`p-3.5 text-left transition-all relative flex flex-col justify-between gap-1 ${
                 isActive
-                  ? "bg-purple-950/50 text-white border-b-2 border-purple-500 shadow-inner"
-                  : "hover:bg-slate-900/80 text-slate-400 hover:text-slate-200"
+                  ? "bg-[#F5F5F7] text-[#1D1D1F] border-b-2 border-[#D2D2D7] shadow-sm"
+                  : "hover:bg-white text-[#6E6E73] hover:text-[#1D1D1F]"
               }`}
             >
               <div className="flex items-center justify-between gap-1">
                 <span className="text-xs font-semibold truncate">{tab.label}</span>
               </div>
-              <div className="flex items-center justify-between text-[10px] text-slate-500 font-mono">
-                <span className="text-purple-300/80">{tab.badge}</span>
+              <div className="flex items-center justify-between text-[10px] text-[#6E6E73] font-mono">
+                <span className="text-[#0071E3]/80">{tab.badge}</span>
               </div>
             </button>
           );
@@ -272,17 +273,17 @@ export default function BackendEngineTabs({
         {/* ========================================================= */}
         {activeTab === 1 && (
           <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-[#E5E5EA]">
               <div>
-                <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-purple-400" />
+                <h3 className="text-sm font-bold text-[#1D1D1F] flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-[#0071E3]" />
                   <span>13 Modular Repository Courses & Timed Mock Tests</span>
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#6E6E73]">
                   Authored modular academy covering LLM Engineering, AWS, Python Async, SQL, Django, Flask, Pandas, Algorithms & Web Standards.
                 </p>
               </div>
-              <span className="text-xs font-mono text-purple-300 bg-purple-950/50 px-2.5 py-1 rounded border border-purple-800/40">
+              <span className="text-xs font-mono text-[#0071E3] bg-[#F5F5F7] px-2.5 py-1 rounded border border-[#D2D2D7]">
                 GET /api/v1/courses (13 Loaded)
               </span>
             </div>
@@ -297,29 +298,29 @@ export default function BackendEngineTabs({
                     onClick={() => setSelectedCourse(course)}
                     className={`p-4 rounded-xl border cursor-pointer transition-all ${
                       isSelected
-                        ? "bg-purple-950/40 border-purple-500/80 ring-1 ring-purple-500/30 shadow-lg shadow-purple-950/50"
-                        : "bg-slate-900/60 border-slate-800/80 hover:border-slate-700 hover:bg-slate-900"
+                        ? "bg-[#F5F5F7] border-[#D2D2D7] ring-1 ring-[#0071E3]/25 shadow-sm"
+                        : "bg-white border-[#E5E5EA] hover:border-[#E5E5EA] hover:bg-white"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded uppercase font-bold bg-slate-800 text-purple-300">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded uppercase font-bold bg-[#F5F5F7] text-[#0071E3]">
                         {course.subject}
                       </span>
-                      <span className="text-[10px] font-mono text-slate-400">
+                      <span className="text-[10px] font-mono text-[#6E6E73]">
                         {course.duration_minutes}m
                       </span>
                     </div>
 
-                    <h4 className="text-xs font-semibold text-white mt-2 line-clamp-1">
+                    <h4 className="text-xs font-semibold text-[#1D1D1F] mt-2 line-clamp-1">
                       {course.title}
                     </h4>
-                    <p className="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                    <p className="text-[11px] text-[#6E6E73] mt-1 line-clamp-2 leading-relaxed">
                       {course.description}
                     </p>
 
-                    <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-800/60 text-[10px] text-slate-400">
+                    <div className="flex items-center justify-between pt-3 mt-3 border-t border-[#E5E5EA] text-[10px] text-[#6E6E73]">
                       <span>{course.lesson_count} Lessons</span>
-                      <span className="text-emerald-400 font-medium">12-Min Test ({course.mock_test.passing_score}%)</span>
+                      <span className="text-emerald-700 font-medium">12-Min Test ({course.mock_test.passing_score}%)</span>
                     </div>
                   </div>
                 );
@@ -328,24 +329,24 @@ export default function BackendEngineTabs({
 
             {/* Selected Course Deep Dive Action Panel */}
             {selectedCourse && (
-              <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+              <div className="p-5 rounded-2xl bg-white border border-[#E5E5EA] space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5EA] pb-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h4 className="text-base font-bold text-white">
+                      <h4 className="text-base font-bold text-[#1D1D1F]">
                         {selectedCourse.title}
                       </h4>
-                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#F5F5F7] text-[#0071E3]">
                         Difficulty: {selectedCourse.difficulty}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-300 mt-1">{selectedCourse.description}</p>
+                    <p className="text-xs text-[#333336] mt-1">{selectedCourse.description}</p>
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
                     <button
                       onClick={() => handleOpenLessons(selectedCourse.slug)}
-                      className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white transition-colors flex items-center gap-1.5"
+                      className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F5F5F7] hover:bg-[#F5F5F7] text-[#1D1D1F] transition-colors flex items-center gap-1.5"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
                       <span>Read Bite-Sized Lessons</span>
@@ -353,7 +354,7 @@ export default function BackendEngineTabs({
 
                     <button
                       onClick={() => handleOpenMockTest(selectedCourse.slug)}
-                      className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white transition-all shadow-md shadow-purple-600/30 flex items-center gap-1.5"
+                      className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#0071E3] hover:bg-[#0077ED] text-white transition-all shadow-md flex items-center gap-1.5"
                     >
                       <Clock className="w-3.5 h-3.5" />
                       <span>Take Timed Mock Test (12 Min)</span>
@@ -362,13 +363,13 @@ export default function BackendEngineTabs({
                 </div>
 
                 <div className="space-y-2">
-                  <span className="text-xs font-semibold text-slate-300 block">
+                  <span className="text-xs font-semibold text-[#333336] block">
                     Curriculum Learning Objectives:
                   </span>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
                     {selectedCourse.learning_objectives.map((obj, i) => (
-                      <div key={i} className="flex items-start gap-2 p-2 rounded bg-slate-950/60 border border-slate-800 text-slate-300">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                      <div key={i} className="flex items-start gap-2 p-2 rounded bg-[#F5F5F7] border border-[#E5E5EA] text-[#333336]">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
                         <span>{obj}</span>
                       </div>
                     ))}
@@ -379,31 +380,31 @@ export default function BackendEngineTabs({
 
             {/* Lesson Reader Modal */}
             {activeLessonModal && (
-              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-                <div className="max-w-3xl w-full max-h-[85vh] bg-slate-950 border border-slate-800 rounded-2xl p-6 flex flex-col space-y-4 overflow-hidden">
-                  <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                    <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                      <BookOpen className="w-4 h-4 text-purple-400" />
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1D1D1F]/35">
+                <div className="max-w-3xl w-full max-h-[85vh] bg-[#F5F5F7] border border-[#E5E5EA] rounded-2xl p-6 flex flex-col space-y-4 overflow-hidden">
+                  <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-3">
+                    <h3 className="text-sm font-bold text-[#1D1D1F] flex items-center gap-2">
+                      <BookOpen className="w-4 h-4 text-[#0071E3]" />
                       <span>Lessons: {selectedCourse.title}</span>
                     </h3>
                     <button
                       onClick={() => setActiveLessonModal(null)}
-                      className="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800"
+                      className="text-xs text-[#6E6E73] hover:text-[#1D1D1F] px-2 py-1 rounded bg-[#F5F5F7]"
                     >
-                      ✕ Close
+                      Close Close
                     </button>
                   </div>
 
                   <div className="flex-1 overflow-y-auto space-y-4 pr-1">
                     {activeLessonModal.map((les) => (
-                      <div key={les.lesson_id} className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+                      <div key={les.lesson_id} className="p-4 rounded-xl bg-white border border-[#E5E5EA] space-y-3">
                         <div className="flex items-center justify-between">
-                          <h4 className="text-xs font-bold text-purple-300">{les.title}</h4>
-                          <span className="text-[10px] text-slate-500 font-mono">{les.duration_minutes} mins</span>
+                          <h4 className="text-xs font-bold text-[#0071E3]">{les.title}</h4>
+                          <span className="text-[10px] text-[#6E6E73] font-mono">{les.duration_minutes} mins</span>
                         </div>
                         {les.content.map((cnt, ci) => (
-                          <div key={ci} className="text-xs text-slate-300 leading-relaxed space-y-1">
-                            {cnt.title && <strong className="text-white block">{cnt.title}</strong>}
+                          <div key={ci} className="text-xs text-[#333336] leading-relaxed space-y-1">
+                            {cnt.title && <strong className="text-[#1D1D1F] block">{cnt.title}</strong>}
                             <p>{cnt.text}</p>
                           </div>
                         ))}
@@ -416,32 +417,32 @@ export default function BackendEngineTabs({
 
             {/* Timed Mock Test Modal */}
             {activeMockTest && (
-              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-                <div className="max-w-2xl w-full max-h-[90vh] bg-slate-950 border border-slate-800 rounded-2xl p-6 flex flex-col space-y-4 overflow-hidden">
-                  <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85">
+                <div className="max-w-2xl w-full max-h-[90vh] bg-[#F5F5F7] border border-[#E5E5EA] rounded-2xl p-6 flex flex-col space-y-4 overflow-hidden">
+                  <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-3">
                     <div>
-                      <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                        <Clock className="w-4 h-4 text-purple-400" />
+                      <h3 className="text-sm font-bold text-[#1D1D1F] flex items-center gap-2">
+                        <Clock className="w-4 h-4 text-[#0071E3]" />
                         <span>{activeMockTest.title}</span>
                       </h3>
-                      <span className="text-[10px] font-mono text-emerald-400">
+                      <span className="text-[10px] font-mono text-emerald-700">
                         Proctored Timed Evaluation · 12-Minute Countdown
                       </span>
                     </div>
                     <button
                       onClick={() => setActiveMockTest(null)}
-                      className="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800"
+                      className="text-xs text-[#6E6E73] hover:text-[#1D1D1F] px-2 py-1 rounded bg-[#F5F5F7]"
                     >
-                      ✕ Cancel
+                      Close Cancel
                     </button>
                   </div>
 
                   {!testResult ? (
                     <div className="flex-1 overflow-y-auto space-y-5 pr-1">
                       {activeMockTest.questions.map((q, idx) => (
-                        <div key={q.question_id} className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-3">
-                          <p className="text-xs font-medium text-white">
-                            <span className="text-purple-400 font-mono font-bold mr-1">Q{idx + 1}.</span>
+                        <div key={q.question_id} className="p-4 rounded-xl bg-white border border-[#E5E5EA] space-y-3">
+                          <p className="text-xs font-medium text-[#1D1D1F]">
+                            <span className="text-[#0071E3] font-mono font-bold mr-1">Q{idx + 1}.</span>
                             {q.question}
                           </p>
                           <div className="space-y-1.5">
@@ -453,14 +454,14 @@ export default function BackendEngineTabs({
                                   onClick={() => setTestAnswers((prev) => ({ ...prev, [String(q.question_id)]: optIdx }))}
                                   className={`w-full text-left p-2.5 rounded-lg text-xs transition-colors flex items-center gap-2.5 ${
                                     isChecked
-                                      ? "bg-purple-950 border border-purple-500 text-white font-medium"
-                                      : "bg-slate-950/80 border border-slate-800 text-slate-300 hover:bg-slate-800"
+                                      ? "bg-[#F5F5F7] border border-[#D2D2D7] text-[#1D1D1F] font-medium"
+                                      : "bg-[#F5F5F7] border border-[#E5E5EA] text-[#333336] hover:bg-[#F5F5F7]"
                                   }`}
                                 >
                                   <span className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center text-[9px] ${
-                                    isChecked ? "border-purple-400 bg-purple-500 text-white" : "border-slate-700"
+                                    isChecked ? "border-[#0071E3] bg-[#0071E3] text-white" : "border-[#E5E5EA]"
                                   }`}>
-                                    {isChecked && "✓"}
+                                    {isChecked && "Done"}
                                   </span>
                                   <span>{opt}</span>
                                 </button>
@@ -473,7 +474,7 @@ export default function BackendEngineTabs({
                       <div className="flex justify-end pt-2">
                         <button
                           onClick={handleSubmitMockTest}
-                          className="px-6 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-600/25"
+                          className="px-6 py-2.5 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm"
                         >
                           Submit Test & Mint SHA-256 Badge
                         </button>
@@ -481,20 +482,20 @@ export default function BackendEngineTabs({
                     </div>
                   ) : (
                     <div className="text-center py-8 space-y-4">
-                      <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 mx-auto">
+                      <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 mx-auto">
                         <Award className="w-8 h-8" />
                       </div>
                       <div>
-                        <h4 className="text-lg font-bold text-white">Test Evaluated Successfully!</h4>
-                        <p className="text-xs text-slate-400">Score: {testResult.score}/{testResult.total_marks} ({testResult.percentage}%) · {testResult.verdict}</p>
+                        <h4 className="text-lg font-bold text-[#1D1D1F]">Test Evaluated Successfully!</h4>
+                        <p className="text-xs text-[#6E6E73]">Score: {testResult.score}/{testResult.total_marks} ({testResult.percentage}%) · {testResult.verdict}</p>
                       </div>
-                      <div className="p-3 bg-slate-900 rounded-xl border border-slate-800 max-w-md mx-auto text-left space-y-1">
-                        <span className="text-[10px] text-slate-400 uppercase font-mono block">Minted Credential Hash:</span>
-                        <p className="text-[11px] font-mono text-emerald-400 break-all">{testResult.credential_hash}</p>
+                      <div className="p-3 bg-white rounded-xl border border-[#E5E5EA] max-w-md mx-auto text-left space-y-1">
+                        <span className="text-[10px] text-[#6E6E73] uppercase font-mono block">Minted Credential Hash:</span>
+                        <p className="text-[11px] font-mono text-emerald-700 break-all">{testResult.credential_hash}</p>
                       </div>
                       <button
                         onClick={() => setActiveMockTest(null)}
-                        className="px-6 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white"
+                        className="px-6 py-2 rounded-xl text-xs font-semibold bg-[#F5F5F7] hover:bg-[#F5F5F7] text-[#1D1D1F]"
                       >
                         Finish & Close
                       </button>
@@ -511,13 +512,13 @@ export default function BackendEngineTabs({
         {/* ========================================================= */}
         {activeTab === 2 && (
           <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-[#E5E5EA]">
               <div>
-                <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <Compass className="w-4 h-4 text-purple-400" />
+                <h3 className="text-sm font-bold text-[#1D1D1F] flex items-center gap-2">
+                  <Compass className="w-4 h-4 text-[#0071E3]" />
                   <span>90-Day Career Compass Roadmap Generator</span>
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#6E6E73]">
                   Personalized 3-phase curriculum: Core Deficit Closure (Days 1-30) → Production Microservices (Days 31-60) → System Design (Days 61-90).
                 </p>
               </div>
@@ -526,12 +527,12 @@ export default function BackendEngineTabs({
                   type="text"
                   value={roadmapRole}
                   onChange={(e) => setRoadmapRole(e.target.value)}
-                  className="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-purple-500 font-medium"
+                  className="bg-[#F5F5F7] border border-[#E5E5EA] rounded-lg px-3 py-1.5 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3] font-medium"
                 />
                 <button
                   onClick={handleGenerateRoadmap}
                   disabled={roadmapLoading}
-                  className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white transition-colors flex items-center gap-1.5"
+                  className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#0071E3] hover:bg-[#0077ED] text-white transition-colors flex items-center gap-1.5"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${roadmapLoading ? "animate-spin" : ""}`} />
                   <span>Regenerate Roadmap</span>
@@ -541,16 +542,16 @@ export default function BackendEngineTabs({
 
             {roadmapData && (
               <div className="space-y-6">
-                <div className="p-4 rounded-xl bg-purple-950/30 border border-purple-800/40 flex items-center justify-between">
+                <div className="p-4 rounded-xl bg-[#F5F5F7] border border-[#D2D2D7] flex items-center justify-between">
                   <div>
-                    <span className="text-xs font-semibold text-purple-200">
+                    <span className="text-xs font-semibold text-[#0071E3]">
                       Target Role: {roadmapData.target_role}
                     </span>
-                    <p className="text-[11px] text-slate-400">
-                      Projected Placement Velocity: <strong className="text-emerald-400">{roadmapData.overall_readiness_boost}</strong>
+                    <p className="text-[11px] text-[#6E6E73]">
+                      Projected Placement Velocity: <strong className="text-emerald-700">{roadmapData.overall_readiness_boost}</strong>
                     </p>
                   </div>
-                  <span className="text-[10px] font-mono text-slate-400 bg-slate-900 px-2 py-1 rounded">
+                  <span className="text-[10px] font-mono text-[#6E6E73] bg-white px-2 py-1 rounded">
                     Source: {roadmapData.backend_source}
                   </span>
                 </div>
@@ -559,22 +560,22 @@ export default function BackendEngineTabs({
                   {roadmapData.phases.map((phase) => (
                     <div
                       key={phase.phase_id}
-                      className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-4 flex flex-col justify-between"
+                      className="p-5 rounded-2xl bg-white border border-[#E5E5EA] space-y-4 flex flex-col justify-between"
                     >
                       <div className="space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">
+                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#F5F5F7] text-[#0071E3]">
                             {phase.days_range}
                           </span>
-                          <span className="text-xs text-slate-400 font-mono">
+                          <span className="text-xs text-[#6E6E73] font-mono">
                             {phase.weekly_milestones.length} Milestones
                           </span>
                         </div>
-                        <h4 className="text-xs font-bold text-white">{phase.phase_name}</h4>
-                        <p className="text-[11px] text-slate-400">{phase.focus_area}</p>
+                        <h4 className="text-xs font-bold text-[#1D1D1F]">{phase.phase_name}</h4>
+                        <p className="text-[11px] text-[#6E6E73]">{phase.focus_area}</p>
                       </div>
 
-                      <div className="space-y-2 pt-2 border-t border-slate-800/80">
+                      <div className="space-y-2 pt-2 border-t border-[#E5E5EA]">
                         {phase.weekly_milestones.map((m) => {
                           const key = `${phase.phase_id}-${m.week}`;
                           const isDone = completedMilestones[key] || m.is_completed;
@@ -584,8 +585,8 @@ export default function BackendEngineTabs({
                               onClick={() => setCompletedMilestones((prev) => ({ ...prev, [key]: !isDone }))}
                               className={`p-2.5 rounded-xl border text-xs cursor-pointer transition-colors space-y-1 ${
                                 isDone
-                                  ? "bg-emerald-950/20 border-emerald-800/40 text-emerald-200"
-                                  : "bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700"
+                                  ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+                                  : "bg-[#F5F5F7] border-[#E5E5EA] text-[#333336] hover:border-[#E5E5EA]"
                               }`}
                             >
                               <div className="flex items-center justify-between">
@@ -593,12 +594,12 @@ export default function BackendEngineTabs({
                                   Week {m.week}: {m.milestone}
                                 </span>
                                 <span className={`text-[10px] px-1.5 py-0.2 rounded font-mono ${
-                                  isDone ? "bg-emerald-500/20 text-emerald-300" : "bg-slate-800 text-slate-400"
+                                  isDone ? "bg-emerald-50 text-emerald-700" : "bg-[#F5F5F7] text-[#6E6E73]"
                                 }`}>
                                   {isDone ? "DONE" : "PENDING"}
                                 </span>
                               </div>
-                              <p className="text-[10px] text-slate-400 leading-tight">
+                              <p className="text-[10px] text-[#6E6E73] leading-tight">
                                 Deliverable: {m.deliverable}
                               </p>
                             </div>
@@ -618,13 +619,13 @@ export default function BackendEngineTabs({
         {/* ========================================================= */}
         {activeTab === 3 && (
           <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-[#E5E5EA]">
               <div>
-                <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <GithubIcon className="w-4 h-4 text-purple-400" />
+                <h3 className="text-sm font-bold text-[#1D1D1F] flex items-center gap-2">
+                  <GithubIcon className="w-4 h-4 text-[#0071E3]" />
                   <span>GitHub AST Codebase & Commit Verifier</span>
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#6E6E73]">
                   Flags discrepancies between resume claims and actual public code (e.g. Claimed Docker, but 0 Dockerfiles in 14 repos).
                 </p>
               </div>
@@ -634,13 +635,13 @@ export default function BackendEngineTabs({
                   type="text"
                   value={githubUser}
                   onChange={(e) => setGithubUser(e.target.value)}
-                  className="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white font-mono"
+                  className="bg-[#F5F5F7] border border-[#E5E5EA] rounded-lg px-3 py-1.5 text-xs text-[#1D1D1F] font-mono"
                   placeholder="aaravsharma-dev"
                 />
                 <button
                   onClick={() => handleRunGithubAudit(githubUser)}
                   disabled={githubLoading}
-                  className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 text-white transition-all flex items-center gap-1.5"
+                  className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#0071E3] hover:bg-[#0077ED] text-white transition-all flex items-center gap-1.5"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${githubLoading ? "animate-spin" : ""}`} />
                   <span>Audit GitHub Repos</span>
@@ -651,7 +652,7 @@ export default function BackendEngineTabs({
                   title="Open Student GitHub Defense & Secret Shield"
                 >
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>🛡️ Secret Shield & 1-Click Fix</span>
+                  <span>Secret Shield & 1-Click Fix</span>
                 </Link>
               </div>
             </div>
@@ -660,36 +661,36 @@ export default function BackendEngineTabs({
               <div className="space-y-6">
                 {/* 4 Stats */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  <div className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1">
-                    <span className="text-[10px] uppercase font-mono text-slate-400">AST Code Quality</span>
-                    <div className="text-2xl font-bold text-white">{githubAudit.overallScore}/100</div>
-                    <span className="text-[10px] text-purple-300">Grade {githubAudit.grade} Across {githubAudit.repoCount} Repos</span>
+                  <div className="p-4 rounded-xl bg-white border border-[#E5E5EA] space-y-1">
+                    <span className="text-[10px] uppercase font-mono text-[#6E6E73]">AST Code Quality</span>
+                    <div className="text-2xl font-bold text-[#1D1D1F]">{githubAudit.overallScore}/100</div>
+                    <span className="text-[10px] text-[#0071E3]">Grade {githubAudit.grade} Across {githubAudit.repoCount} Repos</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1">
-                    <span className="text-[10px] uppercase font-mono text-slate-400">Cyclomatic Index</span>
-                    <div className="text-2xl font-bold text-emerald-400">{githubAudit.astComplexityScore}</div>
-                    <span className="text-[10px] text-emerald-300">Low / Modular Clean Architecture</span>
+                  <div className="p-4 rounded-xl bg-white border border-[#E5E5EA] space-y-1">
+                    <span className="text-[10px] uppercase font-mono text-[#6E6E73]">Cyclomatic Index</span>
+                    <div className="text-2xl font-bold text-emerald-700">{githubAudit.astComplexityScore}</div>
+                    <span className="text-[10px] text-emerald-700">Low / Modular Clean Architecture</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1">
-                    <span className="text-[10px] uppercase font-mono text-slate-400">Commit Velocity</span>
-                    <div className="text-2xl font-bold text-indigo-400">{githubAudit.commitConsistency.last90DaysCommits}</div>
-                    <span className="text-[10px] text-slate-400">{githubAudit.commitConsistency.activeDays} Active Days · 0 Fake Streaks</span>
+                  <div className="p-4 rounded-xl bg-white border border-[#E5E5EA] space-y-1">
+                    <span className="text-[10px] uppercase font-mono text-[#6E6E73]">Commit Velocity</span>
+                    <div className="text-2xl font-bold text-[#0071E3]">{githubAudit.commitConsistency.last90DaysCommits}</div>
+                    <span className="text-[10px] text-[#6E6E73]">{githubAudit.commitConsistency.activeDays} Active Days · 0 Fake Streaks</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1">
-                    <span className="text-[10px] uppercase font-mono text-slate-400">Test Coverage</span>
-                    <div className="text-2xl font-bold text-cyan-400">{githubAudit.testCoverageEstimate}%</div>
-                    <span className="text-[10px] text-cyan-300">Pytest & Go Test Fixtures</span>
+                  <div className="p-4 rounded-xl bg-white border border-[#E5E5EA] space-y-1">
+                    <span className="text-[10px] uppercase font-mono text-[#6E6E73]">Test Coverage</span>
+                    <div className="text-2xl font-bold text-sky-700">{githubAudit.testCoverageEstimate}%</div>
+                    <span className="text-[10px] text-sky-700">Pytest & Go Test Fixtures</span>
                   </div>
                 </div>
 
                 {/* Flagship Anti-Fraud Radar */}
-                <div className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
+                <div className="p-5 rounded-2xl bg-white border border-[#E5E5EA] space-y-3">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-bold text-white flex items-center gap-2">
-                      <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                    <h4 className="text-xs font-bold text-[#1D1D1F] flex items-center gap-2">
+                      <ShieldCheck className="w-4 h-4 text-emerald-700" />
                       <span>Resume Claim vs. Actual GitHub Code Verification</span>
                     </h4>
-                    <span className="text-[10px] font-mono text-purple-300 bg-purple-950/60 px-2 py-0.5 rounded border border-purple-800/40">
+                    <span className="text-[10px] font-mono text-[#0071E3] bg-[#F5F5F7] px-2 py-0.5 rounded border border-[#D2D2D7]">
                       Anti-Fraud Radar
                     </span>
                   </div>
@@ -700,26 +701,26 @@ export default function BackendEngineTabs({
                         key={i}
                         className={`p-3 rounded-xl border text-xs flex items-start justify-between gap-3 ${
                           d.status === "verified"
-                            ? "bg-emerald-950/10 border-emerald-800/40 text-emerald-200"
+                            ? "bg-emerald-50 border-emerald-200 text-emerald-700"
                             : d.status === "discrepancy"
-                            ? "bg-rose-950/20 border-rose-800/60 text-rose-200"
-                            : "bg-amber-950/10 border-amber-800/40 text-amber-200"
+                            ? "bg-red-50 border-red-200 text-red-700"
+                            : "bg-amber-50 border-amber-200 text-amber-700"
                         }`}
                       >
                         <div className="flex items-start gap-2.5">
                           {d.status === "verified" ? (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                           ) : (
-                            <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                            <AlertTriangle className="w-4 h-4 text-red-700 shrink-0 mt-0.5" />
                           )}
                           <div>
                             <span className="font-semibold block">{d.skill}</span>
-                            <p className="text-[11px] text-slate-300 leading-relaxed mt-0.5">{d.evidence}</p>
+                            <p className="text-[11px] text-[#333336] leading-relaxed mt-0.5">{d.evidence}</p>
                           </div>
                         </div>
 
                         <span className={`text-[10px] font-mono px-2 py-0.5 rounded uppercase font-bold shrink-0 ${
-                          d.status === "verified" ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"
+                          d.status === "verified" ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"
                         }`}>
                           {d.status}
                         </span>
@@ -737,17 +738,17 @@ export default function BackendEngineTabs({
         {/* ========================================================= */}
         {activeTab === 4 && (
           <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-[#E5E5EA]">
               <div>
-                <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <Bot className="w-4 h-4 text-purple-400" />
+                <h3 className="text-sm font-bold text-[#1D1D1F] flex items-center gap-2">
+                  <Bot className="w-4 h-4 text-[#0071E3]" />
                   <span>AI Technical Interview Coach & Capstone Architect</span>
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#6E6E73]">
                   Targeted technical grill questions targeting weak skills + 1-click Production Capstone Blueprints.
                 </p>
               </div>
-              <span className="text-xs font-mono text-purple-300 bg-purple-950/50 px-2.5 py-1 rounded">
+              <span className="text-xs font-mono text-[#0071E3] bg-[#F5F5F7] px-2.5 py-1 rounded">
                 features/interview_coach.py + portfolio_builder.py
               </span>
             </div>
@@ -756,7 +757,7 @@ export default function BackendEngineTabs({
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Left: 5 Grill Questions */}
                 <div className="space-y-4">
-                  <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                  <h4 className="text-xs font-bold text-[#333336] uppercase tracking-wider">
                     5 Targeted Technical Questions for Candidate Weaknesses
                   </h4>
 
@@ -770,25 +771,25 @@ export default function BackendEngineTabs({
                         }}
                         className={`p-3.5 rounded-xl border text-xs cursor-pointer transition-all ${
                           selectedQuestionIndex === idx
-                            ? "bg-purple-950/40 border-purple-500 ring-1 ring-purple-500/30"
-                            : "bg-slate-900 border-slate-800 hover:border-slate-700"
+                            ? "bg-[#F5F5F7] border-[#D2D2D7] ring-1 ring-[#0071E3]/25"
+                            : "bg-white border-[#E5E5EA] hover:border-[#E5E5EA]"
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1">
-                          <span className="text-[10px] font-mono text-purple-400 font-bold">
+                          <span className="text-[10px] font-mono text-[#0071E3] font-bold">
                             Weak Skill: {q.targeted_weak_skill}
                           </span>
-                          <span className="text-[10px] text-slate-500 font-mono">Q{idx + 1}</span>
+                          <span className="text-[10px] text-[#6E6E73] font-mono">Q{idx + 1}</span>
                         </div>
-                        <p className="text-xs text-white font-medium">{q.question}</p>
+                        <p className="text-xs text-[#1D1D1F] font-medium">{q.question}</p>
                       </div>
                     ))}
                   </div>
 
                   {/* Active Question Answer Tester */}
                   {interviewData.questions[selectedQuestionIndex] && (
-                    <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
-                      <div className="p-2.5 rounded bg-rose-950/20 border border-rose-800/40 text-[11px] text-rose-200">
+                    <div className="p-4 rounded-xl bg-white border border-[#E5E5EA] space-y-3">
+                      <div className="p-2.5 rounded bg-red-50 border border-red-200 text-[11px] text-red-700">
                         {interviewData.questions[selectedQuestionIndex].trap_followup}
                       </div>
 
@@ -797,28 +798,28 @@ export default function BackendEngineTabs({
                         value={candidateResponseText}
                         onChange={(e) => setCandidateResponseText(e.target.value)}
                         placeholder="Type candidate engineering explanation here to test live evaluation..."
-                        className="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-purple-500"
+                        className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-lg p-2.5 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                       />
 
                       <div className="flex items-center justify-between">
                         <button
                           onClick={handleEvaluateAnswer}
-                          className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white"
+                          className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#0071E3] hover:bg-[#0077ED] text-white"
                         >
                           Evaluate Response
                         </button>
                         {evaluatedScore && (
-                          <span className="text-xs font-bold text-emerald-400">
+                          <span className="text-xs font-bold text-emerald-700">
                             AI Evaluation: {evaluatedScore}/100 (Passes Senior Bar)
                           </span>
                         )}
                       </div>
 
-                      <details className="text-xs text-slate-400 pt-2 border-t border-slate-800">
-                        <summary className="cursor-pointer text-purple-300 font-medium">
+                      <details className="text-xs text-[#6E6E73] pt-2 border-t border-[#E5E5EA]">
+                        <summary className="cursor-pointer text-[#0071E3] font-medium">
                           Show Model Senior Engineering Answer
                         </summary>
-                        <p className="mt-2 text-[11px] text-slate-300 leading-relaxed bg-slate-950 p-3 rounded-lg border border-slate-800">
+                        <p className="mt-2 text-[11px] text-[#333336] leading-relaxed bg-[#F5F5F7] p-3 rounded-lg border border-[#E5E5EA]">
                           {interviewData.questions[selectedQuestionIndex].model_answer}
                         </p>
                       </details>
@@ -828,44 +829,44 @@ export default function BackendEngineTabs({
 
                 {/* Right: 3 Production Capstone Blueprints */}
                 <div className="space-y-4">
-                  <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                  <h4 className="text-xs font-bold text-[#333336] uppercase tracking-wider">
                     3 Production Capstone Blueprints
                   </h4>
 
                   <div className="space-y-3.5">
                     {capstoneBlueprints.map((cap) => (
-                      <div key={cap.id} className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+                      <div key={cap.id} className="p-4 rounded-xl bg-white border border-[#E5E5EA] space-y-3">
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <h5 className="text-xs font-bold text-white">{cap.title}</h5>
-                            <span className="text-[10px] text-purple-300 font-mono">{cap.architecture_pattern}</span>
+                            <h5 className="text-xs font-bold text-[#1D1D1F]">{cap.title}</h5>
+                            <span className="text-[10px] text-[#0071E3] font-mono">{cap.architecture_pattern}</span>
                           </div>
-                          <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">
+                          <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#F5F5F7] text-[#0071E3]">
                             {cap.difficulty}
                           </span>
                         </div>
 
-                        <p className="text-[11px] text-slate-400 leading-relaxed">{cap.tagline}</p>
+                        <p className="text-[11px] text-[#6E6E73] leading-relaxed">{cap.tagline}</p>
 
                         <div className="flex flex-wrap gap-1.5">
                           {cap.tech_stack.map((t) => (
-                            <span key={t} className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                            <span key={t} className="text-[10px] px-2 py-0.5 rounded bg-[#F5F5F7] text-[#333336] border border-[#E5E5EA]">
                               {t}
                             </span>
                           ))}
                         </div>
 
-                        <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-xs">
-                          <span className="text-[11px] text-emerald-400">Recruiter Wow Factor: Verified</span>
+                        <div className="flex items-center justify-between pt-2 border-t border-[#E5E5EA] text-xs">
+                          <span className="text-[11px] text-emerald-700">Recruiter Wow Factor: Verified</span>
                           <button
                             onClick={() => {
                               navigator.clipboard.writeText(cap.readme_blueprint);
                               setCopiedCapstoneId(cap.id);
                               setTimeout(() => setCopiedCapstoneId(null), 2000);
                             }}
-                            className="text-xs font-medium text-purple-400 hover:text-purple-300 flex items-center gap-1"
+                            className="text-xs font-medium text-[#0071E3] hover:text-[#0071E3] flex items-center gap-1"
                           >
-                            <span>{copiedCapstoneId === cap.id ? "✓ Copied Blueprint" : "Copy README Blueprint"}</span>
+                            <span>{copiedCapstoneId === cap.id ? "Copied Blueprint" : "Copy README Blueprint"}</span>
                           </button>
                         </div>
                       </div>
@@ -882,33 +883,33 @@ export default function BackendEngineTabs({
         {/* ========================================================= */}
         {activeTab === 5 && (
           <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-[#E5E5EA]">
               <div>
-                <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <Briefcase className="w-4 h-4 text-purple-400" />
+                <h3 className="text-sm font-bold text-[#1D1D1F] flex items-center gap-2">
+                  <Briefcase className="w-4 h-4 text-[#0071E3]" />
                   <span>60-JD Real-Time Matcher & Market CTC Intelligence</span>
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#6E6E73]">
                   Scanned candidate against all 60 curated industry Job Descriptions from `job_descriptions_60.json`.
                 </p>
               </div>
-              <span className="text-xs font-mono text-emerald-400 bg-emerald-950/40 px-2.5 py-1 rounded border border-emerald-800/40">
+              <span className="text-xs font-mono text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200">
                 GET /api/v1/jobs/match-feed (60 JDs Live)
               </span>
             </div>
 
             {/* Missing Skill ROI Callout Banner */}
-            <div className="p-4 rounded-xl bg-gradient-to-r from-emerald-950/40 to-teal-950/40 border border-emerald-800/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-4 rounded-xl bg-white border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1">
-                <span className="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
+                <span className="text-xs font-bold text-emerald-700 flex items-center gap-1.5">
                   <TrendingUp className="w-4 h-4" />
                   <span>High-ROI Skill Acceleration Insight:</span>
                 </span>
-                <p className="text-xs text-slate-300">
-                  Learning <strong>Docker Multi-Stage Builds</strong> unlocks <strong className="text-emerald-400">+14 more jobs</strong> and increases candidate placement CTC from <strong className="text-white">₹7.5 LPA → ₹12.4 LPA (+58% CTC Lift)</strong>.
+                <p className="text-xs text-[#333336]">
+                  Learning <strong>Docker Multi-Stage Builds</strong> unlocks <strong className="text-emerald-700">+14 more jobs</strong> and increases candidate placement CTC from <strong className="text-[#1D1D1F]">₹7.5 LPA → ₹12.4 LPA (+58% CTC Lift)</strong>.
                 </p>
               </div>
-              <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-900/60 px-3 py-1.5 rounded-lg border border-emerald-700/60 shrink-0">
+              <span className="text-xs font-mono font-bold text-emerald-700 bg-emerald-900/60 px-3 py-1.5 rounded-lg border border-emerald-200 shrink-0">
                 +28% Average Premium
               </span>
             </div>
@@ -916,31 +917,31 @@ export default function BackendEngineTabs({
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Left: Top Matched JDs */}
               <div className="space-y-3">
-                <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                <h4 className="text-xs font-bold text-[#333336] uppercase tracking-wider">
                   Top Matching Job Openings (60 JDs Scanned)
                 </h4>
 
                 {jdMatches?.matches.map((m) => (
-                  <div key={m.job_id} className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+                  <div key={m.job_id} className="p-3.5 rounded-xl bg-white border border-[#E5E5EA] space-y-2">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="text-xs font-bold text-white block">{m.job_title}</span>
-                        <span className="text-[10px] font-mono text-purple-300">{m.category} · {m.experience_level}</span>
+                        <span className="text-xs font-bold text-[#1D1D1F] block">{m.job_title}</span>
+                        <span className="text-[10px] font-mono text-[#0071E3]">{m.category} · {m.experience_level}</span>
                       </div>
                       <div className="text-right">
-                        <span className="text-xs font-bold text-emerald-400 font-mono block">{m.salary_lpa}</span>
-                        <span className="text-[10px] font-semibold text-purple-400">{m.match_percentage}% Match</span>
+                        <span className="text-xs font-bold text-emerald-700 font-mono block">{m.salary_lpa}</span>
+                        <span className="text-[10px] font-semibold text-[#0071E3]">{m.match_percentage}% Match</span>
                       </div>
                     </div>
 
                     <div className="flex flex-wrap gap-1 text-[10px]">
                       {m.matched_skills.map((s) => (
-                        <span key={s} className="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
-                          ✓ {s}
+                        <span key={s} className="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          {s}
                         </span>
                       ))}
                       {m.missing_skills.map((s) => (
-                        <span key={s} className="px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800">
+                        <span key={s} className="px-1.5 py-0.5 rounded bg-red-50 text-red-700 border border-red-200">
                           - {s}
                         </span>
                       ))}
@@ -951,30 +952,30 @@ export default function BackendEngineTabs({
 
               {/* Right: Indian CTC Salary Bands & Regional Hotspots */}
               <div className="space-y-4">
-                <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                <h4 className="text-xs font-bold text-[#333336] uppercase tracking-wider">
                   Indian Engineering LPA Salary Bands
                 </h4>
 
                 {marketIntelligence?.salary_bands.map((b, bi) => (
-                  <div key={bi} className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between text-xs">
+                  <div key={bi} className="p-3.5 rounded-xl bg-white border border-[#E5E5EA] flex items-center justify-between text-xs">
                     <div>
-                      <span className="font-semibold text-white block">{b.experience_level}</span>
-                      <span className="text-[11px] text-slate-400">Base: {b.base_lpa}</span>
+                      <span className="font-semibold text-[#1D1D1F] block">{b.experience_level}</span>
+                      <span className="text-[11px] text-[#6E6E73]">Base: {b.base_lpa}</span>
                     </div>
                     <div className="text-right">
-                      <span className="font-bold text-emerald-400 block">{b.with_docker_fastapi_premium}</span>
-                      <span className="text-[10px] text-purple-300 font-mono">{b.growth_delta}</span>
+                      <span className="font-bold text-emerald-700 block">{b.with_docker_fastapi_premium}</span>
+                      <span className="text-[10px] text-[#0071E3] font-mono">{b.growth_delta}</span>
                     </div>
                   </div>
                 ))}
 
-                <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800 space-y-2">
-                  <span className="text-xs font-bold text-slate-300 block">Regional Hiring Demand:</span>
+                <div className="p-4 rounded-xl bg-white border border-[#E5E5EA] space-y-2">
+                  <span className="text-xs font-bold text-[#333336] block">Regional Hiring Demand:</span>
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     {marketIntelligence?.city_demand_distribution.slice(0, 4).map((c) => (
-                      <div key={c.city} className="p-2 rounded bg-slate-950 border border-slate-800">
-                        <span className="font-semibold text-white block text-[11px]">{c.city}</span>
-                        <span className="text-[10px] text-slate-400">{c.open_positions.toLocaleString()} jobs · {c.avg_lpa}</span>
+                      <div key={c.city} className="p-2 rounded bg-[#F5F5F7] border border-[#E5E5EA]">
+                        <span className="font-semibold text-[#1D1D1F] block text-[11px]">{c.city}</span>
+                        <span className="text-[10px] text-[#6E6E73]">{c.open_positions.toLocaleString()} jobs · {c.avg_lpa}</span>
                       </div>
                     ))}
                   </div>
@@ -989,13 +990,13 @@ export default function BackendEngineTabs({
         {/* ========================================================= */}
         {activeTab === 6 && (
           <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-[#E5E5EA]">
               <div>
-                <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <Bell className="w-4 h-4 text-purple-400" />
+                <h3 className="text-sm font-bold text-[#1D1D1F] flex items-center gap-2">
+                  <Bell className="w-4 h-4 text-[#0071E3]" />
                   <span>FR-04 Deadline Worker & 10 FastAPI Routers Telemetry</span>
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#6E6E73]">
                   Triggers 3-week sprint deadline sweeps, pushes real-time urgency notifications, and monitors 10 backend routers.
                 </p>
               </div>
@@ -1003,29 +1004,29 @@ export default function BackendEngineTabs({
               <button
                 onClick={handleTriggerFR04}
                 disabled={workerLoading}
-                className="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white shadow-lg shadow-orange-500/25 flex items-center gap-2"
+                className="px-4 py-2 rounded-xl text-xs font-bold bg-[#0071E3] hover:bg-[#0077ED] text-white shadow-sm flex items-center gap-2"
               >
                 <Zap className={`w-3.5 h-3.5 ${workerLoading ? "animate-spin" : ""}`} />
-                <span>{workerLoading ? "Sweeping Deadlines..." : "⚡ Trigger FR-04 Sprint Deadline Worker"}</span>
+                <span>{workerLoading ? "Sweeping Deadlines..." : "Trigger FR-04 Sprint Deadline Worker"}</span>
               </button>
             </div>
 
             {/* Sweep Results Banner */}
             {workerLogs && (
-              <div className="p-4 rounded-xl bg-amber-950/20 border border-amber-800/50 space-y-2 animate-in fade-in">
+              <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-2 animate-in fade-in">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-amber-300">
+                  <span className="text-xs font-bold text-amber-700">
                     FR-04 Worker Sweep Completed at {workerLogs.executed_at}
                   </span>
-                  <span className="text-[10px] font-mono text-amber-400">
+                  <span className="text-[10px] font-mono text-amber-700">
                     {workerLogs.notifications_dispatched} Urgency Notifications Pushed
                   </span>
                 </div>
                 <div className="space-y-1.5">
                   {workerLogs.urgency_alerts.map((alert, idx) => (
-                    <div key={idx} className="p-2 rounded bg-slate-950/80 border border-amber-900/50 text-xs text-amber-200 flex items-center justify-between">
+                    <div key={idx} className="p-2 rounded bg-[#F5F5F7] border border-amber-900/50 text-xs text-amber-700 flex items-center justify-between">
                       <span>{alert.alert_message}</span>
-                      <span className="font-mono text-[10px] text-amber-400 font-bold shrink-0 ml-2">
+                      <span className="font-mono text-[10px] text-amber-700 font-bold shrink-0 ml-2">
                         {alert.hours_remaining}h left
                       </span>
                     </div>
@@ -1036,24 +1037,24 @@ export default function BackendEngineTabs({
 
             {/* 10 FastAPI Routers Status Grid */}
             <div className="space-y-3">
-              <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-                <Activity className="w-4 h-4 text-emerald-400" />
+              <h4 className="text-xs font-bold text-[#333336] uppercase tracking-wider flex items-center gap-2">
+                <Activity className="w-4 h-4 text-emerald-700" />
                 <span>All 10 FastAPI v1 Routers Status (Live Connected)</span>
               </h4>
 
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                 {routerStatuses.map((r) => (
-                  <div key={r.router} className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+                  <div key={r.router} className="p-3 rounded-xl bg-white border border-[#E5E5EA] space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono font-bold text-slate-400 uppercase">
+                      <span className="text-[10px] font-mono font-bold text-[#6E6E73] uppercase">
                         {r.router}
                       </span>
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-emerald-400" />
                     </div>
-                    <div className="text-xs font-bold text-white font-mono">{r.status}</div>
-                    <div className="flex items-center justify-between text-[10px] text-slate-500 font-mono">
+                    <div className="text-xs font-bold text-[#1D1D1F] font-mono">{r.status}</div>
+                    <div className="flex items-center justify-between text-[10px] text-[#6E6E73] font-mono">
                       <span>{r.latency_ms}ms</span>
-                      <span className="text-slate-400">{r.endpoint_prefix}</span>
+                      <span className="text-[#6E6E73]">{r.endpoint_prefix}</span>
                     </div>
                   </div>
                 ))}

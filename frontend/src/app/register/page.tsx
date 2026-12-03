@@ -10,7 +10,7 @@ export default function RegisterRedirect() {
   }, [router]);
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-400 text-xs">
+    <div className="min-h-screen bg-[#FBFBFD] flex items-center justify-center text-[#6E6E73] text-xs">
       <span>Redirecting to Student Registration Portal...</span>
     </div>
   );

@@ -16,7 +16,7 @@ import {
   X,
   Copy,
   Check,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import Link from "next/link";
 
 interface ProofOfWorkModalProps {
@@ -72,46 +72,46 @@ export default function ProofOfWorkModal({
   const displayName = isAnonymizedScreening ? candidate.anonymizedId : candidate.fullName;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75">
-      <div className="relative w-full max-w-3xl rounded-xl border border-gray-700 bg-gray-900 p-6 shadow-2xl flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1D1D1F]/35">
+      <div className="relative w-full max-w-3xl rounded-xl border border-[#E5E5EA] bg-white p-6 shadow-sm flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="flex items-start justify-between pb-4 border-b border-gray-800">
+        <div className="flex items-start justify-between pb-4 border-b border-[#E5E5EA]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-emerald-950 border border-emerald-800 flex items-center justify-center text-emerald-400">
+            <div className="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-semibold text-white">
+                <h3 className="text-base font-semibold text-[#1D1D1F]">
                   Skill Verification Audit
                 </h3>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 font-medium">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">
                   SHA-256 Validated
                 </span>
               </div>
-              <p className="text-xs text-gray-400 mt-0.5">
+              <p className="text-xs text-[#6E6E73] mt-0.5">
                 Auditing competency proof for{" "}
-                <span className="text-blue-400 font-medium">{displayName}</span> •{" "}
-                <span className="text-gray-200">{credential.skillName}</span>
+                <span className="text-[#0071E3] font-medium">{displayName}</span> •{" "}
+                <span className="text-[#1D1D1F]">{credential.skillName}</span>
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-gray-800 transition-colors"
+            className="text-[#6E6E73] hover:text-[#1D1D1F] p-1 rounded-lg hover:bg-[#F5F5F7] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex items-center gap-2 mt-4 border-b border-gray-800 pb-2">
+        <div className="flex items-center gap-2 mt-4 border-b border-[#E5E5EA] pb-2">
           <button
             onClick={() => setActiveTab("audit")}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
               activeTab === "audit"
-                ? "bg-gray-800 text-white border border-gray-700"
-                : "text-gray-400 hover:text-gray-200"
+                ? "bg-[#F5F5F7] text-[#1D1D1F] border border-[#E5E5EA]"
+                : "text-[#6E6E73] hover:text-[#1D1D1F]"
             }`}
           >
             Verification Audit
@@ -120,8 +120,8 @@ export default function ProofOfWorkModal({
             onClick={() => setActiveTab("answers")}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
               activeTab === "answers"
-                ? "bg-gray-800 text-white border border-gray-700"
-                : "text-gray-400 hover:text-gray-200"
+                ? "bg-[#F5F5F7] text-[#1D1D1F] border border-[#E5E5EA]"
+                : "text-[#6E6E73] hover:text-[#1D1D1F]"
             }`}
           >
             Answers Log ({credential.answersLog.length})
@@ -130,8 +130,8 @@ export default function ProofOfWorkModal({
             onClick={() => setActiveTab("payload")}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
               activeTab === "payload"
-                ? "bg-gray-800 text-white border border-gray-700"
-                : "text-gray-400 hover:text-gray-200"
+                ? "bg-[#F5F5F7] text-[#1D1D1F] border border-[#E5E5EA]"
+                : "text-[#6E6E73] hover:text-[#1D1D1F]"
             }`}
           >
             Canonical JSON
@@ -146,48 +146,48 @@ export default function ProofOfWorkModal({
               <div
                 className={`p-4 rounded-lg border flex items-center justify-between ${
                   verificationResult.verified
-                    ? "bg-emerald-950/20 border-emerald-800/80 text-emerald-200"
-                    : "bg-red-950/20 border-red-800/80 text-red-200"
+                    ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+                    : "bg-red-50 border-red-200 text-red-700"
                 }`}
               >
                 <div className="flex items-center gap-3">
                   {verificationResult.verified ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" />
                   ) : (
-                    <ShieldAlert className="w-5 h-5 text-red-400 shrink-0" />
+                    <ShieldAlert className="w-5 h-5 text-red-700 shrink-0" />
                   )}
                   <div>
                     <h4 className="text-sm font-semibold">
                       {verificationResult.loading
                         ? "Calculating Client-Side Digest..."
                         : verificationResult.verified
-                        ? "Cryptographic Integrity Verified ✓"
+                        ? "Cryptographic Integrity Verified Done"
                         : "Integrity Mismatch / Corrupted"}
                     </h4>
-                    <p className="text-xs text-gray-400 mt-0.5">
+                    <p className="text-xs text-[#6E6E73] mt-0.5">
                       Client-side Web Crypto API computed SHA-256 against canonical JSON payload.
                       No tampering detected.
                     </p>
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="text-2xl font-bold font-mono text-emerald-400">
+                  <span className="text-2xl font-bold font-mono text-emerald-700">
                     {credential.score}%
                   </span>
-                  <p className="text-[10px] text-gray-400 uppercase">Score</p>
+                  <p className="text-[10px] text-[#6E6E73] uppercase">Score</p>
                 </div>
               </div>
 
               {/* SHA-256 Hash Display */}
-              <div className="p-3.5 rounded-lg bg-gray-950 border border-gray-800">
+              <div className="p-3.5 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA]">
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-xs font-mono text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
-                    <KeyRound className="w-3.5 h-3.5 text-blue-400" />
+                  <span className="text-xs font-mono text-[#6E6E73] uppercase tracking-wider flex items-center gap-1.5">
+                    <KeyRound className="w-3.5 h-3.5 text-[#0071E3]" />
                     SHA-256 Digest
                   </span>
                   <button
                     onClick={copyHash}
-                    className="flex items-center gap-1 text-xs text-blue-400 hover:text-blue-300 transition-colors"
+                    className="flex items-center gap-1 text-xs text-[#0071E3] hover:text-[#0071E3] transition-colors"
                   >
                     {copied ? (
                       <>
@@ -200,48 +200,48 @@ export default function ProofOfWorkModal({
                     )}
                   </button>
                 </div>
-                <p className="text-xs font-mono text-gray-300 break-all bg-gray-900 p-2.5 rounded border border-gray-800">
+                <p className="text-xs font-mono text-[#333336] break-all bg-white p-2.5 rounded border border-[#E5E5EA]">
                   {credential.hash}
                 </p>
               </div>
 
               {/* Metadata Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                <div className="p-3 rounded-lg bg-gray-950 border border-gray-800">
-                  <span className="text-gray-400 text-[10px] uppercase">Issuer</span>
-                  <p className="font-semibold text-gray-200 mt-1">{credential.issuerOrg}</p>
+                <div className="p-3 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA]">
+                  <span className="text-[#6E6E73] text-[10px] uppercase">Issuer</span>
+                  <p className="font-semibold text-[#1D1D1F] mt-1">{credential.issuerOrg}</p>
                 </div>
-                <div className="p-3 rounded-lg bg-gray-950 border border-gray-800">
-                  <span className="text-gray-400 text-[10px] uppercase">Issued Date</span>
-                  <p suppressHydrationWarning className="font-semibold text-gray-200 mt-1 font-mono">
+                <div className="p-3 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA]">
+                  <span className="text-[#6E6E73] text-[10px] uppercase">Issued Date</span>
+                  <p suppressHydrationWarning className="font-semibold text-[#1D1D1F] mt-1 font-mono">
                     {credential.issuedAt ? credential.issuedAt.split("T")[0] : ""}
                   </p>
                 </div>
-                <div className="p-3 rounded-lg bg-gray-950 border border-gray-800">
-                  <span className="text-gray-400 text-[10px] uppercase">Questions Mastered</span>
-                  <p className="font-semibold text-gray-200 mt-1 font-mono">
+                <div className="p-3 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA]">
+                  <span className="text-[#6E6E73] text-[10px] uppercase">Questions Mastered</span>
+                  <p className="font-semibold text-[#1D1D1F] mt-1 font-mono">
                     {credential.passedQuestions} / {credential.totalQuestions} (100%)
                   </p>
                 </div>
-                <div className="p-3 rounded-lg bg-gray-950 border border-gray-800">
-                  <span className="text-gray-400 text-[10px] uppercase">Proctoring</span>
-                  <p className="font-semibold text-emerald-400 mt-1 font-mono">
+                <div className="p-3 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA]">
+                  <span className="text-[#6E6E73] text-[10px] uppercase">Proctoring</span>
+                  <p className="font-semibold text-emerald-700 mt-1 font-mono">
                     {credential.antiCheatAudit.tabBlurEvents} Tab Blurs (Clean)
                   </p>
                 </div>
               </div>
 
               {/* Public Verification Link */}
-              <div className="flex items-center justify-between p-3 rounded-lg bg-gray-950 border border-gray-800 text-xs">
+              <div className="flex items-center justify-between p-3 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] text-xs">
                 <div className="flex items-center gap-2">
-                  <FileCode2 className="w-4 h-4 text-blue-400" />
-                  <span className="text-gray-300">Public Verification URL:</span>
-                  <span className="font-mono text-blue-400">/verify/{credential.hash.slice(0, 16)}...</span>
+                  <FileCode2 className="w-4 h-4 text-[#0071E3]" />
+                  <span className="text-[#333336]">Public Verification URL:</span>
+                  <span className="font-mono text-[#0071E3]">/verify/{credential.hash.slice(0, 16)}...</span>
                 </div>
                 <Link
                   href={`/verify/${credential.hash}`}
                   target="_blank"
-                  className="flex items-center gap-1 text-blue-400 hover:text-blue-300 font-medium"
+                  className="flex items-center gap-1 text-[#0071E3] hover:text-[#0071E3] font-medium"
                 >
                   Audit in New Tab <ExternalLink className="w-3.5 h-3.5" />
                 </Link>
@@ -254,22 +254,22 @@ export default function ProofOfWorkModal({
               {credential.answersLog.map((ans, idx) => (
                 <div
                   key={ans.questionId}
-                  className="p-3.5 rounded-lg bg-gray-950 border border-gray-800 space-y-2 text-xs"
+                  className="p-3.5 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] space-y-2 text-xs"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <span className="font-medium text-gray-200">
+                    <span className="font-medium text-[#1D1D1F]">
                       Q{idx + 1}: {ans.question}
                     </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 shrink-0">
-                      Correct ✓
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                      Correct Done
                     </span>
                   </div>
-                  <div className="p-2.5 rounded bg-gray-900 border border-gray-800 text-emerald-300 font-mono text-xs">
-                    <span className="text-[10px] text-gray-500 block mb-0.5">Submitted Answer:</span>
+                  <div className="p-2.5 rounded bg-white border border-[#E5E5EA] text-emerald-700 font-mono text-xs">
+                    <span className="text-[10px] text-[#6E6E73] block mb-0.5">Submitted Answer:</span>
                     {ans.selectedOption}
                   </div>
-                  <div className="flex items-center gap-2 text-[11px] text-gray-500">
-                    <Clock className="w-3 h-3 text-gray-400" />
+                  <div className="flex items-center gap-2 text-[11px] text-[#6E6E73]">
+                    <Clock className="w-3 h-3 text-[#6E6E73]" />
                     <span>Time spent: {ans.timeSpentSeconds} seconds</span>
                   </div>
                 </div>
@@ -278,11 +278,11 @@ export default function ProofOfWorkModal({
           )}
 
           {activeTab === "payload" && (
-            <div className="p-4 rounded-lg bg-gray-950 border border-gray-800">
-              <p className="text-[10px] font-mono text-gray-400 mb-2 uppercase">
+            <div className="p-4 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA]">
+              <p className="text-[10px] font-mono text-[#6E6E73] mb-2 uppercase">
                 Canonical Audit JSON:
               </p>
-              <pre className="text-xs font-mono text-gray-300 overflow-x-auto whitespace-pre-wrap leading-relaxed bg-gray-900 p-2.5 rounded border border-gray-800">
+              <pre className="text-xs font-mono text-[#333336] overflow-x-auto whitespace-pre-wrap leading-relaxed bg-white p-2.5 rounded border border-[#E5E5EA]">
                 {(() => {
                   if (!credential.canonicalPayload) return "";
                   try {
@@ -300,17 +300,17 @@ export default function ProofOfWorkModal({
         </div>
 
         {/* Action Footer */}
-        <div className="flex items-center justify-between pt-4 border-t border-gray-800 mt-2">
-          <div className="text-xs text-gray-400">
+        <div className="flex items-center justify-between pt-4 border-t border-[#E5E5EA] mt-2">
+          <div className="text-xs text-[#6E6E73]">
             Pipeline Status:{" "}
-            <span className="uppercase font-mono text-blue-400 font-medium">
+            <span className="uppercase font-mono text-[#0071E3] font-medium">
               {candidate.pipelineStatus}
             </span>
           </div>
           <div className="flex items-center gap-3">
             <button
               onClick={onClose}
-              className="px-3.5 py-2 rounded-lg text-xs font-medium text-gray-300 hover:text-white hover:bg-gray-800 transition-colors"
+              className="px-3.5 py-2 rounded-lg text-xs font-medium text-[#333336] hover:text-[#1D1D1F] hover:bg-[#F5F5F7] transition-colors"
             >
               Close
             </button>

@@ -6,7 +6,6 @@ import {
   GraduationCap,
   Briefcase,
   CheckCircle2,
-  Sparkles,
   ShieldCheck,
   ArrowRight,
   HelpCircle,
@@ -22,7 +21,7 @@ import {
   Lock,
   RefreshCw,
   CheckCircle,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import { useStore } from "@/lib/store";
 import {
   billingApi,
@@ -107,19 +106,19 @@ export default function PricingRevenuePage() {
     if (!selectedPlanModal || !checkoutSession) return;
     setIsProcessingCheckout(true);
     try {
-      const mockPayId =
+      const sandboxPaymentId =
         paymentProvider === "razorpay"
-          ? `pay_${Date.now().toString().slice(-8)}`
-          : `pi_${Date.now().toString().slice(-8)}`;
-      const mockSig = `sig_${Math.random().toString(36).substring(2, 14)}`;
+          ? `pay_test_${Date.now().toString().slice(-8)}`
+          : `pi_test_${Date.now().toString().slice(-8)}`;
+      const sandboxSig = `sig_sandbox_${Math.random().toString(36).substring(2, 14)}`;
 
       const res = await billingApi.verifyPayment({
         provider: paymentProvider,
         plan_id: selectedPlanModal.planId,
         billing_cycle: billingCycle,
         order_id: checkoutSession.order_id,
-        payment_id: mockPayId,
-        signature: mockSig,
+        payment_id: sandboxPaymentId,
+        signature: sandboxSig,
         session_id: checkoutSession.session_id,
       });
 
@@ -139,7 +138,7 @@ export default function PricingRevenuePage() {
 
       addToast({
         type: "success",
-        title: "Subscription Activated! 🚀",
+        title: "Subscription Activated!",
         message: `Plan ${selectedPlanModal.name} (${billingCycle}) is active. Live quotas provisioned!`,
       });
       setCheckoutStep("success");
@@ -187,11 +186,11 @@ export default function PricingRevenuePage() {
   const copySlideToClipboard = () => {
     const slideText = `### Monetization & Revenue Model
 
-🎓 1. Job Seekers & Students (Upskilling)
+1. Job Seekers & Students (Upskilling)
 • Free Tier (₹0): Resume upload, Skill Gap Delta Radar, micro-sprints, and free bug-fix sandbox challenges.
 • Pro Upskilling (₹299/mo): AI mock interviews, deep GitHub code analysis, and personalized 90-day career roadmaps.
 
-💼 2. Employers & Recruiters (B2B SaaS)
+2. Employers & Recruiters (B2B SaaS)
 • Starter / Bootstrapped Startup (₹4,999/mo): 25 evaluations/mo, Talent Radar, & 3-tier candidate segmentation (Job-Ready, Bridgeable, Mismatch).
 • Growth / Scale-Up (₹14,999/mo): 150 evaluations/mo, 1-Click Gap Sprints, Blind Screening toggles, & Kanban collaboration pipelines.
 • Enterprise / Corporate (₹49,999/mo): Unlimited evaluations, custom bug repositories, ATS webhooks, and secure shareable shortlists (/verify/[hash]).
@@ -277,7 +276,6 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-[#E5E5EA] pb-8">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F5F7] border border-[#E5E5EA] text-[#1D1D1F] text-xs font-medium mb-3">
-              <Sparkles className="w-3.5 h-3.5 text-[#0071E3]" />
               <span>Transparent & Proof-Driven Monetization</span>
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1D1D1F] tracking-tight">
@@ -328,60 +326,59 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
         {/* OPTIONAL: PPT PRESENTATION SLIDE MODE                      */}
         {/* ========================================================= */}
         {isSlideMode && (
-          <div className="relative rounded-3xl border-2 border-amber-500/50 bg-slate-900/95 backdrop-blur-2xl p-6 sm:p-10 shadow-2xl space-y-8 animate-in fade-in zoom-in-95 duration-200">
+          <div className="relative rounded-3xl border-2 border-amber-200 bg-white p-6 sm:p-10 shadow-sm space-y-8 animate-in fade-in zoom-in-95 duration-200">
             {/* Slide Badge */}
-            <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-4">
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 text-xs font-mono font-bold uppercase tracking-wider">
+                <span className="px-2.5 py-1 rounded bg-amber-50 text-amber-700 text-xs font-mono font-bold uppercase tracking-wider">
                   Investor & Demo Slide
                 </span>
-                <span className="text-xs text-slate-400">Slide Title: Monetization & Revenue Model</span>
+                <span className="text-xs text-[#6E6E73]">Slide Title: Monetization & Revenue Model</span>
               </div>
-              <span className="text-xs font-mono text-slate-500">Aspire AI · 16:9 Presentation View</span>
+              <span className="text-xs font-mono text-[#6E6E73]">Aspire AI · 16:9 Presentation View</span>
             </div>
 
             {/* Slide 2-Column Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {/* Column 1: Job Seekers & Students */}
-              <div className="rounded-2xl bg-slate-950/70 border border-emerald-500/30 p-6 space-y-5">
+              <div className="rounded-2xl bg-[#F5F5F7] border border-emerald-200 p-6 space-y-5">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
                     <GraduationCap className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-white flex items-center gap-2">
+                    <h3 className="text-xl font-bold text-[#1D1D1F] flex items-center gap-2">
                       <span>1. Job Seekers & Students</span>
                     </h3>
-                    <span className="text-xs font-medium text-emerald-400">B2C Upskilling & Placement Acceleration</span>
+                    <span className="text-xs font-medium text-emerald-700">B2C Upskilling & Placement Acceleration</span>
                   </div>
                 </div>
 
                 <div className="space-y-4">
                   {/* Free Tier */}
-                  <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                  <div className="p-4 rounded-xl bg-white border border-[#E5E5EA]">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-bold text-white">Free Tier</span>
-                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">
+                      <span className="text-sm font-bold text-[#1D1D1F]">Free Tier</span>
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold">
                         ₹0
                       </span>
                     </div>
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-xs text-[#333336] leading-relaxed">
                       Resume upload, Skill Gap Delta Radar, micro-sprints, and free bug-fix sandbox challenges.
                     </p>
                   </div>
 
                   {/* Pro Upskilling */}
-                  <div className="p-4 rounded-xl bg-gradient-to-br from-emerald-950/40 via-purple-950/30 to-slate-900 border border-purple-500/40">
+                  <div className="p-4 rounded-xl bg-white border border-[#D2D2D7]">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-bold text-white flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-purple-400" />
+                      <span className="text-sm font-bold text-[#1D1D1F] flex items-center gap-1.5">
                         <span>Pro Upskilling</span>
                       </span>
-                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#F5F5F7] text-[#0071E3] font-bold">
                         ₹299 / mo
                       </span>
                     </div>
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-xs text-[#333336] leading-relaxed">
                       AI mock interviews, deep GitHub code analysis, and personalized 90-day career roadmaps.
                     </p>
                   </div>
@@ -389,59 +386,59 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
               </div>
 
               {/* Column 2: Employers & Recruiters */}
-              <div className="rounded-2xl bg-slate-950/70 border border-blue-500/30 p-6 space-y-5">
+              <div className="rounded-2xl bg-[#F5F5F7] border border-blue-200 p-6 space-y-5">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-[#0071E3]">
                     <Briefcase className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-white flex items-center gap-2">
+                    <h3 className="text-xl font-bold text-[#1D1D1F] flex items-center gap-2">
                       <span>2. Employers & Recruiters</span>
                     </h3>
-                    <span className="text-xs font-medium text-blue-400">B2B SaaS Verified ATS Platform</span>
+                    <span className="text-xs font-medium text-[#0071E3]">B2B SaaS Verified ATS Platform</span>
                   </div>
                 </div>
 
                 <div className="space-y-3">
                   {/* Starter */}
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+                  <div className="p-3.5 rounded-xl bg-white border border-[#E5E5EA]">
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-xs font-bold text-white">Starter / Bootstrapped Startup</span>
-                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-bold">
+                      <span className="text-xs font-bold text-[#1D1D1F]">Starter / Bootstrapped Startup</span>
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-blue-50 text-[#0071E3] font-bold">
                         ₹4,999 / mo
                       </span>
                     </div>
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-xs text-[#333336] leading-relaxed">
                       25 evaluations/mo, Talent Radar, & 3-tier candidate segmentation (Job-Ready, Bridgeable, Mismatch).
                     </p>
                   </div>
 
                   {/* Growth */}
-                  <div className="p-3.5 rounded-xl bg-gradient-to-br from-blue-950/40 via-indigo-950/30 to-slate-900 border border-blue-500/40">
+                  <div className="p-3.5 rounded-xl bg-white border border-blue-200">
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <Crown className="w-3.5 h-3.5 text-amber-400" />
+                      <span className="text-xs font-bold text-[#1D1D1F] flex items-center gap-1.5">
+                        <Crown className="w-3.5 h-3.5 text-amber-700" />
                         <span>Growth / Scale-Up</span>
                       </span>
-                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-bold">
                         ₹14,999 / mo
                       </span>
                     </div>
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-xs text-[#333336] leading-relaxed">
                       150 evaluations/mo, 1-Click Gap Sprints, Blind Screening toggles, & Kanban collaboration pipelines.
                     </p>
                   </div>
 
                   {/* Enterprise */}
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-purple-500/30">
+                  <div className="p-3.5 rounded-xl bg-white border border-[#D2D2D7]">
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-xs font-bold text-white">Enterprise / Corporate</span>
-                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">
+                      <span className="text-xs font-bold text-[#1D1D1F]">Enterprise / Corporate</span>
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#F5F5F7] text-[#0071E3] font-bold">
                         ₹49,999 / mo
                       </span>
                     </div>
-                    <p className="text-xs text-slate-300 leading-relaxed">
-                      Unlimited evaluations, custom bug repositories, ATS webhooks, and secure shareable shortlists (<code className="text-purple-300">/verify/[hash]</code>).
+                    <p className="text-xs text-[#333336] leading-relaxed">
+                      Unlimited evaluations, custom bug repositories, ATS webhooks, and secure shareable shortlists (<code className="text-[#0071E3]">/verify/[hash]</code>).
                     </p>
                   </div>
                 </div>
@@ -502,8 +499,12 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
               Monthly Billing
             </span>
             <button
+              type="button"
+              role="switch"
+              aria-checked={billingCycle === "annual"}
+              aria-label="Toggle annual billing cycle"
               onClick={() => setBillingCycle(billingCycle === "monthly" ? "annual" : "monthly")}
-              className="relative inline-flex h-6 w-11 items-center rounded-full bg-[#E5E5EA] transition-colors focus:outline-none"
+              className="relative inline-flex h-6 w-11 items-center rounded-full bg-[#E5E5EA] transition-colors focus:outline-none focus:ring-2 focus:ring-[#0071E3]"
             >
               <span
                 className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform ${
@@ -523,7 +524,7 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
         {(activeSegment === "all" || activeSegment === "students") && (
           <div className="space-y-6">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+              <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
                 <GraduationCap className="w-5 h-5" />
               </div>
               <div>
@@ -852,7 +853,7 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
                 <div>
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="text-xs font-semibold uppercase tracking-wider text-purple-700">Enterprise</span>
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[#6E6E73]">Enterprise</span>
                       <h3 className="text-xl font-semibold text-[#1D1D1F] mt-1">Enterprise / Corporate</h3>
                     </div>
                   </div>
@@ -870,23 +871,23 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
                     <p className="text-xs font-semibold text-[#1D1D1F] uppercase tracking-wider">Enterprise Powerhouse:</p>
                     <ul className="space-y-2.5 text-xs text-[#333336]">
                       <li className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-purple-700 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#0071E3] shrink-0 mt-0.5" />
                         <span><strong>Unlimited Evaluations:</strong> Scale seamlessly through thousands of applicants</span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-purple-700 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#0071E3] shrink-0 mt-0.5" />
                         <span><strong>Custom Bug Repositories:</strong> Embed your team&apos;s proprietary codebase into sandbox tests</span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-purple-700 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#0071E3] shrink-0 mt-0.5" />
                         <span><strong>ATS Webhooks & Bi-Directional Sync:</strong> Native connectors for Greenhouse, Lever, & Workday</span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-purple-700 shrink-0 mt-0.5" />
-                        <span><strong>Secure Shareable Shortlists:</strong> Cryptographic public verification URLs (<code className="text-purple-700 font-mono">/verify/[hash]</code>)</span>
+                        <CheckCircle2 className="w-4 h-4 text-[#0071E3] shrink-0 mt-0.5" />
+                        <span><strong>Secure Shareable Shortlists:</strong> Cryptographic public verification URLs (<code className="text-[#0071E3] font-mono">/verify/[hash]</code>)</span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-purple-700 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#0071E3] shrink-0 mt-0.5" />
                         <span><strong>Dedicated Talent Success Engineer:</strong> 99.9% uptime SLA & custom role skill modeling</span>
                       </li>
                     </ul>
@@ -965,7 +966,7 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
               </div>
 
               <div className="p-5 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA]">
-                <div className="w-8 h-8 rounded-lg bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-700 mb-3">
+                <div className="w-8 h-8 rounded-lg bg-white border border-[#E5E5EA] flex items-center justify-center text-[#0071E3] mb-3">
                   <Users className="w-4 h-4" />
                 </div>
                 <h4 className="text-sm font-semibold text-[#1D1D1F]">Human at the Center</h4>
@@ -1150,7 +1151,7 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
                   <th className="p-4 text-center text-[#0071E3]">Candidate Pro (₹299)</th>
                   <th className="p-4 text-center">Employer Starter (₹4,999)</th>
                   <th className="p-4 text-center text-[#0071E3]">Employer Growth (₹14,999)</th>
-                  <th className="p-4 text-center text-purple-700">Enterprise (₹49,999)</th>
+                  <th className="p-4 text-center text-[#1D1D1F]">Enterprise (₹49,999)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E5EA] text-[#333336]">
@@ -1160,7 +1161,7 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
                   <td className="p-4 text-center"><Check className="w-4 h-4 text-emerald-600 mx-auto" /></td>
                   <td className="p-4 text-center font-mono">25 / mo</td>
                   <td className="p-4 text-center font-mono">150 / mo</td>
-                  <td className="p-4 text-center font-mono text-purple-700 font-bold">Unlimited</td>
+                  <td className="p-4 text-center font-mono text-[#1D1D1F] font-bold">Unlimited</td>
                 </tr>
                 <tr>
                   <td className="p-4 font-semibold text-[#1D1D1F]">Skill Gap Delta Radar (vs 60 JDs)</td>
@@ -1316,12 +1317,11 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
       {/* LIVE SUBSCRIPTION CHECKOUT & PAYMENT MODAL                */}
       {/* ========================================================= */}
       {selectedPlanModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-in fade-in">
-          <div className="w-full max-w-lg rounded-2xl bg-white border border-[#E5E5EA] p-6 shadow-xl space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 animate-in fade-in">
+          <div className="w-full max-w-lg rounded-2xl bg-white border border-[#E5E5EA] p-6 shadow-sm space-y-5">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-3">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#0071E3]" />
                 <h3 className="text-base font-semibold text-[#1D1D1F]">
                   Checkout: {selectedPlanModal.name}
                 </h3>
@@ -1334,7 +1334,7 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
                 }}
                 className="text-[#6E6E73] hover:text-[#1D1D1F] text-sm"
               >
-                ✕
+                Close
               </button>
             </div>
 
@@ -1391,7 +1391,7 @@ Value Prop: Empowerment over automation. We filter out resume spam and cheating,
                       }`}
                     >
                       <div className="flex items-center justify-between w-full">
-                        <span className="text-xs font-semibold text-[#1D1D1F]">🌐 Stripe</span>
+                        <span className="text-xs font-semibold text-[#1D1D1F]">Stripe</span>
                         {paymentProvider === "stripe" && (
                           <Check className="w-3.5 h-3.5 text-[#0071E3]" />
                         )}

@@ -15,7 +15,7 @@ import {
   Lock,
   History,
   X,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import { enterpriseApi } from "@/lib/api/enterprise";
 import {
   SSOConfig,
@@ -212,8 +212,8 @@ export default function EnterpriseSettingsCard({
         <div
           className={`p-4 rounded-xl border flex items-center justify-between text-xs font-medium ${
             alertMessage.type === "success"
-              ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
-              : "bg-rose-500/10 border-rose-500/30 text-rose-300"
+              ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+              : "bg-red-50 border-red-200 text-red-700"
           }`}
         >
           <div className="flex items-center gap-2">
@@ -224,29 +224,29 @@ export default function EnterpriseSettingsCard({
             )}
             <span>{alertMessage.text}</span>
           </div>
-          <button onClick={() => setAlertMessage(null)} className="hover:text-white">
+          <button onClick={() => setAlertMessage(null)} className="hover:text-[#1D1D1F]">
             <X className="w-4 h-4" />
           </button>
         </div>
       )}
 
       {/* Part 1: Corporate SSO Integration */}
-      <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-800">
+      <div className="p-5 rounded-2xl bg-white border border-[#E5E5EA] space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#E5E5EA]">
           <div>
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Key className="w-4 h-4 text-blue-400" />
+            <h3 className="text-sm font-bold text-[#1D1D1F] flex items-center gap-2">
+              <Key className="w-4 h-4 text-[#0071E3]" />
               <span>Corporate SSO (SAML 2.0 & OIDC)</span>
             </h3>
-            <p className="text-[11px] text-slate-400 mt-0.5">
+            <p className="text-[11px] text-[#6E6E73] mt-0.5">
               Federate authentication with enterprise identity providers and enable Just-In-Time (JIT) recruiter provisioning for {orgName}.
             </p>
           </div>
           <span
             className={`px-2.5 py-1 rounded-full text-[10px] font-bold border self-start sm:self-center ${
               ssoConfig.sso_enabled
-                ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
-                : "bg-slate-800 text-slate-400 border-slate-700"
+                ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                : "bg-[#F5F5F7] text-[#6E6E73] border-[#E5E5EA]"
             }`}
           >
             {ssoConfig.sso_enabled ? "SSO Active" : "SSO Disabled"}
@@ -256,7 +256,7 @@ export default function EnterpriseSettingsCard({
         <form onSubmit={handleSaveSSO} className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-[#333336] block mb-1">
                 Corporate Domain
               </label>
               <input
@@ -264,18 +264,18 @@ export default function EnterpriseSettingsCard({
                 value={ssoConfig.sso_domain}
                 onChange={(e) => setSsoConfig({ ...ssoConfig, sso_domain: e.target.value })}
                 placeholder="acme.com"
-                className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2 text-xs text-white outline-none focus:border-blue-500 font-mono"
+                className="w-full rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2 text-xs text-[#1D1D1F] outline-none focus:border-[#0071E3] font-mono"
               />
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-[#333336] block mb-1">
                 Identity Provider (IdP)
               </label>
               <select
                 value={ssoConfig.sso_provider}
                 onChange={(e) => setSsoConfig({ ...ssoConfig, sso_provider: e.target.value })}
-                className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2 text-xs text-white outline-none focus:border-blue-500"
+                className="w-full rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2 text-xs text-[#1D1D1F] outline-none focus:border-[#0071E3]"
               >
                 <option value="okta">Okta Enterprise</option>
                 <option value="azure_ad">Microsoft Entra ID (Azure AD)</option>
@@ -289,7 +289,7 @@ export default function EnterpriseSettingsCard({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-[#333336] block mb-1">
                 IdP Entity ID
               </label>
               <input
@@ -297,12 +297,12 @@ export default function EnterpriseSettingsCard({
                 value={ssoConfig.idp_entity_id}
                 onChange={(e) => setSsoConfig({ ...ssoConfig, idp_entity_id: e.target.value })}
                 placeholder="https://identity.acme.com"
-                className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2 text-xs text-white outline-none focus:border-blue-500 font-mono"
+                className="w-full rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2 text-xs text-[#1D1D1F] outline-none focus:border-[#0071E3] font-mono"
               />
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-[#333336] block mb-1">
                 IdP Single Sign-On URL
               </label>
               <input
@@ -310,16 +310,16 @@ export default function EnterpriseSettingsCard({
                 value={ssoConfig.idp_sso_url}
                 onChange={(e) => setSsoConfig({ ...ssoConfig, idp_sso_url: e.target.value })}
                 placeholder="https://acme.okta.com/app/aspire/sso/saml"
-                className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2 text-xs text-white outline-none focus:border-blue-500 font-mono"
+                className="w-full rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2 text-xs text-[#1D1D1F] outline-none focus:border-[#0071E3] font-mono"
               />
             </div>
           </div>
 
           {/* Feature toggles */}
-          <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+          <div className="p-3 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA] flex items-center justify-between">
             <div>
-              <span className="text-xs font-semibold text-white block">Enable Corporate SSO Authentication</span>
-              <p className="text-[10px] text-slate-400">Allow team members to authenticate via enterprise identity provider</p>
+              <span className="text-xs font-semibold text-[#1D1D1F] block">Enable Corporate SSO Authentication</span>
+              <p className="text-[10px] text-[#6E6E73]">Allow team members to authenticate via enterprise identity provider</p>
             </div>
             <input
               type="checkbox"
@@ -334,7 +334,7 @@ export default function EnterpriseSettingsCard({
               type="button"
               onClick={handleDiscoverSSO}
               disabled={isDiscovering}
-              className="text-xs font-semibold text-blue-400 hover:text-blue-300 flex items-center gap-1.5"
+              className="text-xs font-semibold text-[#0071E3] hover:text-[#0071E3] flex items-center gap-1.5"
             >
               <Globe className="w-3.5 h-3.5" />
               {isDiscovering ? "Discovering..." : `Test Domain Discovery (${ssoConfig.sso_domain})`}
@@ -352,20 +352,20 @@ export default function EnterpriseSettingsCard({
 
           {/* Domain Discovery Result Preview */}
           {discoveryResult && (
-            <div className="p-3.5 rounded-xl bg-slate-950 border border-blue-500/30 text-xs space-y-1">
-              <span className="font-bold text-blue-300 flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-blue-400" />
+            <div className="p-3.5 rounded-xl bg-[#F5F5F7] border border-blue-200 text-xs space-y-1">
+              <span className="font-bold text-[#0071E3] flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#0071E3]" />
                 Discovered SSO Provider: {discoveryResult.provider?.toUpperCase()}
               </span>
-              <p className="text-slate-400 text-[11px]">
-                Domain: <strong className="text-white">{discoveryResult.domain}</strong> · SSO Enabled:{" "}
-                <strong className={discoveryResult.sso_enabled ? "text-emerald-400" : "text-amber-400"}>
+              <p className="text-[#6E6E73] text-[11px]">
+                Domain: <strong className="text-[#1D1D1F]">{discoveryResult.domain}</strong> · SSO Enabled:{" "}
+                <strong className={discoveryResult.sso_enabled ? "text-emerald-700" : "text-amber-700"}>
                   {discoveryResult.sso_enabled ? "Yes" : "No"}
                 </strong>
               </p>
               {discoveryResult.redirect_url && (
-                <p className="text-slate-400 text-[11px] truncate">
-                  Auth Redirect: <span className="text-blue-400 font-mono">{discoveryResult.redirect_url}</span>
+                <p className="text-[#6E6E73] text-[11px] truncate">
+                  Auth Redirect: <span className="text-[#0071E3] font-mono">{discoveryResult.redirect_url}</span>
                 </p>
               )}
             </div>
@@ -374,18 +374,18 @@ export default function EnterpriseSettingsCard({
       </div>
 
       {/* Part 2: Outbound ATS Event Webhooks */}
-      <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-800">
+      <div className="p-5 rounded-2xl bg-white border border-[#E5E5EA] space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#E5E5EA]">
           <div>
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Radio className="w-4 h-4 text-emerald-400" />
+            <h3 className="text-sm font-bold text-[#1D1D1F] flex items-center gap-2">
+              <Radio className="w-4 h-4 text-emerald-700" />
               <span>Outbound ATS Event Webhooks</span>
             </h3>
-            <p className="text-[11px] text-slate-400 mt-0.5">
+            <p className="text-[11px] text-[#6E6E73] mt-0.5">
               Deliver real-time hiring, scorecard calibration, and interview events to Greenhouse, Lever, Workday, or custom endpoints.
             </p>
           </div>
-          <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 self-start sm:self-center">
+          <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-center">
             <Lock className="w-3 h-3" /> HMAC-SHA256 Signed
           </span>
         </div>
@@ -393,28 +393,28 @@ export default function EnterpriseSettingsCard({
         {/* Existing Webhooks List */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-300">Active Webhook Endpoints</span>
-            <span className="text-[11px] text-slate-500">{webhooks.length} configured</span>
+            <span className="text-xs font-semibold text-[#333336]">Active Webhook Endpoints</span>
+            <span className="text-[11px] text-[#6E6E73]">{webhooks.length} configured</span>
           </div>
 
           {isLoadingWebhooks ? (
-            <div className="p-6 text-center text-xs text-slate-400 flex items-center justify-center gap-2">
-              <RefreshCw className="w-4 h-4 animate-spin text-emerald-400" /> Loading webhooks...
+            <div className="p-6 text-center text-xs text-[#6E6E73] flex items-center justify-center gap-2">
+              <RefreshCw className="w-4 h-4 animate-spin text-emerald-700" /> Loading webhooks...
             </div>
           ) : webhooks.length === 0 ? (
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-center text-xs text-slate-400">
+            <div className="p-4 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA] text-center text-xs text-[#6E6E73]">
               No webhook endpoints configured yet. Add your ATS ingestion URL below.
             </div>
           ) : (
             webhooks.map((sub) => (
               <div
                 key={sub.id}
-                className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 hover:border-slate-700 transition-colors"
+                className="p-3.5 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA] space-y-2 hover:border-[#E5E5EA] transition-colors"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0" />
-                    <span className="text-xs font-mono text-white truncate font-medium">
+                    <span className="text-xs font-mono text-[#1D1D1F] truncate font-medium">
                       {sub.target_url}
                     </span>
                   </div>
@@ -422,21 +422,21 @@ export default function EnterpriseSettingsCard({
                   <div className="flex items-center gap-2 shrink-0">
                     <button
                       onClick={() => handleTestPing(sub.id)}
-                      className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 transition-colors flex items-center gap-1"
+                      className="px-2.5 py-1 rounded-lg bg-[#F5F5F7] hover:bg-[#F5F5F7] text-[11px] font-semibold text-[#1D1D1F] transition-colors flex items-center gap-1"
                       title="Send simulated test event"
                     >
-                      <Send className="w-3 h-3 text-emerald-400" /> Ping Test
+                      <Send className="w-3 h-3 text-emerald-700" /> Ping Test
                     </button>
                     <button
                       onClick={() => handleViewDeliveries(sub.id)}
-                      className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors"
+                      className="p-1.5 rounded-lg bg-[#F5F5F7] hover:bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F] transition-colors"
                       title="View delivery audit logs"
                     >
                       <History className="w-3.5 h-3.5" />
                     </button>
                     <button
                       onClick={() => handleDeleteWebhook(sub.id)}
-                      className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 transition-colors"
+                      className="p-1.5 rounded-lg bg-red-50 hover:bg-red-50 text-red-700 transition-colors"
                       title="Delete webhook"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -445,11 +445,11 @@ export default function EnterpriseSettingsCard({
                 </div>
 
                 <div className="flex flex-wrap gap-1.5 items-center pt-1">
-                  <span className="text-[10px] text-slate-500 uppercase font-semibold">Events:</span>
+                  <span className="text-[10px] text-[#6E6E73] uppercase font-semibold">Events:</span>
                   {sub.event_types.map((ev: string) => (
                     <span
                       key={ev}
-                      className="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 font-mono"
+                      className="px-2 py-0.5 rounded text-[10px] bg-[#F5F5F7] text-[#333336] font-mono"
                     >
                       {ev}
                     </span>
@@ -460,8 +460,8 @@ export default function EnterpriseSettingsCard({
                   <div
                     className={`mt-2 p-2 rounded-lg text-[10px] font-mono border ${
                       pingStatus[sub.id].status === 200
-                        ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/30"
-                        : "bg-rose-500/10 text-rose-300 border-rose-500/30"
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                        : "bg-red-50 text-red-700 border-red-200"
                     }`}
                   >
                     Ping Result: HTTP {pingStatus[sub.id].status}  -  {pingStatus[sub.id].message}
@@ -473,12 +473,12 @@ export default function EnterpriseSettingsCard({
         </div>
 
         {/* Create Webhook Form */}
-        <form onSubmit={handleCreateWebhook} className="pt-3 border-t border-slate-800 space-y-4">
-          <span className="text-xs font-bold text-white block">Register New Webhook Endpoint</span>
+        <form onSubmit={handleCreateWebhook} className="pt-3 border-t border-[#E5E5EA] space-y-4">
+          <span className="text-xs font-bold text-[#1D1D1F] block">Register New Webhook Endpoint</span>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-[#333336] block mb-1">
                 Target Endpoint URL
               </label>
               <input
@@ -487,12 +487,12 @@ export default function EnterpriseSettingsCard({
                 value={newWebhookUrl}
                 onChange={(e) => setNewWebhookUrl(e.target.value)}
                 placeholder="https://api.greenhouse.io/v1/webhooks/aspire"
-                className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2 text-xs text-white outline-none focus:border-emerald-500 font-mono"
+                className="w-full rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2 text-xs text-[#1D1D1F] outline-none focus:border-[#0071E3] font-mono"
               />
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-[#333336] block mb-1">
                 HMAC Signing Secret
               </label>
               <input
@@ -500,13 +500,13 @@ export default function EnterpriseSettingsCard({
                 required
                 value={newSecret}
                 onChange={(e) => setNewSecret(e.target.value)}
-                className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2 text-xs text-white outline-none focus:border-emerald-500 font-mono"
+                className="w-full rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2 text-xs text-[#1D1D1F] outline-none focus:border-[#0071E3] font-mono"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+            <label className="text-xs font-semibold text-[#333336] block mb-1.5">
               Subscribed Event Types
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
@@ -519,8 +519,8 @@ export default function EnterpriseSettingsCard({
                     onClick={() => toggleEvent(event.id)}
                     className={`p-2.5 rounded-xl border text-left text-xs transition-colors flex items-center justify-between ${
                       isSelected
-                        ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-300 font-semibold"
-                        : "bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700"
+                        ? "bg-emerald-50 border-emerald-200 text-emerald-700 font-semibold"
+                        : "bg-[#F5F5F7] border-[#E5E5EA] text-[#6E6E73] hover:border-[#E5E5EA]"
                     }`}
                   >
                     <span>{event.label}</span>
@@ -555,16 +555,16 @@ export default function EnterpriseSettingsCard({
 
       {/* Deliveries Modal */}
       {isDeliveriesModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-          <div className="relative w-full max-w-2xl max-h-[80vh] overflow-y-auto rounded-2xl border border-slate-800 bg-slate-950 p-6 shadow-2xl text-white">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1D1D1F]/35 p-4">
+          <div className="relative w-full max-w-2xl max-h-[80vh] overflow-y-auto rounded-2xl border border-[#E5E5EA] bg-[#F5F5F7] p-6 shadow-sm text-[#1D1D1F]">
+            <div className="flex items-center justify-between pb-4 border-b border-[#E5E5EA]">
               <h4 className="text-sm font-bold flex items-center gap-2">
-                <History className="w-4 h-4 text-emerald-400" />
+                <History className="w-4 h-4 text-emerald-700" />
                 Outbound Webhook Delivery Log
               </h4>
               <button
                 onClick={() => setIsDeliveriesModalOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white"
+                className="p-1 rounded-lg text-[#6E6E73] hover:text-[#1D1D1F]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -572,37 +572,37 @@ export default function EnterpriseSettingsCard({
 
             <div className="mt-4 space-y-2.5">
               {isLoadingDeliveries ? (
-                <div className="py-8 text-center text-xs text-slate-400 flex items-center justify-center gap-2">
-                  <RefreshCw className="w-4 h-4 animate-spin text-emerald-400" /> Loading audit history...
+                <div className="py-8 text-center text-xs text-[#6E6E73] flex items-center justify-center gap-2">
+                  <RefreshCw className="w-4 h-4 animate-spin text-emerald-700" /> Loading audit history...
                 </div>
               ) : !selectedWebhookDeliveries || selectedWebhookDeliveries.length === 0 ? (
-                <div className="py-8 text-center text-xs text-slate-400">
+                <div className="py-8 text-center text-xs text-[#6E6E73]">
                   No delivery logs recorded for this endpoint yet.
                 </div>
               ) : (
                 selectedWebhookDeliveries.map((delivery) => (
                   <div
                     key={delivery.id}
-                    className="p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-xs space-y-1 font-mono"
+                    className="p-3 rounded-xl border border-[#E5E5EA] bg-white text-xs space-y-1 font-mono"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-white">{delivery.event_type}</span>
+                      <span className="font-bold text-[#1D1D1F]">{delivery.event_type}</span>
                       <span
                         className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                           delivery.response_status >= 200 && delivery.response_status < 300
-                            ? "bg-emerald-500/20 text-emerald-300"
-                            : "bg-rose-500/20 text-rose-300"
+                            ? "bg-emerald-50 text-emerald-700"
+                            : "bg-red-50 text-red-700"
                         }`}
                       >
                         HTTP {delivery.response_status}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between text-[11px] text-slate-400">
+                    <div className="flex items-center justify-between text-[11px] text-[#6E6E73]">
                       <span>{new Date(delivery.delivered_at).toLocaleTimeString()}</span>
                       <span>Attempt #{delivery.attempt_count}</span>
                     </div>
                     {delivery.error_message && (
-                      <p className="text-[10px] text-rose-400 truncate pt-1 border-t border-slate-800">
+                      <p className="text-[10px] text-red-700 truncate pt-1 border-t border-[#E5E5EA]">
                         {delivery.error_message}
                       </p>
                     )}

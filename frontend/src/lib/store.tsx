@@ -19,7 +19,7 @@ import {
 } from "./mockData";
 import { CAMPUS_25_CANDIDATES } from "./campusCandidatesSeed";
 import { computeSHA256, canonicalizeJSON } from "./crypto";
-import { clearAuthToken } from "./api/client";
+import { API_BASE_URL, fetchWithTimeout, clearAuthToken } from "./api/client";
 
 export interface ToastNotification {
   id: string;
@@ -373,7 +373,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     addToast({
       type: "success",
-      title: `Welcome, ${newCandidate.fullName}! 🎉`,
+      title: `Welcome, ${newCandidate.fullName}! `,
       message: `Your student profile has been created and registered on Aspire AI.`,
     });
 
@@ -444,7 +444,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setCandidates(list);
     addToast({
       type: "success",
-      title: "25+ Campus Candidates Injected 🚀",
+      title: "25+ Campus Candidates Injected",
       message: `Populated ${list.length} multi-tier engineering candidates across IIT, NIT, BITS, VIT, and Tier-3 colleges.`,
     });
   };
@@ -455,7 +455,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     // Call FastAPI Sprint Dispatch API (E6)
     try {
-      await fetch("http://localhost:8000/api/v1/sprints/dispatch", {
+      await fetchWithTimeout(`${API_BASE_URL}/sprints/dispatch`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -516,7 +516,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     // Call FastAPI Sprint Complete API (E9)
     try {
-      const res = await fetch("http://localhost:8000/api/v1/sprints/complete", {
+      const res = await fetchWithTimeout(`${API_BASE_URL}/sprints/complete`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -643,7 +643,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     addToast({
       type: "credential",
-      title: "Real-Time Talent Liquidity (E9) ⚡",
+      title: "Real-Time Talent Liquidity (E9) ",
       message: `${
         isAnonymizedScreening ? cand.anonymizedId : cand.fullName
       } passed "${skillName}" sprint! Readiness boosted to ${boostedScore}% (${newTier.toUpperCase()}). Elevated on recruiter Talent Radar!`,
@@ -718,7 +718,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     // Notify backend sprint registry (E9)
     try {
-      fetch("http://localhost:8000/api/v1/sprints/complete", {
+      fetchWithTimeout(`${API_BASE_URL}/sprints/complete`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -792,7 +792,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     addToast({
       type: "credential",
-      title: "Cryptographic Credential Minted! 🛡️",
+      title: "Cryptographic Credential Minted! ",
       message: `SHA-256 seal issued for ${credData.skillName}. Score: ${credData.score}%. Verification hash: ${hash.substring(0, 16)}...`,
     });
 

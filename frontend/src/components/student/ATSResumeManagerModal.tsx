@@ -2,10 +2,10 @@
 
 import React, { useState } from "react";
 import { useStore } from "@/lib/store";
+import { API_BASE_URL, fetchWithTimeout } from "@/lib/api/client";
 import {
   UploadCloud,
   FileText,
-  Sparkles,
   X,
   Plus,
   Trash2,
@@ -17,7 +17,7 @@ import {
   ShieldCheck,
   Check,
   Edit3,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 
 interface ATSResumeData {
   personal_info: {
@@ -180,7 +180,7 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
       const uploadFormData = new FormData();
       uploadFormData.append("file", file);
 
-      const response = await fetch("http://localhost:8000/api/v1/resume/parse", {
+      const response = await fetchWithTimeout(`${API_BASE_URL}/resume/parse`, {
         method: "POST",
         body: uploadFormData,
       });
@@ -215,7 +215,7 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
 
   const handleSaveProfile = async () => {
     try {
-      const response = await fetch("http://localhost:8000/api/v1/resume/save-profile", {
+      const response = await fetchWithTimeout(`${API_BASE_URL}/resume/save-profile`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -310,25 +310,25 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/75 animate-in fade-in">
-      <div className="relative w-full max-w-4xl rounded-xl border border-gray-700 p-5 sm:p-6 shadow-2xl flex flex-col max-h-[92vh] bg-gray-900 overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#1D1D1F]/35 animate-in fade-in">
+      <div className="relative w-full max-w-4xl rounded-xl border border-[#E5E5EA] p-5 sm:p-6 shadow-sm flex flex-col max-h-[92vh] bg-white overflow-hidden">
         
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-gray-800">
+        <div className="flex items-center justify-between pb-4 border-b border-[#E5E5EA]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-blue-950 border border-blue-800 flex items-center justify-center text-blue-400">
+            <div className="w-10 h-10 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-[#0071E3]">
               <FileText className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-semibold text-white">
+                <h3 className="text-base font-semibold text-[#1D1D1F]">
                   ATS Resume Editor
                 </h3>
-                <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 font-medium">
+                <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">
                   ATS Optimized
                 </span>
               </div>
-              <p className="text-xs text-gray-400 mt-0.5">
+              <p className="text-xs text-[#6E6E73] mt-0.5">
                 Extract resume into structured data, edit sections, and update your profile.
               </p>
             </div>
@@ -336,14 +336,14 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
 
           <div className="flex items-center gap-3">
             {/* ATS Score Meter */}
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gray-950 border border-gray-800 text-xs">
-              <span className="text-slate-400">ATS Match:</span>
-              <span className="text-emerald-400 font-bold">{formData.ats_metadata.ats_score}%</span>
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] text-xs">
+              <span className="text-[#6E6E73]">ATS Match:</span>
+              <span className="text-emerald-700 font-bold">{formData.ats_metadata.ats_score}%</span>
             </div>
 
             <button
               onClick={onClose}
-              className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition-colors"
+              className="text-[#6E6E73] hover:text-[#1D1D1F] p-1 rounded-lg hover:bg-[#F5F5F7] transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -351,13 +351,13 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex items-center gap-2 pt-3 border-b border-slate-800 pb-2.5">
+        <div className="flex items-center gap-2 pt-3 border-b border-[#E5E5EA] pb-2.5">
           <button
             onClick={() => setActiveTab("edit")}
             className={`flex items-center gap-2 px-4 py-1.5 rounded-xl text-xs font-semibold transition-all ${
               activeTab === "edit"
-                ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-cyan-500/20 text-sky-700 border border-sky-200"
+                : "text-[#6E6E73] hover:text-[#1D1D1F]"
             }`}
           >
             <Edit3 className="w-3.5 h-3.5" />
@@ -368,8 +368,8 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
             onClick={() => setActiveTab("upload")}
             className={`flex items-center gap-2 px-4 py-1.5 rounded-xl text-xs font-semibold transition-all ${
               activeTab === "upload"
-                ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-cyan-500/20 text-sky-700 border border-sky-200"
+                : "text-[#6E6E73] hover:text-[#1D1D1F]"
             }`}
           >
             <UploadCloud className="w-3.5 h-3.5" />
@@ -382,24 +382,23 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
           {activeTab === "upload" ? (
             /* Upload Screen */
             <div className="p-8 text-center space-y-4">
-              <div className="max-w-md mx-auto p-8 rounded-2xl border-2 border-dashed border-slate-700 hover:border-cyan-500/60 bg-slate-900/40 hover:bg-slate-900/80 cursor-pointer transition-all relative">
+              <div className="max-w-md mx-auto p-8 rounded-2xl border-2 border-dashed border-[#E5E5EA] hover:border-sky-200 bg-white hover:bg-white cursor-pointer transition-all relative">
                 <input
                   type="file"
                   accept=".pdf"
                   onChange={handleFileUpload}
                   className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                 />
-                <div className="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mx-auto text-cyan-400 mb-3">
+                <div className="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-sky-200 flex items-center justify-center mx-auto text-sky-700 mb-3">
                   <UploadCloud className="w-7 h-7" />
                 </div>
-                <h4 className="text-sm font-semibold text-white">
+                <h4 className="text-sm font-semibold text-[#1D1D1F]">
                   {isParsing ? "AI Spatial Parser Analyzing PDF..." : "Upload PDF Resume"}
                 </h4>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-[#6E6E73] mt-1">
                   Drag and drop or click to browse (.pdf format supported)
                 </p>
-                <div className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-mono text-cyan-400 bg-cyan-950/60 px-3 py-1 rounded-full border border-cyan-800">
-                  <Sparkles className="w-3.5 h-3.5" />
+                <div className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-mono text-sky-700 bg-sky-50 px-3 py-1 rounded-full border border-sky-200">
                   <span>Extracts to deterministic ATS JSON</span>
                 </div>
               </div>
@@ -409,26 +408,26 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
             <div className="space-y-6">
               
               {/* Top Row: User Class & Personal Information */}
-              <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-3">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5EA] space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5EA] pb-3">
                   <div className="flex items-center gap-2">
-                    <User className="w-4 h-4 text-cyan-400" />
-                    <h4 className="text-xs uppercase font-mono tracking-wider text-slate-300 font-semibold">
+                    <User className="w-4 h-4 text-sky-700" />
+                    <h4 className="text-xs uppercase font-mono tracking-wider text-[#333336] font-semibold">
                       Candidate Profile & User Classification
                     </h4>
                   </div>
 
                   {/* User Class Switcher (Fresher vs Experienced) */}
                   <div className="flex items-center gap-2">
-                    <span className="text-xs text-slate-400 font-mono">User Class:</span>
-                    <div className="flex items-center bg-slate-950 p-0.5 rounded-lg border border-slate-800">
+                    <span className="text-xs text-[#6E6E73] font-mono">User Class:</span>
+                    <div className="flex items-center bg-[#F5F5F7] p-0.5 rounded-lg border border-[#E5E5EA]">
                       <button
                         type="button"
                         onClick={() => setFormData((prev) => ({ ...prev, user_class: "Fresher" }))}
                         className={`px-3 py-1 rounded-md text-xs font-semibold transition-all ${
                           formData.user_class === "Fresher"
-                            ? "bg-indigo-600 text-white shadow-sm"
-                            : "text-slate-400 hover:text-slate-200"
+                            ? "bg-[#0071E3] text-white shadow-sm"
+                            : "text-[#6E6E73] hover:text-[#1D1D1F]"
                         }`}
                       >
                         Fresher (&lt;1 yr)
@@ -439,7 +438,7 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                         className={`px-3 py-1 rounded-md text-xs font-semibold transition-all ${
                           formData.user_class === "Experienced"
                             ? "bg-cyan-600 text-white shadow-sm"
-                            : "text-slate-400 hover:text-slate-200"
+                            : "text-[#6E6E73] hover:text-[#1D1D1F]"
                         }`}
                       >
                         Experienced (1+ yrs)
@@ -450,7 +449,7 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
                   <div>
-                    <label className="text-[11px] font-mono text-slate-400 block mb-1">Full Name</label>
+                    <label className="text-[11px] font-mono text-[#6E6E73] block mb-1">Full Name</label>
                     <input
                       type="text"
                       value={formData.personal_info.full_name}
@@ -460,11 +459,11 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                           personal_info: { ...prev.personal_info, full_name: e.target.value },
                         }))
                       }
-                      className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-cyan-500"
+                      className="w-full px-3 py-2 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-mono text-slate-400 block mb-1">Email</label>
+                    <label className="text-[11px] font-mono text-[#6E6E73] block mb-1">Email</label>
                     <input
                       type="email"
                       value={formData.personal_info.email}
@@ -474,11 +473,11 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                           personal_info: { ...prev.personal_info, email: e.target.value },
                         }))
                       }
-                      className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-cyan-500"
+                      className="w-full px-3 py-2 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-mono text-slate-400 block mb-1">Phone</label>
+                    <label className="text-[11px] font-mono text-[#6E6E73] block mb-1">Phone</label>
                     <input
                       type="text"
                       value={formData.personal_info.phone}
@@ -488,11 +487,11 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                           personal_info: { ...prev.personal_info, phone: e.target.value },
                         }))
                       }
-                      className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-cyan-500"
+                      className="w-full px-3 py-2 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-mono text-slate-400 block mb-1">Location</label>
+                    <label className="text-[11px] font-mono text-[#6E6E73] block mb-1">Location</label>
                     <input
                       type="text"
                       value={formData.personal_info.location}
@@ -502,11 +501,11 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                           personal_info: { ...prev.personal_info, location: e.target.value },
                         }))
                       }
-                      className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-cyan-500"
+                      className="w-full px-3 py-2 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-mono text-slate-400 block mb-1">LinkedIn URL</label>
+                    <label className="text-[11px] font-mono text-[#6E6E73] block mb-1">LinkedIn URL</label>
                     <input
                       type="text"
                       value={formData.personal_info.linkedin_url || ""}
@@ -516,11 +515,11 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                           personal_info: { ...prev.personal_info, linkedin_url: e.target.value },
                         }))
                       }
-                      className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-cyan-500"
+                      className="w-full px-3 py-2 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-mono text-slate-400 block mb-1">GitHub URL</label>
+                    <label className="text-[11px] font-mono text-[#6E6E73] block mb-1">GitHub URL</label>
                     <input
                       type="text"
                       value={formData.personal_info.github_url || ""}
@@ -530,15 +529,15 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                           personal_info: { ...prev.personal_info, github_url: e.target.value },
                         }))
                       }
-                      className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-cyan-500"
+                      className="w-full px-3 py-2 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Professional Summary */}
-              <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800 space-y-2">
-                <label className="text-[11px] font-mono text-slate-400 block">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5EA] space-y-2">
+                <label className="text-[11px] font-mono text-[#6E6E73] block">
                   ATS Professional Summary
                 </label>
                 <textarea
@@ -547,15 +546,15 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                   onChange={(e) =>
                     setFormData((prev) => ({ ...prev, professional_summary: e.target.value }))
                   }
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white text-xs leading-relaxed focus:outline-none focus:border-cyan-500"
+                  className="w-full px-3 py-2 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] text-[#1D1D1F] text-xs leading-relaxed focus:outline-none focus:border-[#0071E3]"
                 />
               </div>
 
               {/* Categorized Skills Section */}
-              <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800 space-y-4">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5EA] space-y-4">
                 <div className="flex items-center gap-2">
-                  <Award className="w-4 h-4 text-cyan-400" />
-                  <h4 className="text-xs uppercase font-mono tracking-wider text-slate-300 font-semibold">
+                  <Award className="w-4 h-4 text-sky-700" />
+                  <h4 className="text-xs uppercase font-mono tracking-wider text-[#333336] font-semibold">
                     Categorized Skills (ATS Parsed)
                   </h4>
                 </div>
@@ -563,20 +562,20 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {/* Core Technical */}
                   <div className="space-y-2">
-                    <span className="text-[11px] font-mono text-slate-400 block font-semibold">
+                    <span className="text-[11px] font-mono text-[#6E6E73] block font-semibold">
                       Core Technical
                     </span>
-                    <div className="flex flex-wrap gap-1.5 min-h-[48px] p-2 rounded-lg bg-slate-950 border border-slate-800">
+                    <div className="flex flex-wrap gap-1.5 min-h-[48px] p-2 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA]">
                       {formData.skills.core_technical.map((s) => (
                         <span
                           key={s}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-200 border border-slate-700"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] bg-[#F5F5F7] text-[#1D1D1F] border border-[#E5E5EA]"
                         >
                           {s}
                           <button
                             type="button"
                             onClick={() => handleRemoveSkill("core_technical", s)}
-                            className="text-slate-400 hover:text-white"
+                            className="text-[#6E6E73] hover:text-[#1D1D1F]"
                           >
                             ×
                           </button>
@@ -592,7 +591,7 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                           setNewSkillInput((p) => ({ ...p, core_technical: e.target.value }))
                         }
                         onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), handleAddSkill("core_technical"))}
-                        className="flex-1 px-2.5 py-1 text-xs rounded bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-cyan-500"
+                        className="flex-1 px-2.5 py-1 text-xs rounded bg-[#F5F5F7] border border-[#E5E5EA] text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                       />
                       <button
                         type="button"
@@ -606,20 +605,20 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
 
                   {/* Frameworks & Tools */}
                   <div className="space-y-2">
-                    <span className="text-[11px] font-mono text-slate-400 block font-semibold">
+                    <span className="text-[11px] font-mono text-[#6E6E73] block font-semibold">
                       Frameworks & Tools
                     </span>
-                    <div className="flex flex-wrap gap-1.5 min-h-[48px] p-2 rounded-lg bg-slate-950 border border-slate-800">
+                    <div className="flex flex-wrap gap-1.5 min-h-[48px] p-2 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA]">
                       {formData.skills.frameworks_and_tools.map((s) => (
                         <span
                           key={s}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] bg-slate-800 text-cyan-300 border border-slate-700"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] bg-[#F5F5F7] text-sky-700 border border-[#E5E5EA]"
                         >
                           {s}
                           <button
                             type="button"
                             onClick={() => handleRemoveSkill("frameworks_and_tools", s)}
-                            className="text-slate-400 hover:text-white"
+                            className="text-[#6E6E73] hover:text-[#1D1D1F]"
                           >
                             ×
                           </button>
@@ -635,7 +634,7 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                           setNewSkillInput((p) => ({ ...p, frameworks_and_tools: e.target.value }))
                         }
                         onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), handleAddSkill("frameworks_and_tools"))}
-                        className="flex-1 px-2.5 py-1 text-xs rounded bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-cyan-500"
+                        className="flex-1 px-2.5 py-1 text-xs rounded bg-[#F5F5F7] border border-[#E5E5EA] text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                       />
                       <button
                         type="button"
@@ -649,20 +648,20 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
 
                   {/* Soft Skills */}
                   <div className="space-y-2">
-                    <span className="text-[11px] font-mono text-slate-400 block font-semibold">
+                    <span className="text-[11px] font-mono text-[#6E6E73] block font-semibold">
                       Soft Skills
                     </span>
-                    <div className="flex flex-wrap gap-1.5 min-h-[48px] p-2 rounded-lg bg-slate-950 border border-slate-800">
+                    <div className="flex flex-wrap gap-1.5 min-h-[48px] p-2 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA]">
                       {formData.skills.soft_skills.map((s) => (
                         <span
                           key={s}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] bg-slate-800 text-emerald-300 border border-slate-700"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] bg-[#F5F5F7] text-emerald-700 border border-[#E5E5EA]"
                         >
                           {s}
                           <button
                             type="button"
                             onClick={() => handleRemoveSkill("soft_skills", s)}
-                            className="text-slate-400 hover:text-white"
+                            className="text-[#6E6E73] hover:text-[#1D1D1F]"
                           >
                             ×
                           </button>
@@ -678,7 +677,7 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                           setNewSkillInput((p) => ({ ...p, soft_skills: e.target.value }))
                         }
                         onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), handleAddSkill("soft_skills"))}
-                        className="flex-1 px-2.5 py-1 text-xs rounded bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-cyan-500"
+                        className="flex-1 px-2.5 py-1 text-xs rounded bg-[#F5F5F7] border border-[#E5E5EA] text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                       />
                       <button
                         type="button"
@@ -693,11 +692,11 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
               </div>
 
               {/* Work Experience Section */}
-              <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800 space-y-4">
+              <div className="p-4 rounded-xl bg-white border border-[#E5E5EA] space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Briefcase className="w-4 h-4 text-cyan-400" />
-                    <h4 className="text-xs uppercase font-mono tracking-wider text-slate-300 font-semibold">
+                    <Briefcase className="w-4 h-4 text-sky-700" />
+                    <h4 className="text-xs uppercase font-mono tracking-wider text-[#333336] font-semibold">
                       Work Experience (ATS Action Verbs & Metrics)
                     </h4>
                   </div>
@@ -721,7 +720,7 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                         ],
                       }))
                     }
-                    className="flex items-center gap-1 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-400 text-xs font-medium transition-colors"
+                    className="flex items-center gap-1 px-2.5 py-1 rounded bg-[#F5F5F7] hover:bg-[#F5F5F7] text-sky-700 text-xs font-medium transition-colors"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Role</span>
@@ -730,10 +729,10 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
 
                 <div className="space-y-4">
                   {formData.work_experience.map((exp, idx) => (
-                    <div key={idx} className="p-3.5 rounded-lg bg-slate-950 border border-slate-800/80 space-y-3">
+                    <div key={idx} className="p-3.5 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] space-y-3">
                       <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
                         <div>
-                          <label className="text-[10px] font-mono text-slate-400">Company</label>
+                          <label className="text-[10px] font-mono text-[#6E6E73]">Company</label>
                           <input
                             type="text"
                             value={exp.company}
@@ -742,11 +741,11 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                               updated[idx].company = e.target.value;
                               setFormData((prev) => ({ ...prev, work_experience: updated }));
                             }}
-                            className="w-full px-2 py-1 rounded bg-slate-900 border border-slate-700 text-white"
+                            className="w-full px-2 py-1 rounded bg-white border border-[#E5E5EA] text-[#1D1D1F]"
                           />
                         </div>
                         <div>
-                          <label className="text-[10px] font-mono text-slate-400">Role</label>
+                          <label className="text-[10px] font-mono text-[#6E6E73]">Role</label>
                           <input
                             type="text"
                             value={exp.role}
@@ -755,11 +754,11 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                               updated[idx].role = e.target.value;
                               setFormData((prev) => ({ ...prev, work_experience: updated }));
                             }}
-                            className="w-full px-2 py-1 rounded bg-slate-900 border border-slate-700 text-white"
+                            className="w-full px-2 py-1 rounded bg-white border border-[#E5E5EA] text-[#1D1D1F]"
                           />
                         </div>
                         <div>
-                          <label className="text-[10px] font-mono text-slate-400">Duration</label>
+                          <label className="text-[10px] font-mono text-[#6E6E73]">Duration</label>
                           <input
                             type="text"
                             value={`${exp.start_date} - ${exp.end_date}`}
@@ -770,11 +769,11 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                               updated[idx].end_date = parts[1]?.trim() || "";
                               setFormData((prev) => ({ ...prev, work_experience: updated }));
                             }}
-                            className="w-full px-2 py-1 rounded bg-slate-900 border border-slate-700 text-white"
+                            className="w-full px-2 py-1 rounded bg-white border border-[#E5E5EA] text-[#1D1D1F]"
                           />
                         </div>
                         <div className="flex items-end justify-between">
-                          <label className="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer pb-1.5">
+                          <label className="flex items-center gap-1.5 text-[11px] text-[#333336] cursor-pointer pb-1.5">
                             <input
                               type="checkbox"
                               checked={exp.current}
@@ -783,7 +782,7 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                                 updated[idx].current = e.target.checked;
                                 setFormData((prev) => ({ ...prev, work_experience: updated }));
                               }}
-                              className="rounded border-slate-700 bg-slate-900"
+                              className="rounded border-[#E5E5EA] bg-white"
                             />
                             <span>Current Role</span>
                           </label>
@@ -796,7 +795,7 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                                 work_experience: prev.work_experience.filter((_, i) => i !== idx),
                               }))
                             }
-                            className="text-slate-400 hover:text-rose-400 p-1"
+                            className="text-[#6E6E73] hover:text-red-700 p-1"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -805,12 +804,12 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
 
                       {/* Bullet points */}
                       <div className="space-y-1.5 pt-1">
-                        <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                        <div className="flex items-center justify-between text-[11px] text-[#6E6E73] font-mono">
                           <span>Action-Driven ATS Bullets</span>
                           <button
                             type="button"
                             onClick={() => handleAddBullet(idx)}
-                            className="text-cyan-400 hover:underline flex items-center gap-1"
+                            className="text-sky-700 hover:underline flex items-center gap-1"
                           >
                             <Plus className="w-3 h-3" /> Add Bullet
                           </button>
@@ -818,17 +817,17 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
 
                         {exp.bullet_points.map((bullet, bIdx) => (
                           <div key={bIdx} className="flex items-center gap-2">
-                            <span className="text-slate-500 text-xs">•</span>
+                            <span className="text-[#6E6E73] text-xs">•</span>
                             <input
                               type="text"
                               value={bullet}
                               onChange={(e) => handleUpdateBullet(idx, bIdx, e.target.value)}
-                              className="flex-1 px-2.5 py-1 text-xs rounded bg-slate-900 border border-slate-800 text-slate-200 focus:outline-none focus:border-cyan-500"
+                              className="flex-1 px-2.5 py-1 text-xs rounded bg-white border border-[#E5E5EA] text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                             />
                             <button
                               type="button"
                               onClick={() => handleRemoveBullet(idx, bIdx)}
-                              className="text-slate-500 hover:text-rose-400"
+                              className="text-[#6E6E73] hover:text-red-700"
                             >
                               <X className="w-3.5 h-3.5" />
                             </button>
@@ -843,17 +842,17 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
               {/* Education & Projects Overview */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Education */}
-                <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800 space-y-3">
+                <div className="p-4 rounded-xl bg-white border border-[#E5E5EA] space-y-3">
                   <div className="flex items-center gap-2">
-                    <GraduationCap className="w-4 h-4 text-cyan-400" />
-                    <h4 className="text-xs uppercase font-mono tracking-wider text-slate-300 font-semibold">
+                    <GraduationCap className="w-4 h-4 text-sky-700" />
+                    <h4 className="text-xs uppercase font-mono tracking-wider text-[#333336] font-semibold">
                       Education
                     </h4>
                   </div>
                   {formData.education.map((edu, idx) => (
-                    <div key={idx} className="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-2 text-xs">
+                    <div key={idx} className="p-3 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] space-y-2 text-xs">
                       <div>
-                        <label className="text-[10px] font-mono text-slate-400">Institution</label>
+                        <label className="text-[10px] font-mono text-[#6E6E73]">Institution</label>
                         <input
                           type="text"
                           value={edu.institution}
@@ -862,12 +861,12 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                             updated[idx].institution = e.target.value;
                             setFormData((prev) => ({ ...prev, education: updated }));
                           }}
-                          className="w-full px-2 py-1 rounded bg-slate-900 border border-slate-700 text-white"
+                          className="w-full px-2 py-1 rounded bg-white border border-[#E5E5EA] text-[#1D1D1F]"
                         />
                       </div>
                       <div className="grid grid-cols-2 gap-2">
                         <div>
-                          <label className="text-[10px] font-mono text-slate-400">Degree</label>
+                          <label className="text-[10px] font-mono text-[#6E6E73]">Degree</label>
                           <input
                             type="text"
                             value={edu.degree}
@@ -876,11 +875,11 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                               updated[idx].degree = e.target.value;
                               setFormData((prev) => ({ ...prev, education: updated }));
                             }}
-                            className="w-full px-2 py-1 rounded bg-slate-900 border border-slate-700 text-white"
+                            className="w-full px-2 py-1 rounded bg-white border border-[#E5E5EA] text-[#1D1D1F]"
                           />
                         </div>
                         <div>
-                          <label className="text-[10px] font-mono text-slate-400">Grad Year</label>
+                          <label className="text-[10px] font-mono text-[#6E6E73]">Grad Year</label>
                           <input
                             type="number"
                             value={edu.grad_year}
@@ -889,7 +888,7 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                               updated[idx].grad_year = parseInt(e.target.value) || 2024;
                               setFormData((prev) => ({ ...prev, education: updated }));
                             }}
-                            className="w-full px-2 py-1 rounded bg-slate-900 border border-slate-700 text-white"
+                            className="w-full px-2 py-1 rounded bg-white border border-[#E5E5EA] text-[#1D1D1F]"
                           />
                         </div>
                       </div>
@@ -898,17 +897,17 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                 </div>
 
                 {/* Projects */}
-                <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800 space-y-3">
+                <div className="p-4 rounded-xl bg-white border border-[#E5E5EA] space-y-3">
                   <div className="flex items-center gap-2">
-                    <FolderGit2 className="w-4 h-4 text-cyan-400" />
-                    <h4 className="text-xs uppercase font-mono tracking-wider text-slate-300 font-semibold">
+                    <FolderGit2 className="w-4 h-4 text-sky-700" />
+                    <h4 className="text-xs uppercase font-mono tracking-wider text-[#333336] font-semibold">
                       Featured Projects
                     </h4>
                   </div>
                   {formData.projects.map((proj, idx) => (
-                    <div key={idx} className="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-2 text-xs">
+                    <div key={idx} className="p-3 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] space-y-2 text-xs">
                       <div>
-                        <label className="text-[10px] font-mono text-slate-400">Project Title</label>
+                        <label className="text-[10px] font-mono text-[#6E6E73]">Project Title</label>
                         <input
                           type="text"
                           value={proj.title}
@@ -917,11 +916,11 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                             updated[idx].title = e.target.value;
                             setFormData((prev) => ({ ...prev, projects: updated }));
                           }}
-                          className="w-full px-2 py-1 rounded bg-slate-900 border border-slate-700 text-white"
+                          className="w-full px-2 py-1 rounded bg-white border border-[#E5E5EA] text-[#1D1D1F]"
                         />
                       </div>
                       <div>
-                        <label className="text-[10px] font-mono text-slate-400">Description</label>
+                        <label className="text-[10px] font-mono text-[#6E6E73]">Description</label>
                         <input
                           type="text"
                           value={proj.description}
@@ -930,7 +929,7 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
                             updated[idx].description = e.target.value;
                             setFormData((prev) => ({ ...prev, projects: updated }));
                           }}
-                          className="w-full px-2 py-1 rounded bg-slate-900 border border-slate-700 text-white"
+                          className="w-full px-2 py-1 rounded bg-white border border-[#E5E5EA] text-[#1D1D1F]"
                         />
                       </div>
                     </div>
@@ -942,23 +941,23 @@ export default function ATSResumeManagerModal({ onClose }: ATSResumeManagerModal
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-between pt-4 border-t border-slate-800 mt-3">
-          <div className="flex items-center gap-2 text-xs text-slate-400">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+        <div className="flex items-center justify-between pt-4 border-t border-[#E5E5EA] mt-3">
+          <div className="flex items-center gap-2 text-xs text-[#6E6E73]">
+            <ShieldCheck className="w-4 h-4 text-emerald-700" />
             <span>Format: {formData.ats_metadata.format_compliance}</span>
           </div>
 
           <div className="flex items-center gap-3">
             <button
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition-colors"
+              className="px-4 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#F5F5F7] border border-[#E5E5EA] text-[#333336] transition-colors"
             >
               Cancel
             </button>
 
             <button
               onClick={handleSaveProfile}
-              className="flex items-center gap-2 px-6 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 shadow-lg shadow-emerald-500/20 transition-all"
+              className="flex items-center gap-2 px-6 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition-all"
             >
               <Check className="w-4 h-4" />
               <span>Save ATS Profile (FR-02)</span>

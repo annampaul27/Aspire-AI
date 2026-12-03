@@ -4,7 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import {
   X,
   RefreshCw,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import GithubIcon from "@/components/icons/GithubIcon";
 import {
   runDeepGitHubAudit,
@@ -71,24 +71,24 @@ export const GitHubAnalysisModal: React.FC<GitHubAnalysisModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-5xl max-h-[92vh] flex flex-col bg-slate-950 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden text-slate-100">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#1D1D1F]/35 animate-in fade-in duration-200">
+      <div className="relative w-full max-w-5xl max-h-[92vh] flex flex-col bg-[#F5F5F7] border border-[#E5E5EA] rounded-2xl shadow-sm overflow-hidden text-[#1D1D1F]">
         {/* Top Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-900/70">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E5EA] bg-white">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
+            <div className="w-10 h-10 rounded-xl bg-[#F5F5F7] border border-[#D2D2D7] flex items-center justify-center text-[#0071E3]">
               <GithubIcon className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-semibold text-white">
+                <h3 className="text-base font-semibold text-[#1D1D1F]">
                   GitHub AST Codebase & Commit Verifier
                 </h3>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-950/60 text-purple-300 border border-purple-800/40">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#F5F5F7] text-[#0071E3] border border-[#D2D2D7]">
                   FastAPI Engine (/api/v1/career-compass)
                 </span>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#6E6E73]">
                 Deep AST complexity scanner & resume claim anti-fraud verifier
               </p>
             </div>
@@ -96,27 +96,27 @@ export const GitHubAnalysisModal: React.FC<GitHubAnalysisModalProps> = ({
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-lg text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-[#F5F5F7] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Input Bar */}
-        <div className="px-6 py-3.5 bg-slate-900/40 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div className="px-6 py-3.5 bg-white border-b border-[#E5E5EA] flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 flex-1 min-w-[280px]">
-            <span className="text-xs font-mono text-slate-400">github.com/</span>
+            <span className="text-xs font-mono text-[#6E6E73]">github.com/</span>
             <input
               type="text"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="e.g. aaravsharma-dev"
-              className="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-purple-500 font-mono"
+              className="flex-1 bg-[#F5F5F7] border border-[#E5E5EA] rounded-lg px-3 py-1.5 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3] font-mono"
             />
             <button
               onClick={() => handleRunAudit(username)}
               disabled={loading}
-              className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-medium bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white transition-all shadow disabled:opacity-50"
+              className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-medium bg-[#0071E3] hover:bg-[#0077ED] text-white transition-all shadow disabled:opacity-50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
               <span>{loading ? "Auditing AST..." : "Audit GitHub Repos"}</span>
@@ -124,8 +124,8 @@ export const GitHubAnalysisModal: React.FC<GitHubAnalysisModalProps> = ({
           </div>
 
           {/* Preset Profiles */}
-          <div className="flex items-center gap-1.5 text-xs text-slate-400">
-            <span className="text-[11px] text-slate-500">Quick Test:</span>
+          <div className="flex items-center gap-1.5 text-xs text-[#6E6E73]">
+            <span className="text-[11px] text-[#6E6E73]">Quick Test:</span>
             {[
               { label: "Aarav (Docker Discrepancy)", user: "aaravsharma-dev" },
               { label: "Pooja (Rust 94%)", user: "poojasundaram" },
@@ -139,8 +139,8 @@ export const GitHubAnalysisModal: React.FC<GitHubAnalysisModalProps> = ({
                 }}
                 className={`text-[11px] px-2 py-1 rounded border transition-colors ${
                   username.toLowerCase().includes(p.user.slice(0, 5))
-                    ? "bg-purple-950/60 border-purple-600 text-purple-200"
-                    : "bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200"
+                    ? "bg-[#F5F5F7] border-[#D2D2D7] text-[#0071E3]"
+                    : "bg-white border-[#E5E5EA] text-[#6E6E73] hover:text-[#1D1D1F]"
                 }`}
               >
                 {p.label}

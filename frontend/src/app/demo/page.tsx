@@ -14,7 +14,6 @@ import {
   ExternalLink,
   Copy,
   Check,
-  Sparkles,
   Users,
   GraduationCap,
   Play,
@@ -25,7 +24,7 @@ import {
   CheckCircle,
   HelpCircle,
   Bot,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import GithubIcon from "@/components/icons/GithubIcon";
 import AIInterviewerModal from "@/components/student/AIInterviewerModal";
 import { GitHubAnalysisModal } from "@/components/student/GitHubAnalysisModal";
@@ -126,7 +125,7 @@ async def process_payment(amount: float):
     setTestRunLogs([]);
     addToast({
       type: "success",
-      title: "🚀 25+ Campus Candidates Populated",
+      title: "25+ Campus Candidates Populated",
       message: "Seeded realistic engineering candidates across IITs, NITs, BITS, VIT, and Tier-3 institutions.",
     });
   };
@@ -144,7 +143,7 @@ async def process_payment(amount: float):
     setSprintDispatched(false);
     addToast({
       type: "info",
-      title: "🔄 Live Demo Reset",
+      title: "Live Demo Reset",
       message: "All state restored to baseline presentation parameters.",
     });
   };
@@ -302,7 +301,7 @@ async def process_payment(amount: float):
 
     addToast({
       type: "credential",
-      title: "🏆 SHA-256 Micro-Credential Minted!",
+      title: "SHA-256 Micro-Credential Minted!",
       message: `Aarav Sharma elevated from 74% (Rank #8) to 94% (Rank #1)! Verification hash: ${hash.substring(0, 16)}...`,
     });
   };
@@ -313,7 +312,7 @@ async def process_payment(amount: float):
     setCampusReadiness(79);
     addToast({
       type: "success",
-      title: "🚀 TPO Cohort Sprint Dispatched!",
+      title: "TPO Cohort Sprint Dispatched!",
       message: "Mandatory 48-Hr Batch Sprint sent to 47 unplaced final-year CSE students (NAAC Criterion 5).",
     });
   };
@@ -360,12 +359,12 @@ async def process_payment(amount: float):
   return (
     <div className="min-h-screen bg-[#FBFBFD] text-[#1D1D1F] flex flex-col font-sans antialiased pb-16">
       {/* Top Cockpit Header */}
-      <section className="border-b border-[#E5E5EA] bg-[#FBFBFD]/90 backdrop-blur-md sticky top-14 z-30 px-4 sm:px-6 lg:px-8 py-3.5">
+      <section className="border-b border-[#E5E5EA] bg-[#FBFBFD]/90 sticky top-14 z-30 px-4 sm:px-6 lg:px-8 py-3.5">
         <div className="max-w-[1720px] mx-auto flex flex-col xl:flex-row xl:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2.5">
               <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-[#0071E3] text-white font-semibold text-xs">
-                ⚡
+                <ShieldCheck className="w-4 h-4" />
               </span>
               <h1 className="text-lg font-semibold text-[#1D1D1F] tracking-tight flex items-center gap-2">
                 Live Pitch Cockpit
@@ -450,14 +449,13 @@ async def process_payment(amount: float):
 
           <div className="bg-white p-2.5 rounded-xl border border-[#E5E5EA] flex items-center justify-between shadow-xs">
             <span className="text-[#6E6E73]">Time-to-Hire Saved</span>
-            <span className="font-mono font-semibold text-purple-700 text-sm">68% / 14 Days</span>
+            <span className="font-mono font-semibold text-[#1D1D1F] text-sm">68% / 14 Days</span>
           </div>
         </div>
 
         {/* USP Verification Strip */}
         <div className="max-w-[1720px] mx-auto mt-3 pt-2.5 flex items-center gap-2 overflow-x-auto pb-1 text-[11px]">
           <span className="text-[#6E6E73] font-medium shrink-0 flex items-center gap-1">
-            <Sparkles className="w-3 h-3 text-amber-500" />
             Core Technical Moats:
           </span>
 
@@ -491,10 +489,10 @@ async def process_payment(amount: float):
                 "In-Browser Bug Fixer Sandbox: Direct proctored challenge environment testing actual production bug fixing (asyncio event loop deadlocks, container security) instead of LeetCode trivia."
               )
             }
-            className="shrink-0 px-2.5 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-800 hover:bg-purple-100 transition-colors flex items-center gap-1 font-medium"
+            className="shrink-0 px-2.5 py-1 rounded-full bg-[#F5F5F7] border border-[#E5E5EA] text-[#1D1D1F] hover:bg-[#E8E8ED] transition-colors flex items-center gap-1 font-medium"
           >
             <span>Code Bug-Fixer Sandbox</span>
-            <HelpCircle className="w-3 h-3 text-purple-700" />
+            <HelpCircle className="w-3 h-3 text-[#0071E3]" />
           </button>
 
           <button
@@ -579,7 +577,7 @@ async def process_payment(amount: float):
           {hasElevatedAarav && (
             <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs flex items-center justify-between animate-fadeIn shadow-xs">
               <div className="flex items-center gap-2">
-                <span className="text-base">⚡</span>
+                <span className="text-base"></span>
                 <div>
                   <strong className="text-emerald-800">Live Talent Liquidity Triggered!</strong>
                   <p className="text-[11px] text-emerald-700">
@@ -690,7 +688,7 @@ async def process_payment(amount: float):
                         </p>
                       ) : (
                         <p className="text-[10px] text-emerald-700 mt-0.5">
-                          ✓ All Competencies Sealed
+                          All Competencies Sealed
                         </p>
                       )}
                     </div>
@@ -703,7 +701,7 @@ async def process_payment(amount: float):
                           setSprintDispatched(true);
                           addToast({
                             type: "info",
-                            title: "🎯 1-Click Gap Sprint Dispatched",
+                            title: "1-Click Gap Sprint Dispatched",
                             message: "Assigned targeted 15-min Docker & FastAPI concurrency challenge to Aarav Sharma.",
                           });
                         }}
@@ -715,7 +713,7 @@ async def process_payment(amount: float):
                         }`}
                       >
                         <Zap className="w-3 h-3 fill-current" />
-                        <span>{sprintDispatched ? "✓ Sprint Dispatched" : "Dispatch Sprint"}</span>
+                        <span>{sprintDispatched ? "Sprint Dispatched" : "Dispatch Sprint"}</span>
                       </button>
                     )}
                   </div>
@@ -735,7 +733,7 @@ async def process_payment(amount: float):
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E5E5EA]">
             <div>
               <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-purple-50 text-purple-700 border border-purple-200">
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#F5F5F7] text-[#1D1D1F] border border-[#E5E5EA]">
                   Zone B • Student Perspective
                 </span>
                 <span className="text-xs font-semibold text-[#1D1D1F]">Skill Gap & Bug-Fixer Sandbox</span>
@@ -809,7 +807,7 @@ async def process_payment(amount: float):
                 ) : (
                   <>
                     <Play className="w-3.5 h-3.5 fill-current" />
-                    <span>⚡ 1-Click Apply Production Fix & Run Deterministic Tests</span>
+                    <span>1-Click Apply Production Fix & Run Deterministic Tests</span>
                   </>
                 )}
               </button>
@@ -817,7 +815,7 @@ async def process_payment(amount: float):
 
             {/* Test Runner Console Output */}
             {testRunLogs.length > 0 && (
-              <div className="p-2.5 rounded-lg bg-[#1D1D1F] border border-[#333336] font-mono text-[10px] space-y-1 text-gray-300">
+              <div className="p-2.5 rounded-lg bg-[#1D1D1F] border border-[#333336] font-mono text-[10px] space-y-1 text-[#D2D2D7]">
                 {testRunLogs.map((log, lIdx) => (
                   <div
                     key={lIdx}
@@ -889,7 +887,7 @@ async def process_payment(amount: float):
                 {hasElevatedAarav ? (
                   <>
                     <CheckCircle className="w-4 h-4 text-emerald-600" />
-                    <span>✓ SHA-256 Credential Minted & Rank #1 Elevated!</span>
+                    <span>SHA-256 Credential Minted & Rank #1 Elevated!</span>
                   </>
                 ) : isMinting ? (
                   <>
@@ -899,7 +897,7 @@ async def process_payment(amount: float):
                 ) : testsPassed ? (
                   <>
                     <Award className="w-4 h-4 text-white" />
-                    <span>🏆 Mint SHA-256 Micro-Credential & Elevate Aarav to Rank #1</span>
+                    <span>Mint SHA-256 Micro-Credential & Elevate Aarav to Rank #1</span>
                   </>
                 ) : (
                   <span>Pass Zone B Tests to Unlock Cryptographic Minting</span>
@@ -1037,8 +1035,8 @@ async def process_payment(amount: float):
                 <Zap className="w-3.5 h-3.5 fill-current" />
                 <span>
                   {tpoSprintDeployed
-                    ? "✓ 48-Hr Batch Sprint Active (47 Students)"
-                    : "🚀 Deploy 48-Hr Mandatory Batch Sprint to 47 Students"}
+                    ? "48-Hr Batch Sprint Active (47 Students)"
+                    : "Deploy 48-Hr Mandatory Batch Sprint to 47 Students"}
                 </span>
               </button>
 
@@ -1050,7 +1048,7 @@ async def process_payment(amount: float):
           </div>
         </div>
 
-        {/* ⚡ Live Backend Engine Modules (10 FastAPI Routers Connected) */}
+        {/* Live Backend Engine Modules (10 FastAPI Routers Connected) */}
         <section id="live-backend-engine-section" className="mt-12 pt-8 border-t border-[#E5E5EA] space-y-4">
           <BackendEngineTabs initialTab={1} />
         </section>
@@ -1058,18 +1056,17 @@ async def process_payment(amount: float):
 
       {/* USP Explainer Modal */}
       {activeUSPModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1D1D1F]/40 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1D1D1F]/40">
           <div className="w-full max-w-md rounded-2xl bg-white border border-[#E5E5EA] p-6 space-y-3.5 shadow-2xl animate-scaleIn">
             <div className="flex items-center justify-between pb-2 border-b border-[#E5E5EA]">
               <h3 className="text-sm font-semibold text-[#1D1D1F] flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-amber-500" />
                 Technical Moat Deep-Dive
               </h3>
               <button
                 onClick={() => setActiveUSPModal(null)}
                 className="text-[#86868B] hover:text-[#1D1D1F] text-xs px-2 py-1 rounded"
               >
-                ✕
+                Close
               </button>
             </div>
             <p className="text-xs text-[#6E6E73] leading-relaxed">{activeUSPModal}</p>

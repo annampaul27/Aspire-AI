@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { useStore } from "@/lib/store";
+import { API_BASE_URL, fetchWithTimeout } from "@/lib/api/client";
 import confetti from "canvas-confetti";
 import {
   Clock,
@@ -14,7 +15,7 @@ import {
   RotateCcw,
   Bookmark,
   Check,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 
 interface QuestionItem {
   id: string;
@@ -96,7 +97,7 @@ export default function SkillVerificationModal({
     let isMounted = true;
     async function loadQuestions() {
       try {
-        const res = await fetch(`http://localhost:8000/api/v1/assessments/${skillId}/questions`);
+        const res = await fetchWithTimeout(`${API_BASE_URL}/assessments/${skillId}/questions`);
         if (res.ok) {
           const data = await res.json();
           if (isMounted && data.questions && data.questions.length >= REQUIRED_QUESTIONS_COUNT) {
@@ -387,7 +388,7 @@ export default function SkillVerificationModal({
     const timeSpent = TOTAL_TEST_SECONDS - secondsRemaining;
 
     try {
-      const response = await fetch("http://localhost:8000/api/v1/assessments/grade", {
+      const response = await fetchWithTimeout(`${API_BASE_URL}/assessments/grade`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -488,7 +489,7 @@ export default function SkillVerificationModal({
       badge_metadata: badgeTier ? {
         tier: badgeTier,
         title: `${badgeTier} Certified Specialist`,
-        icon: badgeTier === "Diamond" ? "💎" : badgeTier === "Gold" ? "🥇" : badgeTier === "Silver" ? "🥈" : "🥉",
+        icon: badgeTier === "Diamond" ? "" : badgeTier === "Gold" ? "" : badgeTier === "Silver" ? "" : "",
         accent_color: badgeTier === "Diamond" ? "#06B6D4" : badgeTier === "Gold" ? "#F59E0B" : badgeTier === "Silver" ? "#94A3B8" : "#CD7F32",
         description: `Verified competency achieved with ${scorePercent}% pass rate.`,
       } : undefined,
@@ -539,6 +540,14 @@ export default function SkillVerificationModal({
     handleSubmitAssessmentRef.current = handleSubmitAssessment;
   });
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+
   const handleRetake = () => {
     localStorage.removeItem(storageKey);
     localStorage.removeItem(answersStorageKey);
@@ -561,27 +570,32 @@ export default function SkillVerificationModal({
   const answeredCount = Object.keys(selectedAnswers).length;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/75 animate-in fade-in">
-      <div className="relative w-full max-w-4xl rounded-xl border border-gray-700 p-5 sm:p-6 shadow-2xl flex flex-col max-h-[95vh] bg-gray-900 overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#1D1D1F]/35 animate-in fade-in">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Skill Verification Assessment"
+        className="relative w-full max-w-4xl rounded-xl border border-[#E5E5EA] p-5 sm:p-6 shadow-sm flex flex-col max-h-[95vh] bg-white overflow-hidden"
+      >
         
         {/* Top Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-gray-800">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-blue-950 border border-blue-800 flex items-center justify-center text-blue-400">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E5E5EA]">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-[#0071E3] shrink-0">
               <Award className="w-5 h-5" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-base font-semibold text-white">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-base font-semibold text-[#1D1D1F]">
                   Skill Verification Assessment
                 </h3>
-                <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800 font-medium">
+                <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-blue-50 text-[#0071E3] border border-blue-200 font-medium">
                   20 Questions • 12-Min Countdown
                 </span>
               </div>
-              <p className="text-xs text-gray-400 mt-0.5">
-                Evaluating: <span className="text-gray-200 font-medium">{skillName}</span> • Candidate:{" "}
-                <span className="text-gray-200">{currentStudent.fullName}</span> ({currentStudent.experienceYears >= 1 ? "Experienced" : "Fresher"})
+              <p className="text-xs text-[#6E6E73] mt-0.5">
+                Evaluating: <span className="text-[#1D1D1F] font-medium">{skillName}</span> • Candidate:{" "}
+                <span className="text-[#1D1D1F]">{currentStudent.fullName}</span> ({currentStudent.experienceYears >= 1 ? "Experienced" : "Fresher"})
               </p>
             </div>
           </div>
@@ -593,19 +607,20 @@ export default function SkillVerificationModal({
                 id="assessment-timer-display"
                 className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl border font-mono text-sm font-bold shadow-sm transition-colors ${
                   isTimerCritical
-                    ? "bg-rose-950/80 border-rose-500 text-rose-300 animate-pulse"
-                    : "bg-slate-900 border-slate-700 text-cyan-400"
+                    ? "bg-red-50 border-red-200 text-red-700"
+                    : "bg-white border-[#E5E5EA] text-sky-700"
                 }`}
               >
-                <Clock className="w-4 h-4 text-cyan-400" />
+                <Clock className="w-4 h-4 text-sky-700" />
                 <span>{formatTime(secondsRemaining)}</span>
-                <span className="text-[10px] text-slate-400 font-sans hidden sm:inline">(Persisted)</span>
+                <span className="text-[10px] text-[#6E6E73] font-sans hidden sm:inline">(Persisted)</span>
               </div>
             )}
 
             <button
               onClick={onClose}
-              className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition-colors"
+              aria-label="Close assessment modal"
+              className="text-[#6E6E73] hover:text-[#1D1D1F] p-1.5 rounded-lg hover:bg-[#F5F5F7] transition-colors shrink-0"
             >
               <X className="w-5 h-5" />
             </button>
@@ -617,18 +632,18 @@ export default function SkillVerificationModal({
           /* RESULT MODAL (FR-01: Threshold >= 70% issues Badge Tier, < 70% Failed) */
           <div className="py-6 overflow-y-auto space-y-6">
             <div
-              className={`p-6 rounded-2xl border text-center space-y-4 shadow-xl ${
+              className={`p-6 rounded-2xl border text-center space-y-4 shadow-sm ${
                 gradeResult.verification_status === "Passed"
-                  ? "bg-gradient-to-b from-emerald-950/40 via-slate-900 to-slate-950 border-emerald-500/40 shadow-emerald-950/30"
-                  : "bg-gradient-to-b from-rose-950/40 via-slate-900 to-slate-950 border-rose-500/40 shadow-rose-950/30"
+                  ? "bg-white border-emerald-200"
+                  : "bg-red-50 border-red-200"
               }`}
             >
               {/* Badge Icon / Status */}
-              <div className="mx-auto w-20 h-20 rounded-2xl flex items-center justify-center text-4xl shadow-inner border border-white/10 bg-slate-900">
+              <div className="mx-auto w-20 h-20 rounded-2xl flex items-center justify-center text-4xl shadow-sm border border-white/10 bg-white">
                 {gradeResult.verification_status === "Passed" ? (
-                  gradeResult.badge_metadata?.icon || "🏅"
+                  gradeResult.badge_metadata?.icon || ""
                 ) : (
-                  <XCircle className="w-12 h-12 text-rose-400" />
+                  <XCircle className="w-12 h-12 text-red-700" />
                 )}
               </div>
 
@@ -636,70 +651,70 @@ export default function SkillVerificationModal({
                 <span
                   className={`text-xs font-mono uppercase font-bold px-3 py-1 rounded-full border ${
                     gradeResult.verification_status === "Passed"
-                      ? "bg-emerald-950 text-emerald-300 border-emerald-700"
-                      : "bg-rose-950 text-rose-300 border-rose-700"
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                      : "bg-red-50 text-red-700 border-red-200"
                   }`}
                 >
                   Status: {gradeResult.verification_status} (Threshold: 70%)
                 </span>
 
-                <h2 className="text-2xl font-bold text-white mt-2">
+                <h2 className="text-2xl font-bold text-[#1D1D1F] mt-2">
                   {gradeResult.verification_status === "Passed"
                     ? `${gradeResult.badge_tier} Tier Badge Awarded!`
                     : "Skill Verification Failed"}
                 </h2>
 
-                <p className="text-xs text-slate-300 max-w-lg mx-auto mt-1">
+                <p className="text-xs text-[#333336] max-w-lg mx-auto mt-1">
                   {gradeResult.feedback}
                 </p>
               </div>
 
               {/* Statistics Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto pt-2">
-                <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 uppercase font-mono block">Score</span>
-                  <span className="text-lg font-bold text-white font-mono">{gradeResult.score}%</span>
+                <div className="p-3 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA]">
+                  <span className="text-[10px] text-[#6E6E73] uppercase font-mono block">Score</span>
+                  <span className="text-lg font-bold text-[#1D1D1F] font-mono">{gradeResult.score}%</span>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 uppercase font-mono block">Correct Qs</span>
-                  <span className="text-lg font-bold text-emerald-400 font-mono">
+                <div className="p-3 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA]">
+                  <span className="text-[10px] text-[#6E6E73] uppercase font-mono block">Correct Qs</span>
+                  <span className="text-lg font-bold text-emerald-700 font-mono">
                     {gradeResult.correct_count} / {gradeResult.total_questions}
                   </span>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 uppercase font-mono block">Time Taken</span>
-                  <span className="text-lg font-bold text-cyan-400 font-mono">
+                <div className="p-3 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA]">
+                  <span className="text-[10px] text-[#6E6E73] uppercase font-mono block">Time Taken</span>
+                  <span className="text-lg font-bold text-sky-700 font-mono">
                     {gradeResult.time_taken_formatted}
                   </span>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-                  <span className="text-[10px] text-slate-400 uppercase font-mono block">User Class</span>
-                  <span className="text-lg font-bold text-indigo-400 font-mono">
+                <div className="p-3 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA]">
+                  <span className="text-[10px] text-[#6E6E73] uppercase font-mono block">User Class</span>
+                  <span className="text-lg font-bold text-[#0071E3] font-mono">
                     {gradeResult.user_class}
                   </span>
                 </div>
               </div>
 
               {/* Tier Rubric Explanation */}
-              <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 text-left max-w-2xl mx-auto text-xs space-y-1.5">
-                <span className="text-[11px] font-mono uppercase text-slate-400 font-semibold block">
+              <div className="p-3.5 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA] text-left max-w-2xl mx-auto text-xs space-y-1.5">
+                <span className="text-[11px] font-mono uppercase text-[#6E6E73] font-semibold block">
                   Platform Multi-Tier Badge Criteria:
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
-                  <div className={`p-1.5 rounded border ${gradeResult.badge_tier === "Diamond" ? "bg-cyan-950 border-cyan-500 text-cyan-300 font-bold" : "border-slate-800 text-slate-400"}`}>
-                    💎 Diamond (≥95%)
+                  <div className={`p-1.5 rounded border ${gradeResult.badge_tier === "Diamond" ? "bg-sky-50 border-sky-200 text-sky-700 font-bold" : "border-[#E5E5EA] text-[#6E6E73]"}`}>
+                    Diamond (≥95%)
                   </div>
-                  <div className={`p-1.5 rounded border ${gradeResult.badge_tier === "Gold" ? "bg-amber-950 border-amber-500 text-amber-300 font-bold" : "border-slate-800 text-slate-400"}`}>
-                    🥇 Gold (85-94%)
+                  <div className={`p-1.5 rounded border ${gradeResult.badge_tier === "Gold" ? "bg-amber-50 border-amber-200 text-amber-700 font-bold" : "border-[#E5E5EA] text-[#6E6E73]"}`}>
+                    Gold (85-94%)
                   </div>
-                  <div className={`p-1.5 rounded border ${gradeResult.badge_tier === "Silver" ? "bg-slate-800 border-slate-500 text-slate-200 font-bold" : "border-slate-800 text-slate-400"}`}>
-                    🥈 Silver (75-84%)
+                  <div className={`p-1.5 rounded border ${gradeResult.badge_tier === "Silver" ? "bg-[#F5F5F7] border-slate-500 text-[#1D1D1F] font-bold" : "border-[#E5E5EA] text-[#6E6E73]"}`}>
+                    Silver (75-84%)
                   </div>
-                  <div className={`p-1.5 rounded border ${gradeResult.badge_tier === "Bronze" ? "bg-orange-950 border-orange-700 text-orange-300 font-bold" : "border-slate-800 text-slate-400"}`}>
-                    🥉 Bronze (70-74%)
+                  <div className={`p-1.5 rounded border ${gradeResult.badge_tier === "Bronze" ? "bg-orange-950 border-orange-700 text-orange-300 font-bold" : "border-[#E5E5EA] text-[#6E6E73]"}`}>
+                    Bronze (70-74%)
                   </div>
                 </div>
-                <p className="text-[10px] text-slate-500 italic mt-1">
+                <p className="text-[10px] text-[#6E6E73] italic mt-1">
                   *Scores below 70% mark the skill as &quot;Failed&quot; and require a re-evaluation attempt.
                 </p>
               </div>
@@ -709,7 +724,7 @@ export default function SkillVerificationModal({
                 {gradeResult.verification_status === "Failed" && (
                   <button
                     onClick={handleRetake}
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white shadow-lg transition-all"
+                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white shadow-sm transition-all"
                   >
                     <RotateCcw className="w-4 h-4" />
                     <span>Retake Assessment</span>
@@ -718,7 +733,7 @@ export default function SkillVerificationModal({
 
                 <button
                   onClick={onClose}
-                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-semibold bg-cyan-600 hover:bg-cyan-500 text-white shadow-lg transition-all"
+                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-semibold bg-cyan-600 hover:bg-cyan-500 text-white shadow-sm transition-all"
                 >
                   <Check className="w-4 h-4" />
                   <span>Return to Student Dashboard</span>
@@ -731,12 +746,12 @@ export default function SkillVerificationModal({
           <div className="flex-1 flex flex-col pt-4 overflow-y-auto space-y-4">
             
             {/* Question Navigator Palette (1 to 20) */}
-            <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[11px] font-mono text-slate-400">
+            <div className="p-3 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA] space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="text-[11px] font-mono text-[#6E6E73]">
                   Question Palette ({answeredCount} / {REQUIRED_QUESTIONS_COUNT} Answered)
                 </span>
-                <span className="text-[11px] font-mono text-cyan-400">
+                <span className="text-[11px] font-mono text-sky-700">
                   Passing Baseline: 14/20 (70%)
                 </span>
               </div>
@@ -753,12 +768,12 @@ export default function SkillVerificationModal({
                       onClick={() => setCurrentIndex(idx)}
                       className={`h-8 rounded-lg font-mono text-xs font-bold transition-all relative flex items-center justify-center ${
                         isCurrent
-                          ? "bg-cyan-500 text-slate-950 ring-2 ring-cyan-400 shadow-md scale-105"
+                          ? "bg-[#0071E3] text-white ring-2 ring-[#0071E3]/30 shadow-sm scale-105"
                           : isAnswered
-                          ? "bg-emerald-950 text-emerald-400 border border-emerald-800 hover:bg-emerald-900"
+                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100"
                           : isFlagged
-                          ? "bg-amber-950 text-amber-300 border border-amber-800"
-                          : "bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-800"
+                          ? "bg-amber-50 text-amber-700 border border-amber-200"
+                          : "bg-white text-[#6E6E73] border border-[#E5E5EA] hover:bg-[#F5F5F7]"
                       }`}
                     >
                       {idx + 1}
@@ -773,15 +788,15 @@ export default function SkillVerificationModal({
 
             {/* Current Question Card */}
             {loadingQuestions || !currentQ ? (
-              <div className="flex-1 flex items-center justify-center p-12 text-slate-400 text-xs">
+              <div className="flex-1 flex items-center justify-center p-12 text-[#6E6E73] text-xs">
                 Loading 20 questions for verification...
               </div>
             ) : (
-              <div className="flex-1 flex flex-col justify-between space-y-4 p-5 rounded-2xl bg-slate-900/50 border border-slate-800">
+              <div className="flex-1 flex flex-col justify-between space-y-4 p-5 rounded-2xl bg-white border border-[#E5E5EA]">
                 <div className="space-y-4">
                   {/* Question Meta Bar */}
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider">
+                    <span className="text-xs font-mono text-sky-700 font-bold uppercase tracking-wider">
                       Question {currentIndex + 1} of {REQUIRED_QUESTIONS_COUNT}
                     </span>
 
@@ -789,8 +804,8 @@ export default function SkillVerificationModal({
                       onClick={handleToggleFlag}
                       className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono transition-colors ${
                         flaggedQuestions[currentQ.id]
-                          ? "bg-amber-950 text-amber-300 border border-amber-800"
-                          : "text-slate-400 hover:text-slate-200 bg-slate-900 border border-slate-800"
+                          ? "bg-amber-50 text-amber-700 border border-amber-200"
+                          : "text-[#6E6E73] hover:text-[#1D1D1F] bg-white border border-[#E5E5EA]"
                       }`}
                     >
                       <Bookmark className="w-3.5 h-3.5" />
@@ -799,13 +814,13 @@ export default function SkillVerificationModal({
                   </div>
 
                   {/* Question Title */}
-                  <h4 className="text-base font-semibold text-white leading-relaxed">
+                  <h4 className="text-base font-semibold text-[#1D1D1F] leading-relaxed">
                     {currentQ.question}
                   </h4>
 
                   {/* Optional Code Snippet */}
                   {currentQ.codeSnippet && (
-                    <pre className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-cyan-300 overflow-x-auto">
+                    <pre className="p-3.5 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA] font-mono text-xs text-sky-700 overflow-x-auto">
                       <code>{currentQ.codeSnippet}</code>
                     </pre>
                   )}
@@ -820,15 +835,15 @@ export default function SkillVerificationModal({
                           onClick={() => handleSelectOption(optIdx)}
                           className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-center gap-3.5 ${
                             isSelected
-                              ? "bg-cyan-950/40 border-cyan-500/80 shadow-md text-white"
-                              : "bg-slate-950/60 border-slate-800/80 hover:border-slate-700 text-slate-300 hover:bg-slate-900/40"
+                              ? "bg-sky-50 border-sky-200 shadow-md text-[#1D1D1F]"
+                              : "bg-[#F5F5F7] border-[#E5E5EA] hover:border-[#E5E5EA] text-[#333336] hover:bg-white"
                           }`}
                         >
                           <div
                             className={`w-6 h-6 rounded-lg font-mono text-xs font-bold flex items-center justify-center border transition-colors ${
                               isSelected
-                                ? "bg-cyan-500 text-slate-950 border-cyan-400"
-                                : "bg-slate-900 text-slate-400 border-slate-700"
+                                ? "bg-[#0071E3] text-white border-[#0071E3]"
+                                : "bg-white text-[#6E6E73] border-[#E5E5EA]"
                             }`}
                           >
                             {String.fromCharCode(65 + optIdx)}
@@ -841,11 +856,11 @@ export default function SkillVerificationModal({
                 </div>
 
                 {/* Navigation and Submission Controls */}
-                <div className="flex items-center justify-between pt-4 border-t border-slate-800 mt-4">
+                <div className="flex items-center justify-between pt-4 border-t border-[#E5E5EA] mt-4">
                   <button
                     disabled={currentIndex === 0}
                     onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
-                    className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#F5F5F7] border border-[#E5E5EA] text-[#333336] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     <span>Previous</span>
@@ -855,7 +870,7 @@ export default function SkillVerificationModal({
                     {currentIndex < REQUIRED_QUESTIONS_COUNT - 1 ? (
                       <button
                         onClick={() => setCurrentIndex((prev) => Math.min(REQUIRED_QUESTIONS_COUNT - 1, prev + 1))}
-                        className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 transition-colors"
+                        className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#F5F5F7] border border-[#E5E5EA] text-[#1D1D1F] transition-colors"
                       >
                         <span>Next Question</span>
                         <ArrowRight className="w-4 h-4" />
@@ -864,7 +879,7 @@ export default function SkillVerificationModal({
                       <button
                         disabled={isSubmitting}
                         onClick={handleSubmitAssessment}
-                        className="flex items-center gap-2 px-6 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 shadow-lg shadow-emerald-500/20 transition-all"
+                        className="flex items-center gap-2 px-6 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition-all"
                       >
                         {isSubmitting ? (
                           <span>Grading...</span>

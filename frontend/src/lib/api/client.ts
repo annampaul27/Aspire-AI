@@ -12,6 +12,15 @@ export const BASE_SERVER_URL =
     ? process.env.NEXT_PUBLIC_API_URL.replace(/\/api\/v1\/?$/, "")
     : "http://localhost:8000");
 
+export const WS_BASE_URL = (() => {
+  if (process.env.NEXT_PUBLIC_WS_URL) {
+    const raw = process.env.NEXT_PUBLIC_WS_URL;
+    if (raw.startsWith("ws://") || raw.startsWith("wss://")) return raw;
+    return `${raw.includes("localhost") || raw.includes("127.0.0.1") ? "ws" : "wss"}://${raw}`;
+  }
+  return BASE_SERVER_URL.replace(/^http/, "ws");
+})();
+
 export const TOKEN_STORAGE_KEY = "aspireai_jwt_token";
 
 /**

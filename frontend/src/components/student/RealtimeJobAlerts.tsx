@@ -2,14 +2,14 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import {
-  Sparkles,
   Building2,
   ArrowRight,
   X,
   ShieldCheck,
-  BellRing
-} from "lucide-react";
+  BellRing,
+} from "@/components/icons/Icons";
 import { UserNotification } from "@/types";
+import { API_BASE_URL, fetchWithTimeout } from "@/lib/api/client";
 
 interface RealtimeJobAlertsProps {
   userId?: string;
@@ -27,7 +27,7 @@ export default function RealtimeJobAlerts({
 
   const fetchJobMatchNotifications = React.useCallback(async () => {
     try {
-      const res = await fetch(`http://localhost:8000/api/v1/notifications?user_id=${userId}`);
+      const res = await fetchWithTimeout(`${API_BASE_URL}/notifications?user_id=${userId}`);
       if (!res.ok) return;
       const data = await res.json();
       const allNotifs: UserNotification[] = data.notifications || [];
@@ -83,7 +83,7 @@ export default function RealtimeJobAlerts({
 
   const handleMarkAsRead = async (notifId: string) => {
     try {
-      await fetch(`http://localhost:8000/api/v1/notifications/${notifId}/read`, {
+      await fetchWithTimeout(`${API_BASE_URL}/notifications/${notifId}/read`, {
         method: "PATCH",
       });
       setJobMatches((prev) =>
@@ -105,21 +105,20 @@ export default function RealtimeJobAlerts({
           <div
             key={toast.id}
             id={`job-match-toast-${toast.id}`}
-            className="pointer-events-auto relative overflow-hidden rounded-xl border border-gray-700 bg-gray-900 shadow-xl p-4 space-y-3 transition-all duration-200 animate-in slide-in-from-top-4 fade-in"
+            className="pointer-events-auto relative overflow-hidden rounded-xl border border-[#E5E5EA] bg-white shadow-sm p-4 space-y-3 transition-all duration-200 animate-in slide-in-from-top-4 fade-in"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-blue-950 border border-blue-800 flex items-center justify-center text-blue-400">
-                  <Sparkles className="w-4 h-4" />
-                </div>
+                <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-[#0071E3]">
+                  </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-400">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#0071E3]">
                       New Eligible Match
                     </span>
                     <span className="flex h-2 w-2 rounded-full bg-emerald-400" />
                   </div>
-                  <h4 className="text-xs font-semibold text-white">
+                  <h4 className="text-xs font-semibold text-[#1D1D1F]">
                     {toast.job_title}
                   </h4>
                 </div>
@@ -127,7 +126,7 @@ export default function RealtimeJobAlerts({
 
               <button
                 onClick={(e) => dismissToast(toast.id, e)}
-                className="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-gray-800 transition-colors"
+                className="text-[#6E6E73] hover:text-[#1D1D1F] p-1 rounded-lg hover:bg-[#F5F5F7] transition-colors"
                 title="Dismiss"
               >
                 <X className="w-4 h-4" />
@@ -135,13 +134,13 @@ export default function RealtimeJobAlerts({
             </div>
 
             {/* Notification Call to Action Message */}
-            <p className="text-xs text-gray-300 leading-relaxed">
+            <p className="text-xs text-[#333336] leading-relaxed">
               {toast.message}
             </p>
 
             {/* Footer with Action Button */}
-            <div className="flex items-center justify-between pt-2 border-t border-gray-800">
-              <span className="text-xs text-emerald-400 flex items-center gap-1">
+            <div className="flex items-center justify-between pt-2 border-t border-[#E5E5EA]">
+              <span className="text-xs text-emerald-700 flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5" /> Verified Match
               </span>
 
@@ -167,14 +166,14 @@ export default function RealtimeJobAlerts({
         <div id="realtime-job-matches-feed" className="space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded bg-emerald-950 border border-emerald-800 flex items-center justify-center">
-                <BellRing className="w-3.5 h-3.5 text-emerald-400" />
+              <div className="w-6 h-6 rounded bg-emerald-50 border border-emerald-200 flex items-center justify-center">
+                <BellRing className="w-3.5 h-3.5 text-emerald-700" />
               </div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
                 Eligible Job Matches
               </h3>
             </div>
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-[#6E6E73]">
               Live matching active
             </span>
           </div>
@@ -186,38 +185,38 @@ export default function RealtimeJobAlerts({
                 id={`feed-match-card-${item.id}`}
                 className={`p-4 rounded-xl border transition-colors flex flex-col justify-between space-y-3 ${
                   !item.is_read
-                    ? "bg-gray-900 border-gray-700 shadow-sm"
-                    : "bg-gray-900/60 border-gray-800 opacity-80 hover:opacity-100"
+                    ? "bg-white border-[#E5E5EA] shadow-sm"
+                    : "bg-white border-[#E5E5EA] opacity-80 hover:opacity-100"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-1.5">
                     <div className="flex items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded text-[10px] uppercase font-medium bg-emerald-950 text-emerald-300 border border-emerald-800">
+                      <span className="px-2 py-0.5 rounded text-[10px] uppercase font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
                         Eligible Match (≥80%)
                       </span>
                       {!item.is_read && (
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-950 text-blue-300 border border-blue-800">
+                        <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-[#0071E3] border border-blue-200">
                           NEW
                         </span>
                       )}
                     </div>
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-[#6E6E73]">
                       {item.trigger_date}
                     </span>
                   </div>
 
-                  <h4 className="text-sm font-semibold text-white">
+                  <h4 className="text-sm font-semibold text-[#1D1D1F]">
                     {item.job_title}
                   </h4>
-                  <p className="text-xs text-gray-400 mt-1 leading-relaxed">
+                  <p className="text-xs text-[#6E6E73] mt-1 leading-relaxed">
                     {item.message}
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-gray-800 text-xs">
-                  <span className="text-xs text-gray-400 flex items-center gap-1">
-                    <Building2 className="w-3.5 h-3.5 text-blue-400" />
+                <div className="flex items-center justify-between pt-2 border-t border-[#E5E5EA] text-xs">
+                  <span className="text-xs text-[#6E6E73] flex items-center gap-1">
+                    <Building2 className="w-3.5 h-3.5 text-[#0071E3]" />
                     {item.company || "Employer Partner"}
                   </span>
 

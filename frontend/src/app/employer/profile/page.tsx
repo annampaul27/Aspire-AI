@@ -20,7 +20,7 @@ import {
   TrendingUp,
   Clock,
   LogOut,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 import RoleGuard from "@/components/auth/RoleGuard";
 import EnterpriseSettingsCard from "@/components/employer/EnterpriseSettingsCard";
 
@@ -67,27 +67,27 @@ export default function EmployerProfilePage() {
 
   return (
     <RoleGuard allowedRoles={["employer", "admin"]} portalName="Employer Recruiter Profile">
-      <div className="min-h-screen bg-slate-950 text-slate-100 py-8 px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-[#F5F5F7] text-[#1D1D1F] py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto space-y-6">
         {/* Navigation & Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Link
               href="/employer"
-              className="p-2 rounded-xl bg-slate-900 border border-slate-800 hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
+              className="p-2 rounded-xl bg-white border border-[#E5E5EA] hover:bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F] transition-colors"
               title="Return to Employer ATS Pipeline"
             >
               <ArrowLeft className="w-5 h-5" />
             </Link>
             <div>
               <div className="flex items-center gap-2">
-                <Briefcase className="w-5 h-5 text-blue-400" />
-                <h1 className="text-xl font-bold text-white tracking-tight">Employer & Recruiter Profile</h1>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-500/10 text-blue-300 border border-blue-500/30">
+                <Briefcase className="w-5 h-5 text-[#0071E3]" />
+                <h1 className="text-xl font-bold text-[#1D1D1F] tracking-tight">Employer & Recruiter Profile</h1>
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-[#0071E3] border border-blue-200">
                   {currentOrg.plan} Organization
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-[#6E6E73] mt-0.5">
                 Manage your corporate hiring workspace, talent screening thresholds, and recruiter credentials.
               </p>
             </div>
@@ -102,14 +102,14 @@ export default function EmployerProfilePage() {
             </Link>
             <Link
               href="/demo"
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white transition-all shadow-sm flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0071E3] hover:bg-[#0077ED] text-white transition-all shadow-sm flex items-center gap-1.5"
             >
               <Zap className="w-3.5 h-3.5" />
               <span>Live Pitch Cockpit</span>
             </Link>
             <button
               onClick={handleLogout}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-950/50 hover:bg-rose-900/50 text-rose-300 border border-rose-800/40 transition-colors flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition-colors flex items-center gap-1.5"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign Out</span>
@@ -118,28 +118,28 @@ export default function EmployerProfilePage() {
         </div>
 
         {/* Hero Organization Card */}
-        <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 border border-slate-800 shadow-xl">
+        <div className="p-6 rounded-2xl bg-white border border-[#E5E5EA] shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <div className="w-20 h-20 rounded-2xl bg-blue-500/10 border-2 border-blue-500/30 flex items-center justify-center text-3xl shadow-lg shadow-blue-950/40">
+              <div className="w-20 h-20 rounded-2xl bg-blue-50 border-2 border-blue-200 flex items-center justify-center text-3xl shadow-sm">
                 {currentOrg.logo}
               </div>
               <div className="space-y-1">
                 <div className="flex items-center gap-2.5 flex-wrap">
-                  <h2 className="text-xl font-bold text-white tracking-tight">{currentOrg.name}</h2>
-                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/40">
+                  <h2 className="text-xl font-bold text-[#1D1D1F] tracking-tight">{currentOrg.name}</h2>
+                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0071E3] border border-blue-200">
                     {currentOrg.type.toUpperCase()} · {currentOrg.status.toUpperCase()}
                   </span>
                 </div>
-                <p className="text-xs text-slate-300 flex items-center gap-2">
-                  <Users className="w-3.5 h-3.5 text-slate-400" />
-                  <span>Lead Recruiter: <strong className="text-white">{recruiterName}</strong></span>
-                  <span className="text-slate-600">·</span>
-                  <Mail className="w-3.5 h-3.5 text-slate-400" />
-                  <span className="font-mono text-slate-300">{recruiterEmail}</span>
+                <p className="text-xs text-[#333336] flex items-center gap-2">
+                  <Users className="w-3.5 h-3.5 text-[#6E6E73]" />
+                  <span>Lead Recruiter: <strong className="text-[#1D1D1F]">{recruiterName}</strong></span>
+                  <span className="text-[#6E6E73]">·</span>
+                  <Mail className="w-3.5 h-3.5 text-[#6E6E73]" />
+                  <span className="font-mono text-[#333336]">{recruiterEmail}</span>
                 </p>
-                <p className="text-xs text-slate-400">
-                  Subscription: <strong className="text-slate-200">{currentOrg.plan} Plan</strong> ({currentOrg.seatsUsed} / {currentOrg.seatsTotal} Recruiter Seats Active)
+                <p className="text-xs text-[#6E6E73]">
+                  Subscription: <strong className="text-[#1D1D1F]">{currentOrg.plan} Plan</strong> ({currentOrg.seatsUsed} / {currentOrg.seatsTotal} Recruiter Seats Active)
                 </p>
               </div>
             </div>
@@ -148,7 +148,7 @@ export default function EmployerProfilePage() {
             <div className="flex flex-col gap-2 self-start md:self-center shrink-0">
               <button
                 onClick={() => setIsEditing(!isEditing)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white transition-colors flex items-center justify-center gap-1.5"
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#F5F5F7] hover:bg-[#F5F5F7] text-[#1D1D1F] transition-colors flex items-center justify-center gap-1.5"
               >
                 <Edit3 className="w-3.5 h-3.5" />
                 <span>{isEditing ? "Close Form" : "Edit Recruiter Details"}</span>
@@ -159,59 +159,59 @@ export default function EmployerProfilePage() {
 
         {/* Edit Form */}
         {isEditing && (
-          <form onSubmit={handleSaveProfile} className="p-6 rounded-2xl bg-slate-900 border border-blue-500/40 shadow-xl space-y-4 animate-in fade-in">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Edit3 className="w-4 h-4 text-blue-400" />
+          <form onSubmit={handleSaveProfile} className="p-6 rounded-2xl bg-white border border-blue-200 shadow-sm space-y-4 animate-in fade-in">
+            <div className="flex items-center justify-between border-b border-[#E5E5EA] pb-3">
+              <h3 className="text-sm font-bold text-[#1D1D1F] flex items-center gap-2">
+                <Edit3 className="w-4 h-4 text-[#0071E3]" />
                 <span>Edit Recruiter & Workspace Settings</span>
               </h3>
-              <span className="text-xs text-slate-400">Updates profile display and organization identity</span>
+              <span className="text-xs text-[#6E6E73]">Updates profile display and organization identity</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="text-xs font-medium text-slate-400 block mb-1">Recruiter Full Name</label>
+                <label className="text-xs font-medium text-[#6E6E73] block mb-1">Recruiter Full Name</label>
                 <input
                   type="text"
                   value={recruiterName}
                   onChange={(e) => setRecruiterName(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
+                  className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl px-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                   required
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-slate-400 block mb-1">Corporate Email Address</label>
+                <label className="text-xs font-medium text-[#6E6E73] block mb-1">Corporate Email Address</label>
                 <input
                   type="email"
                   value={recruiterEmail}
                   onChange={(e) => setRecruiterEmail(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
+                  className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl px-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                   required
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-slate-400 block mb-1">Organization Display Name</label>
+                <label className="text-xs font-medium text-[#6E6E73] block mb-1">Organization Display Name</label>
                 <input
                   type="text"
                   value={orgName}
                   onChange={(e) => setOrgName(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
+                  className="w-full bg-[#F5F5F7] border border-[#E5E5EA] rounded-xl px-3 py-2 text-xs text-[#1D1D1F] focus:outline-none focus:border-[#0071E3]"
                   required
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#E5E5EA]">
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
-                className="px-4 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300"
+                className="px-4 py-1.5 rounded-xl text-xs font-medium bg-[#F5F5F7] hover:bg-[#F5F5F7] text-[#333336]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-5 py-1.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white flex items-center gap-1.5 shadow-md shadow-blue-950/50"
+                className="px-5 py-1.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white flex items-center gap-1.5 shadow-md"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>Save Employer Profile</span>
@@ -222,56 +222,56 @@ export default function EmployerProfilePage() {
 
         {/* 4 Analytics Metrics */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+          <div className="p-4 rounded-2xl bg-white border border-[#E5E5EA] flex items-center justify-between">
             <div>
-              <p className="text-[11px] text-slate-400 uppercase tracking-wider font-medium">Candidates Screened</p>
-              <div className="text-2xl font-black text-white mt-1">{totalScreened}</div>
-              <span className="text-[10px] text-slate-500">Across {jobs.length} Active JDs</span>
+              <p className="text-[11px] text-[#6E6E73] uppercase tracking-wider font-medium">Candidates Screened</p>
+              <div className="text-2xl font-black text-[#1D1D1F] mt-1">{totalScreened}</div>
+              <span className="text-[10px] text-[#6E6E73]">Across {jobs.length} Active JDs</span>
             </div>
-            <div className="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-400">
+            <div className="p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-[#0071E3]">
               <Users className="w-5 h-5" />
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+          <div className="p-4 rounded-2xl bg-white border border-[#E5E5EA] flex items-center justify-between">
             <div>
-              <p className="text-[11px] text-slate-400 uppercase tracking-wider font-medium">Hours Saved with AI</p>
-              <div className="text-2xl font-black text-emerald-400 mt-1">{hoursSaved}h</div>
-              <span className="text-[10px] text-slate-500">Auto-scoring & AST checks</span>
+              <p className="text-[11px] text-[#6E6E73] uppercase tracking-wider font-medium">Hours Saved with AI</p>
+              <div className="text-2xl font-black text-emerald-700 mt-1">{hoursSaved}h</div>
+              <span className="text-[10px] text-[#6E6E73]">Auto-scoring & AST checks</span>
             </div>
-            <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+            <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700">
               <Clock className="w-5 h-5" />
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+          <div className="p-4 rounded-2xl bg-white border border-[#E5E5EA] flex items-center justify-between">
             <div>
-              <p className="text-[11px] text-slate-400 uppercase tracking-wider font-medium">Bridgeable Converted</p>
-              <div className="text-2xl font-black text-purple-400 mt-1">{totalHired}</div>
-              <span className="text-[10px] text-slate-500">Post-Sprint Hire Rate: 84%</span>
+              <p className="text-[11px] text-[#6E6E73] uppercase tracking-wider font-medium">Bridgeable Converted</p>
+              <div className="text-2xl font-black text-[#0071E3] mt-1">{totalHired}</div>
+              <span className="text-[10px] text-[#6E6E73]">Post-Sprint Hire Rate: 84%</span>
             </div>
-            <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400">
+            <div className="p-2.5 rounded-xl bg-[#F5F5F7] border border-[#D2D2D7] text-[#0071E3]">
               <TrendingUp className="w-5 h-5" />
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+          <div className="p-4 rounded-2xl bg-white border border-[#E5E5EA] flex items-center justify-between">
             <div>
-              <p className="text-[11px] text-slate-400 uppercase tracking-wider font-medium">Screening Bias Shield</p>
-              <div className="text-sm font-bold text-white mt-1 flex items-center gap-1.5">
+              <p className="text-[11px] text-[#6E6E73] uppercase tracking-wider font-medium">Screening Bias Shield</p>
+              <div className="text-sm font-bold text-[#1D1D1F] mt-1 flex items-center gap-1.5">
                 {isAnonymizedScreening ? (
-                  <span className="text-amber-400 flex items-center gap-1">
+                  <span className="text-amber-700 flex items-center gap-1">
                     <EyeOff className="w-4 h-4" /> Blind Mode ON
                   </span>
                 ) : (
-                  <span className="text-slate-400 flex items-center gap-1">
+                  <span className="text-[#6E6E73] flex items-center gap-1">
                     <Eye className="w-4 h-4" /> Standard View
                   </span>
                 )}
               </div>
-              <span className="text-[10px] text-slate-500">E17 Anti-Bias Standard</span>
+              <span className="text-[10px] text-[#6E6E73]">E17 Anti-Bias Standard</span>
             </div>
-            <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400">
+            <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700">
               <ShieldCheck className="w-5 h-5" />
             </div>
           </div>
@@ -280,13 +280,13 @@ export default function EmployerProfilePage() {
         {/* Workspace Switcher & Screening Preferences */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Organization Switcher */}
-          <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
+          <div className="p-5 rounded-2xl bg-white border border-[#E5E5EA] space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-blue-400" />
+              <h3 className="text-sm font-bold text-[#1D1D1F] flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-[#0071E3]" />
                 <span>Multi-Tenant Workspaces ({organizations.length})</span>
               </h3>
-              <span className="text-[11px] text-slate-400">Switch corporate tenant context</span>
+              <span className="text-[11px] text-[#6E6E73]">Switch corporate tenant context</span>
             </div>
 
             <div className="space-y-2">
@@ -303,26 +303,26 @@ export default function EmployerProfilePage() {
                   }}
                   className={`w-full p-3.5 rounded-xl border text-left flex items-center justify-between transition-all ${
                     currentOrg.id === org.id
-                      ? "bg-blue-600/15 border-blue-500/50 shadow-sm"
-                      : "bg-slate-950 border-slate-800 hover:border-slate-700"
+                      ? "bg-blue-600/15 border-blue-200 shadow-sm"
+                      : "bg-[#F5F5F7] border-[#E5E5EA] hover:border-[#E5E5EA]"
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <span className="text-2xl">{org.logo}</span>
                     <div>
-                      <h4 className="text-xs font-bold text-white">{org.name}</h4>
-                      <p className="text-[10px] text-slate-400 capitalize">
+                      <h4 className="text-xs font-bold text-[#1D1D1F]">{org.name}</h4>
+                      <p className="text-[10px] text-[#6E6E73] capitalize">
                         {org.type} · {org.plan} Plan · {org.seatsUsed}/{org.seatsTotal} Seats
                       </p>
                     </div>
                   </div>
 
                   {currentOrg.id === org.id ? (
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/40">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-[#0071E3] border border-blue-200">
                       Active
                     </span>
                   ) : (
-                    <span className="text-xs text-slate-500 hover:text-white">Switch</span>
+                    <span className="text-xs text-[#6E6E73] hover:text-[#1D1D1F]">Switch</span>
                   )}
                 </button>
               ))}
@@ -330,20 +330,20 @@ export default function EmployerProfilePage() {
           </div>
 
           {/* Screening Policy & Pass Thresholds */}
-          <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
+          <div className="p-5 rounded-2xl bg-white border border-[#E5E5EA] space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Sliders className="w-4 h-4 text-purple-400" />
+              <h3 className="text-sm font-bold text-[#1D1D1F] flex items-center gap-2">
+                <Sliders className="w-4 h-4 text-[#0071E3]" />
                 <span>Screening Policies & AI Automation</span>
               </h3>
-              <span className="text-[11px] text-slate-400">Algorithmic Governance</span>
+              <span className="text-[11px] text-[#6E6E73]">Algorithmic Governance</span>
             </div>
 
             {/* Blind Screening Toggle */}
-            <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-4">
+            <div className="p-3.5 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA] flex items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-semibold text-white block">Blind Screening (Anti-Bias Mode)</span>
-                <p className="text-[11px] text-slate-400 mt-0.5">
+                <span className="text-xs font-semibold text-[#1D1D1F] block">Blind Screening (Anti-Bias Mode)</span>
+                <p className="text-[11px] text-[#6E6E73] mt-0.5">
                   Anonymizes candidate names, genders, and universities (e.g. &quot;Candidate #8492&quot;) to prevent demographic hiring bias.
                 </p>
               </div>
@@ -351,8 +351,8 @@ export default function EmployerProfilePage() {
                 onClick={() => setIsAnonymizedScreening(!isAnonymizedScreening)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors shrink-0 ${
                   isAnonymizedScreening
-                    ? "bg-amber-500/20 border-amber-500/40 text-amber-300"
-                    : "bg-slate-800 border-slate-700 text-slate-400 hover:text-white"
+                    ? "bg-amber-50 border-amber-200 text-amber-700"
+                    : "bg-[#F5F5F7] border-[#E5E5EA] text-[#6E6E73] hover:text-[#1D1D1F]"
                 }`}
               >
                 {isAnonymizedScreening ? "Enabled" : "Disabled"}
@@ -360,10 +360,10 @@ export default function EmployerProfilePage() {
             </div>
 
             {/* Pass Threshold Slider */}
-            <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+            <div className="p-3.5 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA] space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-white">Minimum Job-Ready Threshold</span>
-                <span className="font-mono text-purple-400 font-bold">{passThreshold}%</span>
+                <span className="font-semibold text-[#1D1D1F]">Minimum Job-Ready Threshold</span>
+                <span className="font-mono text-[#0071E3] font-bold">{passThreshold}%</span>
               </div>
               <input
                 type="range"
@@ -372,9 +372,9 @@ export default function EmployerProfilePage() {
                 step="1"
                 value={passThreshold}
                 onChange={(e) => setPassThreshold(Number(e.target.value))}
-                className="w-full accent-purple-500 h-1.5 bg-slate-800 rounded-lg cursor-pointer"
+                className="w-full accent-purple-500 h-1.5 bg-[#F5F5F7] rounded-lg cursor-pointer"
               />
-              <div className="flex items-center justify-between text-[10px] text-slate-500">
+              <div className="flex items-center justify-between text-[10px] text-[#6E6E73]">
                 <span>70% (High Volume Pipeline)</span>
                 <span>85% (Industry Standard)</span>
                 <span>95% (Elite Only)</span>
@@ -382,14 +382,14 @@ export default function EmployerProfilePage() {
             </div>
 
             {/* Micro-Sprint Dispatch Auto-Rule */}
-            <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-4">
+            <div className="p-3.5 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA] flex items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-semibold text-white block">Automated Gap Sprint Dispatch</span>
-                <p className="text-[11px] text-slate-400 mt-0.5">
+                <span className="text-xs font-semibold text-[#1D1D1F] block">Automated Gap Sprint Dispatch</span>
+                <p className="text-[11px] text-[#6E6E73] mt-0.5">
                   Automatically invite bridgeable candidates (70-84%) to 48-hour micro-assessments to close skill deficits.
                 </p>
               </div>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0">
+              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
                 Active
               </span>
             </div>

@@ -12,8 +12,7 @@ import {
   TrendingUp,
   Eye,
   Mail,
-  Sparkles,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 
 interface TalentRadarProps {
   candidates: Candidate[];
@@ -71,64 +70,63 @@ export default function TalentRadar({
     <div className="space-y-6">
       {/* Metrics Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-4 rounded-xl bg-gray-900 border border-gray-800">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5EA]">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-gray-400">Total Applicants</span>
+            <span className="text-xs text-[#6E6E73]">Total Applicants</span>
             <span className="w-2 h-2 rounded-full bg-blue-400" />
           </div>
-          <p className="text-2xl font-bold font-mono text-white mt-1">
-            {candidates.length} <span className="text-xs text-gray-400 font-sans font-normal">candidates</span>
+          <p className="text-2xl font-bold font-mono text-[#1D1D1F] mt-1">
+            {candidates.length} <span className="text-xs text-[#6E6E73] font-sans font-normal">candidates</span>
           </p>
-          <p className="text-xs text-gray-400 mt-1">Evaluated across all requirements</p>
+          <p className="text-xs text-[#6E6E73] mt-1">Evaluated across all requirements</p>
         </div>
 
-        <div className="p-4 rounded-xl bg-gray-900 border border-gray-800">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5EA]">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-gray-400">Job-Ready Tier (≥85%)</span>
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <span className="text-xs text-[#6E6E73]">Job-Ready Tier (≥85%)</span>
+            <ShieldCheck className="w-4 h-4 text-emerald-700" />
           </div>
-          <p className="text-2xl font-bold font-mono text-emerald-400 mt-1">
+          <p className="text-2xl font-bold font-mono text-emerald-700 mt-1">
             {jobReadyList.length}{" "}
-            <span className="text-xs text-gray-400 font-sans font-normal">
+            <span className="text-xs text-[#6E6E73] font-sans font-normal">
               ({Math.round((jobReadyList.length / (candidates.length || 1)) * 100)}%)
             </span>
           </p>
-          <p className="text-xs text-emerald-400/80 mt-1">High benchmark fit</p>
+          <p className="text-xs text-emerald-700 mt-1">High benchmark fit</p>
         </div>
 
-        <div className="p-4 rounded-xl bg-gray-900 border border-gray-800">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5EA]">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-amber-300">Bridgeable (60-84%)</span>
-            <Zap className="w-4 h-4 text-amber-400" />
+            <span className="text-xs text-amber-700">Bridgeable (60-84%)</span>
+            <Zap className="w-4 h-4 text-amber-700" />
           </div>
-          <p className="text-2xl font-bold font-mono text-amber-300 mt-1">
+          <p className="text-2xl font-bold font-mono text-amber-700 mt-1">
             {bridgeableList.length}{" "}
-            <span className="text-xs text-gray-400 font-sans font-normal">
+            <span className="text-xs text-[#6E6E73] font-sans font-normal">
               ({Math.round((bridgeableList.length / (candidates.length || 1)) * 100)}%)
             </span>
           </p>
-          <p className="text-xs text-amber-400/80 mt-1 flex items-center gap-1">
+          <p className="text-xs text-amber-700 mt-1 flex items-center gap-1">
             <TrendingUp className="w-3 h-3" /> Missing 1-2 skills only
           </p>
         </div>
 
-        <div className="p-4 rounded-xl bg-gray-900 border border-gray-800">
+        <div className="p-4 rounded-xl bg-white border border-[#E5E5EA]">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-gray-400">Est. Recruiter Time Saved</span>
-            <Sparkles className="w-4 h-4 text-blue-400" />
-          </div>
-          <p className="text-2xl font-bold font-mono text-blue-400 mt-1">
-            42.5 <span className="text-xs text-gray-400 font-sans font-normal">hrs</span>
+            <span className="text-xs text-[#6E6E73]">Est. Recruiter Time Saved</span>
+            </div>
+          <p className="text-2xl font-bold font-mono text-[#0071E3] mt-1">
+            42.5 <span className="text-xs text-[#6E6E73] font-sans font-normal">hrs</span>
           </p>
-          <p className="text-xs text-gray-400 mt-1">Automated skill verification</p>
+          <p className="text-xs text-[#6E6E73] mt-1">Automated skill verification</p>
         </div>
       </div>
 
       {/* Filter and Radar Controls */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 rounded-xl bg-gray-900 border border-gray-800">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 rounded-xl bg-white border border-[#E5E5EA]">
         <div className="flex items-center gap-2">
-          <Filter className="w-4 h-4 text-gray-400" />
-          <span className="text-xs uppercase font-medium tracking-wider text-gray-300">
+          <Filter className="w-4 h-4 text-[#6E6E73]" />
+          <span className="text-xs uppercase font-medium tracking-wider text-[#333336]">
             Readiness Tiers:
           </span>
         </div>
@@ -139,8 +137,8 @@ export default function TalentRadar({
               onClick={() => setSelectedTier("all")}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                 selectedTier === "all"
-                  ? "bg-gray-800 text-white border border-gray-700"
-                  : "bg-gray-950 text-gray-400 hover:text-gray-200 border border-gray-800"
+                  ? "bg-[#1D1D1F] text-white border border-[#1D1D1F]"
+                  : "bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F] border border-[#E5E5EA]"
               }`}
             >
               All Applicants ({candidates.length})
@@ -149,8 +147,8 @@ export default function TalentRadar({
               onClick={() => setSelectedTier("job_ready")}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                 selectedTier === "job_ready"
-                  ? "bg-emerald-950 text-emerald-300 border border-emerald-800"
-                  : "bg-gray-950 text-gray-400 hover:text-emerald-300 border border-gray-800"
+                  ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                  : "bg-[#F5F5F7] text-[#6E6E73] hover:text-emerald-700 border border-[#E5E5EA]"
               }`}
             >
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
@@ -160,20 +158,20 @@ export default function TalentRadar({
               onClick={() => setSelectedTier("bridgeable_only")}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                 selectedTier === "bridgeable_only"
-                  ? "bg-amber-950 text-amber-200 border border-amber-800"
-                  : "bg-gray-950 text-amber-400 hover:text-amber-200 border border-gray-800"
+                  ? "bg-amber-50 text-amber-700 border border-amber-200"
+                  : "bg-[#F5F5F7] text-amber-700 hover:text-amber-700 border border-[#E5E5EA]"
               }`}
               title="Candidates missing 1-2 skills only"
             >
-              <Zap className="w-3.5 h-3.5 text-amber-400" />
+              <Zap className="w-3.5 h-3.5 text-amber-700" />
               <span>Bridgeable ({bridgeableList.length})</span>
             </button>
             <button
               onClick={() => setSelectedTier("mismatch")}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                 selectedTier === "mismatch"
-                  ? "bg-red-950 text-red-300 border border-red-800"
-                  : "bg-gray-950 text-gray-400 hover:text-gray-200 border border-gray-800"
+                  ? "bg-red-50 text-red-700 border border-red-200"
+                  : "bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F] border border-[#E5E5EA]"
               }`}
             >
               <span className="w-2 h-2 rounded-full bg-red-400" />
@@ -181,7 +179,7 @@ export default function TalentRadar({
             </button>
           </div>
 
-          <div className="h-5 w-px bg-gray-800 hidden sm:block" />
+          <div className="h-5 w-px bg-[#F5F5F7] hidden sm:block" />
 
           {/* Blind DEI / Merit-First Screening Toggle */}
           <button
@@ -189,20 +187,20 @@ export default function TalentRadar({
             onClick={handleToggleBlindScreening}
             className={`cursor-pointer transition-colors flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium ${
               isAnonymizedScreening
-                ? "bg-cyan-950/80 border border-cyan-500/60 text-cyan-300"
-                : "bg-gray-950 border border-gray-800 text-gray-400 hover:text-white"
+                ? "bg-sky-50 border border-sky-200 text-sky-700"
+                : "bg-[#F5F5F7] border border-[#E5E5EA] text-[#6E6E73] hover:text-[#1D1D1F]"
             }`}
             title="Toggle Blind DEI / Merit-First Candidate Evaluation"
           >
             {isAnonymizedScreening ? (
               <>
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <Shield className="w-3.5 h-3.5 text-cyan-400" />
+                <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                <Shield className="w-3.5 h-3.5 text-sky-700" />
                 <span>Blind Merit Screening: ACTIVE</span>
               </>
             ) : (
               <>
-                <Eye className="w-3.5 h-3.5 text-gray-400" />
+                <Eye className="w-3.5 h-3.5 text-[#6E6E73]" />
                 <span>Blind Merit Screening: OFF</span>
               </>
             )}
@@ -212,12 +210,12 @@ export default function TalentRadar({
 
       {/* Contextual Explanatory Banner (When Active) */}
       {isAnonymizedScreening && (
-        <div className="p-4 rounded-xl border border-cyan-800/80 bg-cyan-950/20 flex items-center gap-3.5 text-xs text-cyan-200">
-          <div className="w-8 h-8 rounded-lg bg-cyan-950 border border-cyan-800 flex items-center justify-center text-cyan-400 shrink-0">
+        <div className="p-4 rounded-xl border border-sky-200 bg-sky-50 flex items-center gap-3.5 text-xs text-sky-700">
+          <div className="w-8 h-8 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-700 shrink-0">
             <Shield className="w-4 h-4" />
           </div>
           <p className="leading-relaxed">
-            <strong className="text-cyan-300 font-semibold">Blind Merit Mode Active:</strong> Institutional pedigree and demographic identifiers are hidden. Candidate ranking is driven purely by demonstrated skills and verified proof-of-work badges.
+            <strong className="text-sky-700 font-semibold">Blind Merit Mode Active:</strong> Institutional pedigree and demographic identifiers are hidden. Candidate ranking is driven purely by demonstrated skills and verified proof-of-work badges.
           </p>
         </div>
       )}
@@ -237,12 +235,12 @@ export default function TalentRadar({
           return (
             <div
               key={candidate.id}
-              className={`p-5 rounded-xl bg-gray-900 border transition-colors flex flex-col justify-between ${
+              className={`p-5 rounded-xl bg-white border transition-colors flex flex-col justify-between ${
                 isJobReady
-                  ? "border-gray-800 hover:border-emerald-800"
+                  ? "border-[#E5E5EA] hover:border-emerald-200"
                   : isBridgeable
-                  ? "border-gray-800 hover:border-amber-800"
-                  : "border-gray-800"
+                  ? "border-[#E5E5EA] hover:border-amber-200"
+                  : "border-[#E5E5EA]"
               }`}
             >
               <div>
@@ -250,22 +248,22 @@ export default function TalentRadar({
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-3">
                     {isAnonymizedScreening ? (
-                      <div className="w-10 h-10 rounded-lg bg-gray-800 border border-gray-700 flex items-center justify-center shrink-0">
-                        <Shield className="w-5 h-5 text-gray-400" />
+                      <div className="w-10 h-10 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA] flex items-center justify-center shrink-0">
+                        <Shield className="w-5 h-5 text-[#6E6E73]" />
                       </div>
                     ) : (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img
                         src={candidate.avatarUrl}
                         alt={candidate.fullName}
-                        className="w-10 h-10 rounded-lg object-cover border border-gray-700 shrink-0"
+                        className="w-10 h-10 rounded-lg object-cover border border-[#E5E5EA] shrink-0"
                       />
                     )}
                     <div>
-                      <h4 className="text-sm font-semibold text-white">
+                      <h4 className="text-sm font-semibold text-[#1D1D1F]">
                         {displayName}
                       </h4>
-                      <p className="text-xs text-gray-400 truncate max-w-[170px]">
+                      <p className="text-xs text-[#6E6E73] truncate max-w-[170px]">
                         {displayCollege}
                       </p>
                     </div>
@@ -275,10 +273,10 @@ export default function TalentRadar({
                     <span
                       className={`text-lg font-bold font-mono ${
                         isJobReady
-                          ? "text-emerald-400"
+                          ? "text-emerald-700"
                           : isBridgeable
-                          ? "text-amber-400"
-                          : "text-red-400"
+                          ? "text-amber-700"
+                          : "text-red-700"
                       }`}
                     >
                       {candidate.readinessScore}%
@@ -286,10 +284,10 @@ export default function TalentRadar({
                     <span
                       className={`block text-[10px] font-mono uppercase px-1.5 py-0.5 rounded font-medium border ${
                         isJobReady
-                          ? "bg-emerald-950 text-emerald-400 border-emerald-800"
+                          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                           : isBridgeable
-                          ? "bg-amber-950 text-amber-400 border-amber-800"
-                          : "bg-red-950 text-red-400 border-red-800"
+                          ? "bg-amber-50 text-amber-700 border-amber-200"
+                          : "bg-red-50 text-red-700 border-red-200"
                       }`}
                     >
                       {candidate.currentTier.replace("_", "-")}
@@ -299,11 +297,11 @@ export default function TalentRadar({
 
                 {/* Readiness Progress Bar */}
                 <div className="mt-4">
-                  <div className="flex items-center justify-between text-xs text-gray-400 mb-1">
+                  <div className="flex items-center justify-between text-xs text-[#6E6E73] mb-1">
                     <span>Readiness Match</span>
                     <span>Target: 85%</span>
                   </div>
-                  <div className="w-full h-1.5 rounded-full bg-gray-800 overflow-hidden">
+                  <div className="w-full h-1.5 rounded-full bg-[#F5F5F7] overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all duration-500 ${
                         isJobReady
@@ -319,7 +317,7 @@ export default function TalentRadar({
 
                 {/* Verified Credentials Pills */}
                 <div className="mt-3.5 space-y-1.5">
-                  <span className="text-[10px] uppercase font-medium text-gray-400 block">
+                  <span className="text-[10px] uppercase font-medium text-[#6E6E73] block">
                     Verified Proofs ({candidate.credentials.length})
                   </span>
                   <div className="flex flex-wrap gap-1.5">
@@ -330,16 +328,16 @@ export default function TalentRadar({
                           <button
                             key={cred.hash}
                             onClick={() => onAuditCredential(cred, candidate)}
-                            className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-gray-950 text-blue-300 border border-gray-800 hover:border-gray-700 text-xs transition-colors"
+                            className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#F5F5F7] text-[#0071E3] border border-[#E5E5EA] hover:border-[#E5E5EA] text-xs transition-colors"
                             title="Click to inspect verification proof"
                           >
-                            <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
-                            <span>✔ {cred.skillName.split(" ")[0]} ({tier})</span>
+                            <ShieldCheck className="w-3.5 h-3.5 text-[#0071E3]" />
+                            <span>{cred.skillName.split(" ")[0]} ({tier})</span>
                           </button>
                         );
                       })
                     ) : (
-                      <span className="text-xs text-gray-500 italic">
+                      <span className="text-xs text-[#6E6E73] italic">
                         No verified proofs yet
                       </span>
                     )}
@@ -348,15 +346,15 @@ export default function TalentRadar({
 
                 {/* Missing Skills */}
                 {candidate.missingCompetencies.length > 0 && (
-                  <div className="mt-3 p-2.5 rounded-lg bg-gray-950 border border-gray-800">
-                    <span className="text-[10px] uppercase text-amber-400 font-medium block mb-1">
+                  <div className="mt-3 p-2.5 rounded-lg bg-[#F5F5F7] border border-[#E5E5EA]">
+                    <span className="text-[10px] uppercase text-amber-700 font-medium block mb-1">
                       Missing {candidate.missingCompetencies.length} Skill
                     </span>
                     <div className="flex flex-wrap gap-1.5 mt-1">
                       {candidate.missingCompetencies.map((skill, idx) => (
                         <span
                           key={idx}
-                          className="px-2 py-0.5 rounded bg-gray-900 border border-gray-800 text-amber-300 text-xs"
+                          className="px-2 py-0.5 rounded bg-white border border-[#E5E5EA] text-amber-700 text-xs"
                         >
                           {skill}
                         </span>
@@ -367,11 +365,11 @@ export default function TalentRadar({
 
                 {/* In-Flight Gap Sprint Status */}
                 {candidate.sprintAssigned?.status === "pending" && (
-                  <div className="mt-2.5 p-2 rounded-lg bg-amber-950/20 border border-amber-800/60 flex items-center justify-between">
-                    <span className="text-xs text-amber-300 flex items-center gap-1.5 truncate">
-                      <Zap className="w-3.5 h-3.5 text-amber-400 shrink-0" /> Sprint Active: {candidate.sprintAssigned.skillName}
+                  <div className="mt-2.5 p-2 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-between">
+                    <span className="text-xs text-amber-700 flex items-center gap-1.5 truncate">
+                      <Zap className="w-3.5 h-3.5 text-amber-700 shrink-0" /> Sprint Active: {candidate.sprintAssigned.skillName}
                     </span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-950 text-amber-400 border border-amber-800 shrink-0">
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 shrink-0">
                       Dispatched
                     </span>
                   </div>
@@ -379,12 +377,12 @@ export default function TalentRadar({
               </div>
 
               {/* Card Actions */}
-              <div className="mt-4 pt-3 border-t border-gray-800 flex flex-wrap items-center justify-between gap-2">
+              <div className="mt-4 pt-3 border-t border-[#E5E5EA] flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
                   {candidate.credentials.length > 0 ? (
                     <button
                       onClick={() => onAuditCredential(candidate.credentials[0], candidate)}
-                      className="flex items-center gap-1 px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-750 text-gray-200 border border-gray-700 text-xs transition-colors"
+                      className="flex items-center gap-1 px-2.5 py-1 rounded bg-[#F5F5F7] hover:bg-gray-750 text-[#1D1D1F] border border-[#E5E5EA] text-xs transition-colors"
                       title="Inspect proof audit"
                     >
                       <span>Audit Proof</span>
@@ -392,7 +390,7 @@ export default function TalentRadar({
                   ) : (
                     <button
                       onClick={() => onSelectCandidate(candidate)}
-                      className="text-xs text-gray-400 hover:text-white font-medium flex items-center gap-1 transition-colors"
+                      className="text-xs text-[#6E6E73] hover:text-[#1D1D1F] font-medium flex items-center gap-1 transition-colors"
                     >
                       View Profile <ArrowRight className="w-3 h-3" />
                     </button>
@@ -404,13 +402,13 @@ export default function TalentRadar({
                     }}
                     className={`flex items-center gap-1 px-2.5 py-1 rounded text-xs font-medium transition-colors border ${
                       candidate.pipelineStatus === "shortlisted"
-                        ? "bg-purple-950 text-purple-300 border-purple-800"
-                        : "bg-gray-950 hover:bg-gray-800 text-gray-300 border-gray-800"
+                        ? "bg-[#F5F5F7] text-[#0071E3] border-[#D2D2D7]"
+                        : "bg-[#F5F5F7] hover:bg-[#F5F5F7] text-[#333336] border-[#E5E5EA]"
                     }`}
                     title="Shortlist candidate"
                   >
                     <Mail className="w-3 h-3" />
-                    <span>{candidate.pipelineStatus === "shortlisted" ? "Shortlisted ✓" : "Shortlist"}</span>
+                    <span>{candidate.pipelineStatus === "shortlisted" ? "Shortlisted Done" : "Shortlist"}</span>
                   </button>
                 </div>
 
@@ -428,13 +426,12 @@ export default function TalentRadar({
                       className="flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium transition-colors"
                       title="Simulate candidate passing challenge"
                     >
-                      <Sparkles className="w-3 h-3" />
                       <span>Simulate Pass</span>
                     </button>
                   </div>
                 ) : candidate.sprintAssigned?.status === "passed" ? (
-                  <span className="text-xs text-emerald-400 font-medium flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Gap Closed
+                  <span className="text-xs text-emerald-700 font-medium flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" /> Gap Closed
                   </span>
                 ) : isBridgeable ? (
                   <button
@@ -452,7 +449,7 @@ export default function TalentRadar({
                     <span>Dispatch Sprint</span>
                   </button>
                 ) : isJobReady ? (
-                  <span className="text-xs text-emerald-400 font-medium flex items-center gap-1">
+                  <span className="text-xs text-emerald-700 font-medium flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5" /> High Readiness
                   </span>
                 ) : null}

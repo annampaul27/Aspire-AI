@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { CollaboratorPresence, PipelineStageEvent } from "@/types";
 import { useStore } from "@/lib/store";
-import { getAuthToken } from "@/lib/api/client";
+import { getAuthToken, WS_BASE_URL } from "@/lib/api/client";
 
 export interface UseCollaborationSocketOptions {
   orgId?: string;
@@ -39,9 +39,7 @@ export function useCollaborationSocket({
     }
 
     const token = getAuthToken();
-    const wsProtocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-    const host = process.env.NEXT_PUBLIC_WS_URL || "localhost:8000";
-    const wsUrl = `${wsProtocol}//${host}/ws/hiring/${orgId}${token ? `?token=${encodeURIComponent(token)}` : ""}`;
+    const wsUrl = `${WS_BASE_URL}/ws/hiring/${orgId}${token ? `?token=${encodeURIComponent(token)}` : ""}`;
 
     try {
       const ws = new WebSocket(wsUrl);
@@ -94,7 +92,7 @@ export function useCollaborationSocket({
 
                 addToast({
                   type: "info",
-                  title: `🔄 Real-Time Pipeline Update`,
+                  title: `Real-Time Pipeline Update`,
                   message: `${data.changed_by?.name || "A team member"} moved ${data.candidate_name || "candidate"} to ${data.to_stage.toUpperCase()}.`,
                 });
               }
@@ -117,7 +115,7 @@ export function useCollaborationSocket({
               }
               addToast({
                 type: "info",
-                title: `💬 New Recruiter Note`,
+                title: `New Recruiter Note`,
                 message: `${data.author_name || "A recruiter"} posted a private candidate note.`,
               });
               break;

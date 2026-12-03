@@ -72,7 +72,7 @@ app.add_middleware(MetricsMiddleware)
 # Configure CORS Middleware for Next.js frontend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Allows all local origins during development
+    allow_origins=settings.BACKEND_CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

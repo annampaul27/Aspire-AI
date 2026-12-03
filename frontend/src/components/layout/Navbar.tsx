@@ -72,7 +72,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full bg-[#FBFBFD]/90 backdrop-blur-md border-b border-[#E5E5EA] transition-colors">
+      <header className="sticky top-0 z-40 w-full bg-[#FBFBFD]/90 border-b border-[#E5E5EA] transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-13">
             {/* Left: Brand Identity */}
@@ -189,7 +189,7 @@ export default function Navbar() {
                           }`}
                         >
                           <span className="truncate">{org.name}</span>
-                          {currentOrg?.id === org.id && <span>✓</span>}
+                          {currentOrg?.id === org.id && <span>Done</span>}
                         </button>
                       ))}
                     </div>

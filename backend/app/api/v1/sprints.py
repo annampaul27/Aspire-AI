@@ -2,10 +2,11 @@ import uuid
 import json
 import hashlib
 from datetime import datetime, timezone
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException, status
 from typing import Any
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.models.sprints import (
     SprintDispatchRequest,
     SprintDispatchResponse,
@@ -25,6 +26,47 @@ def canonicalize_json(data: dict) -> str:
 def compute_sha256(canonical_payload: str) -> str:
     """Deterministic cryptographic SHA-256 hash generator."""
     return hashlib.sha256(canonical_payload.encode("utf-8")).hexdigest()
+
+@router.get("/verify/{credential_hash}", response_model=dict[str, Any])
+async def verify_credential_by_hash(
+    credential_hash: str,
+    db: Session = Depends(get_db),
+):
+    """
+    Zero-auth public cryptographic verification lookup (NF3):
+    Fetches persisted VerifiedCredential from relational ledger and checks SHA-256 integrity.
+    """
+    normalized = credential_hash.strip().lower()
+    cred = (
+        db.query(VerifiedCredential)
+        .filter(VerifiedCredential.credential_hash == normalized)
+        .first()
+    )
+    if not cred:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Credential hash not found in the verified ledger.",
+        )
+
+    candidate = db.query(User).filter(User.id == cred.candidate_id).first()
+    recomputed = compute_sha256(cred.canonical_payload)
+    is_valid = recomputed.lower() == cred.credential_hash.lower()
+
+    return {
+        "hash": cred.credential_hash,
+        "candidate_id": cred.candidate_id,
+        "candidate_name": candidate.full_name if candidate else "Verified Candidate",
+        "skill_id": cred.skill_id,
+        "skill_name": cred.skill_name,
+        "score": cred.score,
+        "passed_questions": cred.passed_questions,
+        "total_questions": cred.total_questions,
+        "issued_at": cred.issued_at.isoformat() if cred.issued_at else "",
+        "issuer_org": "Aspire AI Verification Engine",
+        "canonical_payload": cred.canonical_payload,
+        "verification_url": cred.verification_url,
+        "is_valid": is_valid,
+    }
 
 @router.get("/active", response_model=list[dict[str, Any]])
 async def get_active_sprints(
@@ -71,7 +113,8 @@ async def dispatch_gap_sprint(
     now_dt = datetime.now(timezone.utc)
     now_iso = now_dt.isoformat()
     
-    invite_url = f"http://localhost:3000/student?sprint={req.skill_id}&disp={dispatch_id}"
+    frontend_base = settings.FRONTEND_URL.rstrip("/")
+    invite_url = f"{frontend_base}/student?sprint={req.skill_id}&disp={dispatch_id}"
     
     new_sprint = DispatchedSprint(
         dispatch_id=dispatch_id,
@@ -137,7 +180,7 @@ async def complete_gap_sprint(
         }
         canonical_str = canonicalize_json(canonical_obj)
         hash_hex = compute_sha256(canonical_str)
-        verification_url = f"http://localhost:3000/verify/{hash_hex}"
+        verification_url = f"{settings.FRONTEND_URL.rstrip('/')}/verify/{hash_hex}"
 
         # 2. Deficit Resistance Model Boost (E3, E4, E9)
         previous_score = 78

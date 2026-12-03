@@ -83,5 +83,37 @@ def test_complete_gap_sprint_and_realtime_liquidity():
     assert data["elevated_on_radar"] is True
     assert "JOB-READY" in data["liquidity_message"]
 
+
+def test_verify_minted_credential_public_lookup():
+    """Verify public zero-auth GET /api/v1/sprints/verify/{hash} returns persisted ledger record."""
+    headers = get_employer_auth_headers()
+    payload = {
+        "candidate_id": "cand-1",
+        "candidate_name": "Aditya Verma",
+        "candidate_email": "aditya.verma@example.com",
+        "skill_id": "fastapi_async",
+        "skill_name": "FastAPI Async Architecture",
+        "score": 96,
+        "passed_questions": 3,
+        "total_questions": 3,
+    }
+    mint_res = client.post("/api/v1/sprints/complete", json=payload, headers=headers)
+    assert mint_res.status_code == 200
+    cred_hash = mint_res.json()["credential_hash"]
+
+    verify_res = client.get(f"/api/v1/sprints/verify/{cred_hash}")
+    assert verify_res.status_code == 200
+    v_data = verify_res.json()
+    assert v_data["hash"] == cred_hash
+    assert v_data["is_valid"] is True
+    assert v_data["skill_name"] == "FastAPI Async Architecture"
+    assert v_data["score"] == 96
+
+
+def test_verify_unknown_credential_returns_404():
+    """Verify unknown credential hash returns HTTP 404 rather than fabricated data."""
+    res = client.get("/api/v1/sprints/verify/" + ("0" * 64))
+    assert res.status_code == 404
+
 if __name__ == "__main__":
     pytest.main(["-v", "test_sprints_suite.py"])

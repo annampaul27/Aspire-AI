@@ -2,16 +2,16 @@
 
 import React, { useState } from "react";
 import { useStore } from "@/lib/store";
+import { API_BASE_URL, fetchWithTimeout } from "@/lib/api/client";
 import {
   Compass,
   Clock,
   ShieldCheck,
   Zap,
   RefreshCw,
-  Sparkles,
   BookOpen,
   Layers,
-} from "lucide-react";
+} from "@/components/icons/Icons";
 
 interface RoadmapPhase {
   phase: number;
@@ -98,7 +98,7 @@ export default function ReadinessRoadmap({ onLaunchSprint }: ReadinessRoadmapPro
 
   const handleRefreshFit = async () => {
     try {
-      const res = await fetch("http://localhost:8000/api/v1/fit-scores", {
+      const res = await fetchWithTimeout(`${API_BASE_URL}/fit-scores`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -148,7 +148,7 @@ export default function ReadinessRoadmap({ onLaunchSprint }: ReadinessRoadmapPro
         .filter((s) => !s.isCompleted)
         .map((s) => s.skill.name);
 
-      const res = await fetch("http://localhost:8000/api/v1/roadmaps/generate", {
+      const res = await fetchWithTimeout(`${API_BASE_URL}/roadmaps/generate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -210,7 +210,6 @@ export default function ReadinessRoadmap({ onLaunchSprint }: ReadinessRoadmapPro
               disabled={isGeneratingRoadmap}
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0071E3] hover:bg-[#0077ED] text-xs font-semibold text-white transition-colors disabled:opacity-50"
             >
-              <Sparkles className={`w-3.5 h-3.5 ${isGeneratingRoadmap ? "animate-spin" : ""}`} />
               <span>{isGeneratingRoadmap ? "Synthesizing..." : "Generate Dynamic AI Curriculum"}</span>
             </button>
             <button
@@ -266,7 +265,6 @@ export default function ReadinessRoadmap({ onLaunchSprint }: ReadinessRoadmapPro
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E5E5EA]">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <Sparkles className="w-4 h-4 text-[#0071E3]" />
                 <span className="text-xs uppercase text-[#0071E3] font-semibold tracking-wider">
                   AI Dynamic Course Catalog Curriculum
                 </span>
@@ -393,7 +391,7 @@ export default function ReadinessRoadmap({ onLaunchSprint }: ReadinessRoadmapPro
                         : "bg-[#1D1D1F] text-white"
                     }`}
                   >
-                    {step.isCompleted ? "✓" : idx + 1}
+                    {step.isCompleted ? "Done" : idx + 1}
                   </div>
                   <div>
                     <div className="flex items-center gap-2">

@@ -165,7 +165,7 @@ export async function runDeepGitHubAudit(
       verifiedInGithub: !isAarav,
       status: isAarav ? ("discrepancy" as const) : ("verified" as const),
       evidence: isAarav
-        ? "⚠️ DISCREPANCY: Claimed 'Docker Production Orchestration' on resume, but only 1 skeleton Dockerfile found across 14 public repositories with 0 docker-compose or multi-stage builds."
+        ? "DISCREPANCY: Claimed 'Docker Production Orchestration' on resume, but only 1 skeleton Dockerfile found across 14 public repositories with 0 docker-compose or multi-stage builds."
         : "Verified: Multi-stage Dockerfiles and automated CI image tagging found in repositories.",
     },
     {

@@ -166,27 +166,23 @@ export default function HomePage() {
             <div className="space-y-4">
               <div className="flex items-center justify-between text-[#6E6E73] border-b border-[#F5F5F7] pb-2 font-sans text-xs">
                 <span>canonical_payload.json</span>
-                <span className="text-[#0071E3] font-mono">Format: RFC 8785 Canonical JSON</span>
+                <span className="text-[#0071E3] font-mono">Simulated Sample Preview</span>
               </div>
               <pre className="text-[#1D1D1F] leading-relaxed overflow-x-auto p-4 bg-[#F5F5F7] rounded-xl">
 {`{
-  "authority": "Aspire AI Institutional Ledger",
-  "candidate_identifier": "usr_99f2a08",
-  "certificate_id": "CERT-2026-SQL-9482",
-  "evaluation_context": {
-    "engine": "PostgreSQL Query Optimization",
-    "execution_time_ms": 4.8,
-    "memory_footprint_mb": 18.2,
-    "percentile": 96.4,
-    "score": 94.2
-  },
-  "issued_timestamp_utc": "2026-10-18T10:00:00Z",
-  "key_fingerprint": "SHA256:4d80a1c1d8c11e69fe90264b38bfd2e6",
-  "tamper_digest": "${defaultHash}"
+  "authority": "Aspire AI Verification Engine",
+  "candidateId": "cand-1",
+  "candidateEmail": "candidate@example.com",
+  "issuedAt": "2026-10-18T10:00:00Z",
+  "passedQuestions": 3,
+  "score": 94,
+  "skillId": "postgres_optimization",
+  "totalQuestions": 3,
+  "sampleDigest": "${defaultHash}"
 }`}
               </pre>
               <p className="font-sans text-xs text-[#6E6E73] pt-2">
-                This canonical string produces an identical SHA-256 hash across Python, Node.js, Go, or Rust runtimes.
+                Sorted-key canonical JSON produces an identical SHA-256 digest across Python (`hashlib`) and browser Web Crypto (`crypto.subtle`) runtimes.
               </p>
             </div>
           )}
@@ -194,29 +190,29 @@ export default function HomePage() {
           {activeTab === "verification" && (
             <div className="space-y-4">
               <div className="flex items-center justify-between text-[#6E6E73] border-b border-[#F5F5F7] pb-2 font-sans text-xs">
-                <span>Ledger Audit Status</span>
+                <span>Ledger Audit Status (Simulated Preview)</span>
                 <span className="inline-flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full font-medium">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-                  Cryptographically Intact
+                  SHA-256 Digest Matched
                 </span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-sans text-xs">
                 <div className="p-4 rounded-xl bg-[#F5F5F7] space-y-2">
                   <span className="text-[#6E6E73] font-medium block">Digest Consistency</span>
                   <p className="text-[#1D1D1F]">
-                    Computed SHA-256 over raw payload matches the certified blockchain ledger entry exactly.
+                    Computed SHA-256 over the canonical JSON payload matches the record stored in the SQLAlchemy relational ledger.
                   </p>
                   <span className="font-mono text-[11px] text-[#0071E3] break-all block">
                     {defaultHash}
                   </span>
                 </div>
                 <div className="p-4 rounded-xl bg-[#F5F5F7] space-y-2">
-                  <span className="text-[#6E6E73] font-medium block">Key Revocation Status</span>
+                  <span className="text-[#6E6E73] font-medium block">Audit Telemetry</span>
                   <p className="text-[#1D1D1F]">
-                    Signing authority certificate active. Zero revocation markers reported by CRL or OCSP responders.
+                    Records deterministic pass score, proctored tab-blur count, and timestamp in `verified_credentials` for instant recruiter verification.
                   </p>
                   <span className="text-emerald-700 font-semibold block">
-                    Valid through December 2027
+                    Zero external lookup fees
                   </span>
                 </div>
               </div>
@@ -226,39 +222,33 @@ export default function HomePage() {
           {activeTab === "sandbox" && (
             <div className="space-y-4">
               <div className="flex items-center justify-between text-[#6E6E73] border-b border-[#F5F5F7] pb-2 font-sans text-xs">
-                <span>Containerized gVisor Sandbox</span>
-                <span className="text-[#1D1D1F] font-mono">Status: Terminated cleanly (0)</span>
+                <span>Isolated Sandbox Execution (Simulated Output Preview)</span>
+                <span className="text-[#1D1D1F] font-mono">Exit Code: 0</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-sans text-xs">
                 <div className="p-3 bg-[#F5F5F7] rounded-xl">
-                  <span className="text-[#6E6E73] text-[11px] block">CPU Budget</span>
-                  <span className="text-lg font-semibold text-[#1D1D1F]">2.0 vCPU</span>
-                  <span className="text-[11px] text-emerald-700 block">Peak 18%</span>
+                  <span className="text-[#6E6E73] text-[11px] block">Execution Guard</span>
+                  <span className="text-lg font-semibold text-[#1D1D1F]">3.0s Timeout</span>
+                  <span className="text-[11px] text-emerald-700 block">AST Pre-Flight Active</span>
                 </div>
                 <div className="p-3 bg-[#F5F5F7] rounded-xl">
-                  <span className="text-[#6E6E73] text-[11px] block">Memory Floor</span>
-                  <span className="text-lg font-semibold text-[#1D1D1F]">512 MB</span>
-                  <span className="text-[11px] text-[#6E6E73] block">Allocated 18.2 MB</span>
+                  <span className="text-[#6E6E73] text-[11px] block">SQL Dataset Benchmark</span>
+                  <span className="text-lg font-semibold text-[#1D1D1F]">50,000 Rows</span>
+                  <span className="text-[11px] text-[#6E6E73] block">Ephemeral SQLite</span>
                 </div>
                 <div className="p-3 bg-[#F5F5F7] rounded-xl">
-                  <span className="text-[#6E6E73] text-[11px] block">Network Egress</span>
-                  <span className="text-lg font-semibold text-[#1D1D1F]">Isolated</span>
-                  <span className="text-[11px] text-emerald-700 block">0 Bytes transmitted</span>
+                  <span className="text-[#6E6E73] text-[11px] block">AST Security Filter</span>
+                  <span className="text-lg font-semibold text-[#1D1D1F]">Strict Blocklist</span>
+                  <span className="text-[11px] text-emerald-700 block">Blocks os, sys, eval, exec</span>
                 </div>
               </div>
               <pre className="text-[#1D1D1F] text-[11px] leading-relaxed overflow-x-auto p-4 bg-[#F5F5F7] rounded-xl">
-{`EXPLAIN ANALYZE
-SELECT candidate_id, score, percentile_rank
-FROM skill_assessments
-WHERE tenant_id = 'org_c8f92' AND verified = true
-ORDER BY score DESC LIMIT 10;
+{`EXPLAIN QUERY PLAN
+SELECT * FROM users WHERE email = 'alice@example.com';
 
-Execution Plan:
--> Limit (cost=0.42..18.40 rows=10 width=48) (actual time=0.038..0.045 rows=10 loops=1)
-   -> Index Scan Backward using idx_assessments_score on skill_assessments
-      Filter: (verified AND (tenant_id = 'org_c8f92'::text))
-Planning Time: 0.082 ms
-Execution Time: 0.061 ms`}
+Query Plan Output (Sample):
+|-- SEARCH users USING INDEX idx_users_email (email=?)
+Baseline Table Scan: ~42.5 ms -> Indexed Lookup: ~0.21 ms`}
               </pre>
             </div>
           )}
@@ -315,7 +305,7 @@ Execution Time: 0.061 ms`}
           <div className="rounded-2xl bg-[#F5F5F7] border border-[#E5E5EA] p-6 space-y-5">
             <div className="flex items-center justify-between text-xs font-medium text-[#1D1D1F] border-b border-[#E5E5EA] pb-3">
               <span>Telemetry HUD Preview</span>
-              <span className="text-[#0071E3] font-mono">Sample Session #482</span>
+              <span className="text-[#0071E3] font-mono">Simulated Sample Preview</span>
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-xs">
@@ -500,13 +490,13 @@ Execution Time: 0.061 ms`}
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="p-6 rounded-2xl bg-white border border-[#E5E5EA] shadow-sm">
-            <span className="text-xs font-semibold uppercase text-[#6E6E73]">Candidate</span>
+            <span className="text-xs font-semibold uppercase text-[#6E6E73]">Student Free</span>
             <div className="mt-3 flex items-baseline gap-1">
-              <span className="text-3xl font-bold text-[#1D1D1F]">$0</span>
-              <span className="text-xs text-[#6E6E73]">/ forever</span>
+              <span className="text-3xl font-bold text-[#1D1D1F]">₹0</span>
+              <span className="text-xs text-[#6E6E73]">/ $0 forever</span>
             </div>
             <p className="mt-2 text-xs text-[#6E6E73]">
-              Free for students and engineers seeking assessment and verifiable credentials.
+              Core resume parsing, 60-JD skill gap radar, diagnostic sprints, and public SHA-256 credentials.
             </p>
             <div className="mt-6">
               <Link
@@ -520,41 +510,41 @@ Execution Time: 0.061 ms`}
 
           <div className="p-6 rounded-2xl bg-white border-2 border-[#0071E3] shadow-sm relative">
             <span className="absolute -top-2.5 right-4 px-2 py-0.5 rounded-full bg-[#0071E3] text-white text-[10px] font-semibold tracking-wide uppercase">
-              Hiring Teams
+              Most Popular
             </span>
-            <span className="text-xs font-semibold uppercase text-[#0071E3]">Employer Pro</span>
+            <span className="text-xs font-semibold uppercase text-[#0071E3]">Employer Growth</span>
             <div className="mt-3 flex items-baseline gap-1">
-              <span className="text-3xl font-bold text-[#1D1D1F]">$79</span>
-              <span className="text-xs text-[#6E6E73]">/ month</span>
+              <span className="text-3xl font-bold text-[#1D1D1F]">₹14,999</span>
+              <span className="text-xs text-[#6E6E73]">/ mo ($179 USD)</span>
             </div>
             <p className="mt-2 text-xs text-[#6E6E73]">
-              Full ATS integration, unlimited skill assessments, and acoustic interview telemetry.
+              10 active job requisitions, 150 monthly evaluations, blind DEI screening, and collaborative Kanban.
             </p>
             <div className="mt-6">
               <Link
-                href="/employer"
+                href="/pricing"
                 className="block text-center py-2 px-3 rounded-lg bg-[#0071E3] hover:bg-[#0077ED] text-xs font-medium text-white transition-colors"
               >
-                Launch Hiring
+                Explore Growth Plan
               </Link>
             </div>
           </div>
 
           <div className="p-6 rounded-2xl bg-white border border-[#E5E5EA] shadow-sm">
-            <span className="text-xs font-semibold uppercase text-[#6E6E73]">Campus & Enterprise</span>
+            <span className="text-xs font-semibold uppercase text-[#6E6E73]">Enterprise</span>
             <div className="mt-3 flex items-baseline gap-1">
-              <span className="text-3xl font-bold text-[#1D1D1F]">$399</span>
-              <span className="text-xs text-[#6E6E73]">/ month</span>
+              <span className="text-3xl font-bold text-[#1D1D1F]">₹49,999</span>
+              <span className="text-xs text-[#6E6E73]">/ mo ($599 USD)</span>
             </div>
             <p className="mt-2 text-xs text-[#6E6E73]">
-              Dedicated key authorities, custom skill rubrics, and campus placement telemetry.
+              Unlimited requisitions and evaluations, custom AST sandbox rules, corporate SSO, and ATS webhooks.
             </p>
             <div className="mt-6">
               <Link
-                href="/admin"
+                href="/pricing"
                 className="block text-center py-2 px-3 rounded-lg bg-[#F5F5F7] hover:bg-[#E8E8ED] text-xs font-medium text-[#1D1D1F] transition-colors"
               >
-                Institutional Access
+                View All Plans
               </Link>
             </div>
           </div>
@@ -587,14 +577,14 @@ Execution Time: 0.061 ms`}
             <ul className="space-y-2 text-[#6E6E73]">
               <li><Link href="/terms" className="hover:text-[#1D1D1F]">Terms of Service</Link></li>
               <li><Link href="/privacy" className="hover:text-[#1D1D1F]">Privacy Policy</Link></li>
-              <li><span className="text-[#86868B]">SHA-256 Authority</span></li>
-              <li><span className="text-[#86868B]">gVisor Sandbox Isolation</span></li>
+              <li><span className="text-[#86868B]">SHA-256 Verification Ledger</span></li>
+              <li><span className="text-[#86868B]">AST & Process Sandbox</span></li>
             </ul>
           </div>
           <div>
             <span className="font-semibold text-[#1D1D1F] block mb-3">Aspire AI</span>
             <p className="text-[#6E6E73] leading-relaxed mb-3">
-              Verifiable skill intelligence platform. Deterministic credentials signed by cryptographic institutional keys.
+              Verifiable skill intelligence platform. Deterministic credentials anchored by sorted-key SHA-256 digests.
             </p>
             <div className="text-[11px] text-[#86868B]">
               Press <kbd className="px-1.5 py-0.5 rounded bg-white border border-[#D2D2D7] font-mono text-[10px] text-[#1D1D1F]">⌘K</kbd> anywhere for Quick Jump
@@ -603,7 +593,7 @@ Execution Time: 0.061 ms`}
         </div>
 
         <div className="max-w-6xl mx-auto mt-8 pt-8 border-t border-[#E5E5EA] flex flex-col sm:flex-row items-center justify-between text-xs text-[#86868B] gap-4">
-          <p>© 2026 Aspire AI Inc. All rights reserved. Zero tracking cookies.</p>
+          <p>© 2026 Aspire AI. Pre-incorporation draft notice.</p>
           <div className="flex items-center gap-6">
             <Link href="/terms" className="hover:text-[#1D1D1F]">Terms</Link>
             <Link href="/privacy" className="hover:text-[#1D1D1F]">Privacy</Link>
